@@ -1,0 +1,3 @@
+DROP TABLE IF EXISTS player_sessions;
+DROP TABLE IF EXISTS players;
+DROP TABLE IF EXISTS accounts;

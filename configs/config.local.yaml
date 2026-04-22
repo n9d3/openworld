@@ -1,0 +1,42 @@
+app:
+  name: openworld-server
+  env: local
+
+api:
+  host: 0.0.0.0
+  port: 8080
+  read_timeout_sec: 10
+  write_timeout_sec: 10
+  idle_timeout_sec: 60
+  shutdown_timeout_sec: 10
+
+gateway:
+  host: 0.0.0.0
+  port: 8081
+  read_timeout_sec: 10
+  write_timeout_sec: 10
+  idle_timeout_sec: 60
+  shutdown_timeout_sec: 10
+
+worker:
+  concurrency: 5
+  shutdown_timeout_sec: 10
+
+postgres:
+  host: localhost
+  port: 5432
+  user: postgres
+  password: postgres
+  db: openworld
+  sslmode: disable
+  max_open_conns: 50
+  max_idle_conns: 10
+  conn_max_lifetime_min: 30
+
+redis:
+  addr: localhost:6379
+  password: ""
+  db: 0
+
+log:
+  level: debug
