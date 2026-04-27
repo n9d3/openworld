@@ -48,6 +48,17 @@ func main() {
 	state := ws.NewStateStore()
 	world := worlddomain.NewWorld()
 
+	tickLoop := &ws.TickLoop{
+		Logger:   res.Logger,
+		State:    state,
+		Hub:      hub,
+		World:    world,
+		TickRate: 50 * time.Millisecond,
+		Speed:    5,
+	}
+
+	go tickLoop.Run(ctx)
+	
 	wsHandler := ws.NewHandler(res.Logger, hub, state, jwtSvc, playerRepo, world)
 
 	saver := &ws.Saver{

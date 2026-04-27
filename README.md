@@ -1,193 +1,140 @@
 # openworld-server
 
-Go backend scaffold for an open-world survival crafting game.
-
-## 目標
-
-這個專案是給 **開放世界 / 生存工藝 / 多玩家互動** 遊戲後端的實戰骨架，先以 **Phase 0 地基** 為目標：
-
-- API server 可啟動
-- Gateway server 可啟動
-- Worker 可啟動
-- PostgreSQL / Redis 可連線
-- migration 可跑
-- `/healthz` 可回應
-- 基本 error model / config / logger / docker-compose 都準備好
-
-目前這版先完成 **Phase 0 scaffold**，後續往下接：
-
-1. Auth / Player
-2. Inventory / Item
-3. Crafting
-4. Resource Gathering
-5. Building
-6. WebSocket Realtime Sync
+Go backend for a **real-time multiplayer open-world survival game**.
 
 ---
 
-## 專案結構
+## 🎯 目前進度（MVP Core 完成）
+
+目前專案已完成 **基礎可玩的多人遊戲核心**：
+
+### ✅ 已完成
+
+- Auth（JWT）
+- Player 建立 / 查詢
+- SQLite 本地持久化（適用 dedicated server）
+- WebSocket 即時連線
+- Player State（記憶體世界狀態）
+- Server Authoritative Movement（伺服器控制移動）
+- Tick Loop（固定時間更新）
+- World（地形高度系統入口）
+- Position Persistence（定期寫回 DB）
+- 多玩家同步（broadcast）
+
+👉 已具備 **Dedicated Server 模式遊戲後端雛形**
+
+---
+
+## 🧠 核心設計理念
+
+Client → Input（方向）  
+Server → 計算位置（權威）  
+Server → 廣播結果
+
+---
+
+## 🧱 專案結構
 
 ```bash
 openworld-server/
 ├── cmd/
-│   ├── api/
-│   ├── gateway/
-│   ├── worker/
-│   └── migrate/
+│   └── server/
 ├── configs/
-├── deployments/docker/
-├── migrations/postgres/
 ├── internal/
 │   ├── app/
 │   ├── bootstrap/
 │   ├── delivery/
+│   │   ├── http/
+│   │   └── websocket/
+│   ├── domain/
+│   │   ├── player/
+│   │   └── world/
 │   ├── infrastructure/
-│   └── shared/
-├── assets/
-├── docs/
-├── scripts/
-└── test/
+│   │   ├── persistence/sqlstore/
+│   │   └── security/
+│   └── usecase/
+├── saves/
 ```
-
 ---
 
-## Phase 0 範圍
-
-### 1. Bootstrap
-- config loader
-- logger
-- postgres init
-- redis init
-- health check
-
-### 2. Runtime
-- API app
-- Gateway app
-- Worker app
-
-### 3. Infra
-- docker-compose local
-- postgres migration
-- Makefile
-
-### 4. Common
-- app error model
-- JSON response format
-- middleware placeholders
-
----
-
-## 技術選型
-
-- Go 1.24
-- Echo
-- PostgreSQL
-- Redis
-- sqlx
-- gorilla/websocket
-- zerolog
-- yaml config
-- golang-migrate
-
----
-
-## Local 開發
-
-### 1. 啟 infra
+## 🚀 運行方式
 
 ```bash
-make infra-up
-```
-
-### 2. 跑 migration
-
-```bash
-make migrate-up
-```
-
-### 3. 啟 API
-
-```bash
-make run-api
-```
-
-### 4. 啟 Gateway
-
-```bash
-make run-gateway
-```
-
-### 5. 啟 Worker
-
-```bash
-make run-worker
+go run ./cmd/server
 ```
 
 ---
 
-## Health Check
+## 🔐 API
 
-### API
-- `GET http://localhost:8080/healthz`
-
-### Gateway
-- `GET http://localhost:8081/healthz`
-
-### Worker
-- log startup only
+POST /api/v1/auth/login  
+POST /api/v1/players  
+GET  /api/v1/players/me
 
 ---
 
-## Config
+## 🌐 WebSocket
 
-主要設定檔：
+ws://localhost:8080/ws?token=<accessToken>
 
-- `configs/config.local.yaml`
+### 傳送
 
-可以透過環境變數覆蓋：
+```json
+{"type":"player.input","data":{"dx":1,"dz":0}}
+```
 
-- `APP_CONFIG_PATH`
+### 接收
 
----
-
-## Make 指令
-
-```bash
-make infra-up
-make infra-down
-make migrate-up
-make migrate-down
-make run-api
-make run-gateway
-make run-worker
-make test
+```json
+{
+  "type": "player.moved",
+  "data": {
+    "playerId": "...",
+    "x": 1.25,
+    "y": 0,
+    "z": 0
+  }
+}
 ```
 
 ---
 
-## Phase 1 之後的開發順序
+## 🧠 遊戲核心機制
 
-建議照下面順序往下接：
+### Server Authoritative Movement
+- client 不可直接控制座標
+- server 控制速度與距離
 
-1. Auth / Session
-2. Player Profile
-3. Inventory / Item Definition
-4. Crafting
-5. World Resource
-6. Building
-7. WebSocket Realtime
-8. Worker Jobs / Cleanup / Stability
+### Tick Loop
+- 每 50ms 更新一次
+
+### Player State
+memory → dirty → batch write DB
+
+### World
+GetHeight(x, z)
 
 ---
 
-## Phase 0 完成標準
+## 💾 Storage
 
-- [ ] API server 可啟動
-- [ ] Gateway server 可啟動
-- [ ] Worker 可啟動
-- [ ] PostgreSQL 可連
-- [ ] Redis 可連
-- [ ] migration 可跑
-- [ ] `/healthz` 可回應
-- [ ] 統一 logger / config / error model 已建立
+- SQLite（本地）
 
+---
+
+## 📌 下一步
+
+### Gameplay
+- Inventory
+- Gathering
+- Crafting
+
+### World
+- Chunk
+- Resource spawn
+
+---
+
+## 🏁 狀態
+
+Real-time Multiplayer Game Server Core

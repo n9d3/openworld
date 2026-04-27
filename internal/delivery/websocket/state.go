@@ -8,7 +8,10 @@ type PlayerState struct {
 	Y        float64 `json:"y"`
 	Z        float64 `json:"z"`
 
-	Dirty bool `json:"-"` // 這個玩家的狀態有沒有變過，需要寫回 DB
+	InputDX float64 `json:"-"`
+	InputDZ float64 `json:"-"`
+
+	Dirty bool `json:"-"`
 }
 
 type StateStore struct {
@@ -85,4 +88,30 @@ func (s *StateStore) Remove(playerID string) {
 	defer s.mu.Unlock()
 
 	delete(s.players, playerID)
+}
+
+func (s *StateStore) SetInput(playerID string, dx, dz float64) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+
+	state, ok := s.players[playerID]
+	if !ok {
+		return
+	}
+
+	state.InputDX = dx
+	state.InputDZ = dz
+	s.players[playerID] = state
+}
+
+func (s *StateStore) Snapshot() []PlayerState {
+	s.mu.RLock()
+	defer s.mu.RUnlock()
+
+	result := make([]PlayerState, 0, len(s.players))
+	for _, state := range s.players {
+		result = append(result, state)
+	}
+
+	return result
 }
