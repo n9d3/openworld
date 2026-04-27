@@ -41,6 +41,17 @@ CREATE TABLE IF NOT EXISTS player_sessions (
     created_at DATETIME,
     updated_at DATETIME
 );
+
+CREATE TABLE IF NOT EXISTS inventories (
+    id TEXT PRIMARY KEY,
+    player_id TEXT NOT NULL,
+    item_code TEXT NOT NULL,
+    amount INTEGER NOT NULL,
+    created_at DATETIME,
+    updated_at DATETIME,
+    UNIQUE(player_id, item_code)
+);
+
 `
 	_, err := db.Exec(schema)
 	return err

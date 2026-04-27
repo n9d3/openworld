@@ -14,6 +14,7 @@ import (
 	"github.com/n9d3/openworld/internal/infrastructure/persistence/sqlstore"
 	jwtinfra "github.com/n9d3/openworld/internal/infrastructure/security/jwt"
 	authuc "github.com/n9d3/openworld/internal/usecase/auth"
+	gatheruc "github.com/n9d3/openworld/internal/usecase/gather"
 	playeruc "github.com/n9d3/openworld/internal/usecase/player"
 )
 
@@ -21,6 +22,7 @@ func main() {
 	ctx, cancel := bootstrap.SignalContext()
 	defer cancel()
 
+	// 1. 基礎資源
 	res, err := bootstrap.NewResources(ctx, "server")
 	if err != nil {
 		panic(fmt.Errorf("new resources: %w", err))
@@ -33,21 +35,31 @@ func main() {
 
 	server := bootstrap.NewHTTPServer()
 
+	// 2. Domain / runtime state
+	world := worlddomain.NewWorld()
+	hub := ws.NewHub()
+	state := ws.NewStateStore()
+
+	// 3. Infrastructure repos
+	accountRepo := &sqlstore.AccountRepo{DB: res.DB}
+	playerRepo := &sqlstore.PlayerRepo{DB: res.DB}
+	sessionRepo := &sqlstore.SessionRepo{DB: res.DB}
+	inventoryRepo := &sqlstore.InventoryRepo{DB: res.DB}
+
+	// 4. Security services
 	ttl, err := time.ParseDuration(res.Config.Auth.AccessTokenTTL)
 	if err != nil {
 		res.Logger.Fatal().Err(err).Msg("invalid auth access token ttl")
 	}
-
 	jwtSvc := jwtinfra.NewService(res.Config.Auth.AccessTokenSecret, ttl)
 
-	accountRepo := &sqlstore.AccountRepo{DB: res.DB}
-	playerRepo := &sqlstore.PlayerRepo{DB: res.DB}
-	sessionRepo := &sqlstore.SessionRepo{DB: res.DB}
+	// 5. Usecases
+	loginUC := authuc.NewLoginUsecase(accountRepo, playerRepo, sessionRepo, jwtSvc)
+	createPlayerUC := playeruc.NewCreatePlayerUsecase(playerRepo, jwtSvc)
+	getProfileUC := playeruc.NewGetProfileUsecase(playerRepo)
+	gatherUC := gatheruc.NewGatherUsecase(inventoryRepo, world)
 
-	hub := ws.NewHub()
-	state := ws.NewStateStore()
-	world := worlddomain.NewWorld()
-
+	// 6. Realtime background loops
 	tickLoop := &ws.TickLoop{
 		Logger:   res.Logger,
 		State:    state,
@@ -56,10 +68,7 @@ func main() {
 		TickRate: 50 * time.Millisecond,
 		Speed:    5,
 	}
-
 	go tickLoop.Run(ctx)
-	
-	wsHandler := ws.NewHandler(res.Logger, hub, state, jwtSvc, playerRepo, world)
 
 	saver := &ws.Saver{
 		Logger: res.Logger,
@@ -70,13 +79,29 @@ func main() {
 	}
 	go saver.Run(ctx)
 
-	loginUC := authuc.NewLoginUsecase(accountRepo, playerRepo, sessionRepo, jwtSvc)
-	createPlayerUC := playeruc.NewCreatePlayerUsecase(playerRepo, jwtSvc)
-	getProfileUC := playeruc.NewGetProfileUsecase(playerRepo)
+	resourceRespawnLoop := &ws.ResourceRespawnLoop{
+		Logger:   res.Logger,
+		World:    world,
+		Hub:      hub,
+		Interval: time.Second,
+	}
 
+	go resourceRespawnLoop.Run(ctx)
+	
+	// 7. Handlers
 	authHandler := handler.NewAuthHandler(loginUC)
 	playerHandler := handler.NewPlayerHandler(createPlayerUC, getProfileUC)
+	wsHandler := ws.NewHandler(
+		res.Logger,
+		hub,
+		state,
+		jwtSvc,
+		playerRepo,
+		gatherUC,
+		world,
+	)
 
+	// 8. Routes
 	router.RegisterRoutes(server, &router.Handlers{
 		Auth:   authHandler,
 		Player: playerHandler,
@@ -85,6 +110,7 @@ func main() {
 		Auth: httpmiddleware.AuthMiddleware(jwtSvc),
 	})
 
+	// 9. Run
 	serverApp := &app.ServerApp{
 		Logger: res.Logger,
 		HTTP:   server,

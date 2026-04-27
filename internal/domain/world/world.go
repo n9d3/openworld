@@ -1,12 +1,22 @@
 package world
 
-type World struct{}
+import "sync"
 
-func NewWorld() *World {
-	return &World{}
+type World struct {
+	mu        sync.RWMutex
+	resources map[string]*ResourceNode
 }
 
-// MVP：先全部地面高度 = 0
+func NewWorld() *World {
+	w := &World{
+		resources: make(map[string]*ResourceNode),
+	}
+
+	w.initResources()
+
+	return w
+}
+
 func (w *World) GetHeight(x, z float64) float64 {
 	return 0
 }

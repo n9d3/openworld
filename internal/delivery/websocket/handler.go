@@ -12,6 +12,7 @@ import (
 	playerdomain "github.com/n9d3/openworld/internal/domain/player"
 	"github.com/n9d3/openworld/internal/domain/world"
 	jwtinfra "github.com/n9d3/openworld/internal/infrastructure/security/jwt"
+	gatheruc "github.com/n9d3/openworld/internal/usecase/gather"
 )
 
 type Handler struct {
@@ -20,6 +21,7 @@ type Handler struct {
 	State      *StateStore
 	JWT        *jwtinfra.Service
 	PlayerRepo playerdomain.Repository
+	GatherUC   *gatheruc.Usecase
 	World      *world.World
 }
 
@@ -29,6 +31,7 @@ func NewHandler(
 	state *StateStore,
 	jwtSvc *jwtinfra.Service,
 	playerRepo playerdomain.Repository,
+	gatherUC *gatheruc.Usecase,
 	world *world.World,
 ) *Handler {
 	return &Handler{
@@ -37,6 +40,7 @@ func NewHandler(
 		State:      state,
 		JWT:        jwtSvc,
 		PlayerRepo: playerRepo,
+		GatherUC:   gatherUC,
 		World:      world,
 	}
 }
@@ -97,8 +101,9 @@ func (h *Handler) Connect(c echo.Context) error {
 	initMsg, _ := json.Marshal(Message{
 		Type: "world.init",
 		Data: mustJSON(map[string]any{
-			"self":    self,
-			"players": h.State.ListPlayersExcept(client.PlayerID),
+			"self":      self,
+			"players":   h.State.ListPlayersExcept(client.PlayerID),
+			"resources": h.World.ListResources(),
 		}),
 	})
 
@@ -117,6 +122,7 @@ func (h *Handler) Connect(c echo.Context) error {
 func (h *Handler) readPump(c *Client) {
 	defer func() {
 		c.Hub.Unregister(c)
+		h.State.Remove(c.PlayerID)
 		_ = c.Conn.Close()
 
 		h.Logger.Info().

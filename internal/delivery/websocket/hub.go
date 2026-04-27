@@ -20,6 +20,8 @@ func (h *Hub) Register(c *Client) {
 	defer h.mu.Unlock()
 
 	h.clients[c.PlayerID] = c
+
+	println("register player:", c.PlayerID, "total:", len(h.clients))
 }
 
 func (h *Hub) Unregister(c *Client) {
@@ -41,6 +43,18 @@ func (h *Hub) BroadcastExcept(senderPlayerID string, msg []byte) {
 			continue
 		}
 
+		select {
+		case c.Send <- msg:
+		default:
+		}
+	}
+}
+
+func (h *Hub) BroadcastAll(msg []byte) {
+	h.mu.RLock()
+	defer h.mu.RUnlock()
+
+	for _, c := range h.clients {
 		select {
 		case c.Send <- msg:
 		default:

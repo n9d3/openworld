@@ -77,6 +77,7 @@ func (t *TickLoop) step(dt float64) {
 			}),
 		})
 
-		t.Hub.BroadcastExcept(cur.PlayerID, out)
+		//t.Hub.BroadcastExcept(cur.PlayerID, out)
+		t.Hub.BroadcastAll(out)
 	}
 }
