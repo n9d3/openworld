@@ -1,31 +1,173 @@
 package websocket
 
 import (
+	"encoding/json"
 	"net/http"
+	"time"
 
 	"github.com/gorilla/websocket"
+	"github.com/labstack/echo/v4"
+	"github.com/rs/zerolog"
+
+	playerdomain "github.com/n9d3/openworld/internal/domain/player"
+	"github.com/n9d3/openworld/internal/domain/world"
+	jwtinfra "github.com/n9d3/openworld/internal/infrastructure/security/jwt"
 )
 
-var upgrader = websocket.Upgrader{
-	CheckOrigin: func(r *http.Request) bool { return true },
+type Handler struct {
+	Logger     zerolog.Logger
+	Hub        *Hub
+	State      *StateStore
+	JWT        *jwtinfra.Service
+	PlayerRepo playerdomain.Repository
+	World      *world.World
 }
 
-func NewMux() http.Handler {
-	mux := http.NewServeMux()
-	mux.HandleFunc("/healthz", func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Content-Type", "application/json")
-		_, _ = w.Write([]byte(`{"ok":true}`))
+func NewHandler(
+	logger zerolog.Logger,
+	hub *Hub,
+	state *StateStore,
+	jwtSvc *jwtinfra.Service,
+	playerRepo playerdomain.Repository,
+	world *world.World,
+) *Handler {
+	return &Handler{
+		Logger:     logger,
+		Hub:        hub,
+		State:      state,
+		JWT:        jwtSvc,
+		PlayerRepo: playerRepo,
+		World:      world,
+	}
+}
+
+var upgrader = websocket.Upgrader{
+	CheckOrigin: func(r *http.Request) bool {
+		return true
+	},
+}
+
+func (h *Handler) Connect(c echo.Context) error {
+	token := c.QueryParam("token")
+	if token == "" {
+		return echo.NewHTTPError(http.StatusUnauthorized, "missing token")
+	}
+
+	claims, err := h.JWT.Parse(token)
+	if err != nil {
+		return echo.NewHTTPError(http.StatusUnauthorized, "invalid token")
+	}
+
+	if claims.PlayerID == "" {
+		return echo.NewHTTPError(http.StatusBadRequest, "player not created yet")
+	}
+
+	conn, err := upgrader.Upgrade(c.Response(), c.Request(), nil)
+	if err != nil {
+		return err
+	}
+
+	client := &Client{
+		PlayerID:  claims.PlayerID,
+		AccountID: claims.AccountID,
+		Conn:      conn,
+		Send:      make(chan []byte, 256),
+		Hub:       h.Hub,
+	}
+
+	h.Hub.Register(client)
+
+	var x, y, z float64
+
+	p, err := h.PlayerRepo.GetByID(c.Request().Context(), client.PlayerID)
+	if err == nil {
+		x = p.PosX
+		y = p.PosY
+		z = p.PosZ
+	} else {
+		h.Logger.Warn().
+			Err(err).
+			Str("playerID", client.PlayerID).
+			Msg("load player position failed, use default position")
+	}
+
+	y = h.World.GetHeight(x, z)
+	self := h.State.SetInitialPosition(client.PlayerID, x, y, z)
+
+	initMsg, _ := json.Marshal(Message{
+		Type: "world.init",
+		Data: mustJSON(map[string]any{
+			"self":    self,
+			"players": h.State.ListPlayersExcept(client.PlayerID),
+		}),
 	})
-	mux.HandleFunc("/ws", func(w http.ResponseWriter, r *http.Request) {
-		conn, err := upgrader.Upgrade(w, r, nil)
+
+	client.Send <- initMsg
+
+	h.Logger.Info().
+		Str("playerID", client.PlayerID).
+		Msg("ws connected")
+
+	go h.writePump(client)
+	go h.readPump(client)
+
+	return nil
+}
+
+func (h *Handler) readPump(c *Client) {
+	defer func() {
+		c.Hub.Unregister(c)
+		_ = c.Conn.Close()
+
+		h.Logger.Info().
+			Str("playerID", c.PlayerID).
+			Msg("ws disconnected")
+	}()
+
+	c.Conn.SetReadLimit(4096)
+	_ = c.Conn.SetReadDeadline(time.Now().Add(60 * time.Second))
+	c.Conn.SetPongHandler(func(string) error {
+		return c.Conn.SetReadDeadline(time.Now().Add(60 * time.Second))
+	})
+
+	for {
+		_, raw, err := c.Conn.ReadMessage()
 		if err != nil {
 			return
 		}
-		defer conn.Close()
-		_ = conn.WriteJSON(map[string]any{
-			"type": "session.ready",
-			"data": map[string]any{"message": "gateway scaffold ready"},
-		})
-	})
-	return mux
+
+		var msg Message
+		if err := json.Unmarshal(raw, &msg); err != nil {
+			continue
+		}
+
+		h.handleMessage(c, msg)
+	}
+}
+
+func (h *Handler) writePump(c *Client) {
+	ticker := time.NewTicker(30 * time.Second)
+	defer func() {
+		ticker.Stop()
+		_ = c.Conn.Close()
+	}()
+
+	for {
+		select {
+		case msg, ok := <-c.Send:
+			if !ok {
+				_ = c.Conn.WriteMessage(websocket.CloseMessage, []byte{})
+				return
+			}
+
+			if err := c.Conn.WriteMessage(websocket.TextMessage, msg); err != nil {
+				return
+			}
+
+		case <-ticker.C:
+			if err := c.Conn.WriteMessage(websocket.PingMessage, nil); err != nil {
+				return
+			}
+		}
+	}
 }

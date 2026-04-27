@@ -3,19 +3,18 @@ package bootstrap
 import (
 	"fmt"
 	"strings"
-	"time"
 
 	"github.com/spf13/viper"
 )
 
 type Config struct {
-	App      AppConfig      `mapstructure:"app"`
-	API      APIConfig      `mapstructure:"api"`
-	Gateway  GatewayConfig  `mapstructure:"gateway"`
-	Worker   WorkerConfig   `mapstructure:"worker"`
-	Postgres PostgresConfig `mapstructure:"postgres"`
-	Redis    RedisConfig    `mapstructure:"redis"`
-	Log      LogConfig      `mapstructure:"log"`
+	App     AppConfig     `mapstructure:"app"`
+	API     APIConfig     `mapstructure:"api"`
+	Gateway GatewayConfig `mapstructure:"gateway"`
+	Worker  WorkerConfig  `mapstructure:"worker"`
+	Storage StorageConfig `mapstructure:"storage"`
+	Auth    AuthConfig    `mapstructure:"auth"`
+	Log     LogConfig     `mapstructure:"log"`
 }
 
 type AppConfig struct {
@@ -24,44 +23,28 @@ type AppConfig struct {
 }
 
 type APIConfig struct {
-	Host               string `mapstructure:"host"`
-	Port               int    `mapstructure:"port"`
-	ReadTimeoutSec     int    `mapstructure:"read_timeout_sec"`
-	WriteTimeoutSec    int    `mapstructure:"write_timeout_sec"`
-	IdleTimeoutSec     int    `mapstructure:"idle_timeout_sec"`
-	ShutdownTimeoutSec int    `mapstructure:"shutdown_timeout_sec"`
+	Host string `mapstructure:"host"`
+	Port int    `mapstructure:"port"`
 }
 
 type GatewayConfig struct {
-	Host               string `mapstructure:"host"`
-	Port               int    `mapstructure:"port"`
-	ReadTimeoutSec     int    `mapstructure:"read_timeout_sec"`
-	WriteTimeoutSec    int    `mapstructure:"write_timeout_sec"`
-	IdleTimeoutSec     int    `mapstructure:"idle_timeout_sec"`
-	ShutdownTimeoutSec int    `mapstructure:"shutdown_timeout_sec"`
+	Host string `mapstructure:"host"`
+	Port int    `mapstructure:"port"`
 }
 
 type WorkerConfig struct {
-	Concurrency        int `mapstructure:"concurrency"`
-	ShutdownTimeoutSec int `mapstructure:"shutdown_timeout_sec"`
+	Enabled     bool `mapstructure:"enabled"`
+	Concurrency int  `mapstructure:"concurrency"`
 }
 
-type PostgresConfig struct {
-	Host               string `mapstructure:"host"`
-	Port               int    `mapstructure:"port"`
-	User               string `mapstructure:"user"`
-	Password           string `mapstructure:"password"`
-	DB                 string `mapstructure:"db"`
-	SSLMode            string `mapstructure:"sslmode"`
-	MaxOpenConns       int    `mapstructure:"max_open_conns"`
-	MaxIdleConns       int    `mapstructure:"max_idle_conns"`
-	ConnMaxLifetimeMin int    `mapstructure:"conn_max_lifetime_min"`
+type StorageConfig struct {
+	Driver     string `mapstructure:"driver"`
+	SQLitePath string `mapstructure:"sqlite_path"`
 }
 
-type RedisConfig struct {
-	Addr     string `mapstructure:"addr"`
-	Password string `mapstructure:"password"`
-	DB       int    `mapstructure:"db"`
+type AuthConfig struct {
+	AccessTokenSecret string `mapstructure:"access_token_secret"`
+	AccessTokenTTL    string `mapstructure:"access_token_ttl"`
 }
 
 type LogConfig struct {
@@ -70,44 +53,73 @@ type LogConfig struct {
 
 func LoadConfig() (*Config, error) {
 	v := viper.New()
-	v.AddConfigPath("./configs")
 
 	env := getEnv()
+
+	v.AddConfigPath("./configs")
 	v.SetConfigName(fmt.Sprintf("config.%s", env))
 	v.SetConfigType("yaml")
 
 	v.SetEnvPrefix("APP")
-	v.AutomaticEnv()
 	v.SetEnvKeyReplacer(strings.NewReplacer(".", "_"))
+	v.AutomaticEnv()
 
+	setDefaults(v)
 	bindEnv(v)
 
 	if err := v.ReadInConfig(); err != nil {
-		return nil, err
+		return nil, fmt.Errorf("read config: %w", err)
 	}
 
 	var cfg Config
 	if err := v.Unmarshal(&cfg); err != nil {
-		return nil, err
+		return nil, fmt.Errorf("unmarshal config: %w", err)
 	}
 
 	return &cfg, nil
 }
 
+func setDefaults(v *viper.Viper) {
+	v.SetDefault("app.name", "openworld-server")
+	v.SetDefault("app.env", "local")
+
+	v.SetDefault("api.host", "0.0.0.0")
+	v.SetDefault("api.port", 8080)
+
+	v.SetDefault("gateway.host", "0.0.0.0")
+	v.SetDefault("gateway.port", 8081)
+
+	v.SetDefault("worker.enabled", true)
+	v.SetDefault("worker.concurrency", 1)
+
+	v.SetDefault("storage.driver", "sqlite")
+	v.SetDefault("storage.sqlite_path", "./saves/world_001.db")
+
+	v.SetDefault("auth.access_token_secret", "local-secret")
+	v.SetDefault("auth.access_token_ttl", "24h")
+
+	v.SetDefault("log.level", "debug")
+}
+
 func bindEnv(v *viper.Viper) {
 	keys := []string{
+		"app.name",
+		"app.env",
+
+		"api.host",
 		"api.port",
+
+		"gateway.host",
 		"gateway.port",
 
-		"postgres.host",
-		"postgres.port",
-		"postgres.user",
-		"postgres.password",
-		"postgres.db",
-		"postgres.sslmode",
+		"worker.enabled",
+		"worker.concurrency",
 
-		"redis.addr",
-		"redis.password",
+		"storage.driver",
+		"storage.sqlite_path",
+
+		"auth.access_token_secret",
+		"auth.access_token_ttl",
 
 		"log.level",
 	}
@@ -115,44 +127,4 @@ func bindEnv(v *viper.Viper) {
 	for _, key := range keys {
 		_ = v.BindEnv(key)
 	}
-}
-
-func (c APIConfig) ReadTimeout() time.Duration {
-	return time.Duration(c.ReadTimeoutSec) * time.Second
-}
-
-func (c APIConfig) WriteTimeout() time.Duration {
-	return time.Duration(c.WriteTimeoutSec) * time.Second
-}
-
-func (c APIConfig) IdleTimeout() time.Duration {
-	return time.Duration(c.IdleTimeoutSec) * time.Second
-}
-
-func (c APIConfig) ShutdownTimeout() time.Duration {
-	return time.Duration(c.ShutdownTimeoutSec) * time.Second
-}
-
-func (c GatewayConfig) ReadTimeout() time.Duration {
-	return time.Duration(c.ReadTimeoutSec) * time.Second
-}
-
-func (c GatewayConfig) WriteTimeout() time.Duration {
-	return time.Duration(c.WriteTimeoutSec) * time.Second
-}
-
-func (c GatewayConfig) IdleTimeout() time.Duration {
-	return time.Duration(c.IdleTimeoutSec) * time.Second
-}
-
-func (c GatewayConfig) ShutdownTimeout() time.Duration {
-	return time.Duration(c.ShutdownTimeoutSec) * time.Second
-}
-
-func (c WorkerConfig) ShutdownTimeout() time.Duration {
-	return time.Duration(c.ShutdownTimeoutSec) * time.Second
-}
-
-func (c PostgresConfig) ConnMaxLifetime() time.Duration {
-	return time.Duration(c.ConnMaxLifetimeMin) * time.Minute
 }

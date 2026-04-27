@@ -1,10 +1,32 @@
-package http
+package router
 
-import "github.com/labstack/echo/v4"
+import (
+	"github.com/labstack/echo/v4"
 
-func RegisterRoutes(e *echo.Echo) {
+	"github.com/n9d3/openworld/internal/delivery/http/handler"
+	"github.com/n9d3/openworld/internal/delivery/websocket"
+)
+
+type Handlers struct {
+	Auth   *handler.AuthHandler
+	Player *handler.PlayerHandler
+	WS     *websocket.Handler
+}
+
+type Middlewares struct {
+	Auth echo.MiddlewareFunc
+}
+
+func RegisterRoutes(e *echo.Echo, h *Handlers, m *Middlewares) {
 	api := e.Group("/api/v1")
 
-	api.GET("/ping", func(c echo.Context) error { return c.String(200, "pong") })
-	_ = api
+	auth := api.Group("/auth")
+	auth.POST("/login", h.Auth.Login)
+
+	player := api.Group("/players")
+	player.Use(m.Auth)
+	player.POST("", h.Player.Create)
+	player.GET("/me", h.Player.GetMe)
+
+	e.GET("/ws", h.WS.Connect)
 }
