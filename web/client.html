@@ -131,6 +131,20 @@
     const ctx = canvas.getContext("2d");
     const SCALE = 20;
 
+    const resourceImages = {};
+    const RESOURCE_META = {
+        tree: {
+            label: "Tree",
+            src: "/assets/tree.png",
+            size: 32
+        },
+        rock: {
+            label: "Rock",
+            src: "/assets/rock.png",
+            size: 28
+        },
+    };
+
     const ITEM_META = {
         wood:  { label: "Wood",  icon: "🪵", color: "#8d6e63" },
         stone: { label: "Stone", icon: "🪨", color: "#607d8b" },
@@ -586,6 +600,17 @@
         });
     }
 
+    function loadResourceImages() {
+        for (const key in RESOURCE_META) {
+            const meta = RESOURCE_META[key];
+
+            const img = new Image();
+            img.src = meta.src;
+
+            resourceImages[key] = img;
+        }
+    }
+
     function drawGrid() {
         const self = getSelf();
         ctx.strokeStyle = "#eee";
@@ -642,6 +667,13 @@
         ctx.strokeRect(min.x, min.y, max.x - min.x, max.y - min.y);
     }
 
+    function getPulseScale(isNearest) {
+        if (!isNearest) return 1;
+
+        const t = performance.now() / 180;
+        return 1.12 + Math.sin(t) * 0.06;
+    }
+
     function drawResources() {
         const nearest = getNearestResource();
 
@@ -654,20 +686,56 @@
                 continue;
             }
 
-            ctx.fillStyle = isNearest ? "#fbc02d" : "#43a047";
-            ctx.fillRect(p.x - 7, p.y - 7, 14, 14);
+            const meta = RESOURCE_META[r.type] || {
+                label: r.type,
+                size: 28
+            };
+
+            const img = resourceImages[r.type];
+
+            const baseSize = meta.size || 28;
+            const scale = getPulseScale(isNearest);
+            const size = baseSize * scale;
+
+            // soft shadow
+            ctx.globalAlpha = 0.22;
+            ctx.fillStyle = "#000";
+            ctx.beginPath();
+            ctx.ellipse(p.x, p.y + size * 0.32, size * 0.32, size * 0.12, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.globalAlpha = 1;
+
+            if (img && img.complete) {
+                ctx.drawImage(
+                    img,
+                    p.x - size / 2,
+                    p.y - size / 2,
+                    size,
+                    size
+                );
+            } else {
+                ctx.fillStyle = isNearest ? "#fbc02d" : "#43a047";
+                ctx.fillRect(p.x - 7, p.y - 7, 14, 14);
+            }
 
             if (isNearest) {
                 ctx.strokeStyle = "#f57f17";
-                ctx.lineWidth = 3;
-                ctx.strokeRect(p.x - 10, p.y - 10, 20, 20);
+                ctx.lineWidth = 2;
+                ctx.strokeRect(
+                    p.x - size / 2 - 4,
+                    p.y - size / 2 - 4,
+                    size + 8,
+                    size + 8
+                );
             }
 
             ctx.fillStyle = "#111";
             ctx.font = "12px Arial";
-            ctx.textAlign = "left";
-            ctx.fillText(r.type + " " + shortId(r.id), p.x + 10, p.y - 10);
+            ctx.textAlign = "center";
+            ctx.fillText(meta.label || r.type, p.x, p.y - size / 2 - 6);
         }
+
+        ctx.textAlign = "left";
     }
 
     function drawHealthBar(screen, hp, maxHp) {
@@ -851,6 +919,7 @@
     }
 
     loadDefaultUID();
+    loadResourceImages();
     renderInventory({});
     animationLoop();
 </script>

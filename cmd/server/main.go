@@ -37,6 +37,7 @@ func main() {
 	}()
 
 	server := bootstrap.NewHTTPServer()
+	server.Static("/assets", "web/assets")
 
 	// 2. Domain / runtime state
 	world := worlddomain.NewWorld()
