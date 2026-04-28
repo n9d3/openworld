@@ -90,6 +90,7 @@
     let inputTimer = null;
     let floatingTexts = [];
     let lastInventory = {};
+    let systemMessages = [];
 
     const canvas = document.getElementById("game");
     const ctx = canvas.getContext("2d");
@@ -249,10 +250,15 @@
             }
 
             if (msg.type === "player.moved") {
-                players[msg.data.playerId] = msg.data;
+                const id = msg.data.playerId;
 
-                if (msg.data.playerId === selfId) {
-                    updatePositionText(msg.data);
+                players[id] = {
+                    ...(players[id] || {}),
+                    ...msg.data
+                };
+
+                if (id === selfId) {
+                    updatePositionText(players[id]);
                 }
             }
 
@@ -304,6 +310,25 @@
                     lastInventory = {...newInv};
                     renderInventory(newInv);
                 }
+            }
+
+            if (msg.type === "player.joined") {
+                const p = msg.data.player;
+                if (p && p.playerId) {
+                    players[p.playerId] = p;
+
+                    addSystemMessage(`+ ${p.name || p.playerId} joined`, "#2e7d32");
+                }
+            }
+
+            if (msg.type === "player.left") {
+                const id = msg.data.playerId;
+
+                const name = players[id]?.name || id;
+
+                delete players[id];
+
+                addSystemMessage(`- ${name} left`, "#c62828");
             }
 
             draw();
@@ -500,6 +525,41 @@
         ctx.stroke();
     }
 
+    function drawSystemMessages() {
+        const now = performance.now();
+        const next = [];
+
+        let y = 20;
+
+        for (const msg of systemMessages) {
+            const elapsed = now - msg.createdAt;
+            const progress = elapsed / msg.duration;
+
+            if (progress >= 1) {
+                continue;
+            }
+
+            const alpha = 1 - progress;
+
+            ctx.globalAlpha = alpha;
+
+            ctx.fillStyle = "rgba(255,255,255,0.9)";
+            ctx.fillRect(10, y - 14, 220, 22);
+
+            ctx.fillStyle = msg.color;
+            ctx.font = "14px Arial";
+            ctx.textAlign = "left";
+            ctx.fillText(msg.text, 16, y);
+
+            ctx.globalAlpha = 1;
+
+            y += 26;
+            next.push(msg);
+        }
+
+        systemMessages = next;
+    }
+
     function drawResources() {
         const nearest = getNearestResource();
 
@@ -528,20 +588,55 @@
     }
 
     function drawPlayers() {
+        ctx.textAlign = "center";
+
         for (const id in players) {
             const p = players[id];
             const screen = worldToScreen(p.x, p.z);
+
+            const hp = p.hp ?? 100;
+            const maxHp = p.maxHp ?? 100;
+            const label = p.name || shortId(id);
+
+            ctx.fillStyle = "#111";
+            ctx.font = "bold 12px Arial";
+            ctx.fillText(label, screen.x, screen.y - 28);
+
+            drawHealthBar(screen, hp, maxHp);
 
             ctx.fillStyle = id === selfId ? "#e53935" : "#1e88e5";
             ctx.beginPath();
             ctx.arc(screen.x, screen.y, 8, 0, Math.PI * 2);
             ctx.fill();
 
-            ctx.fillStyle = "#111";
-            ctx.font = "12px Arial";
-            ctx.fillText(id === selfId ? "YOU" : shortId(id), screen.x + 10, screen.y - 10);
-            ctx.fillText("(" + p.x.toFixed(1) + ", " + p.z.toFixed(1) + ")", screen.x + 10, screen.y + 6);
+            ctx.font = "11px Arial";
+            ctx.fillStyle = "#333";
+            ctx.fillText("(" + p.x.toFixed(1) + ", " + p.z.toFixed(1) + ")", screen.x, screen.y + 18);
         }
+
+        ctx.textAlign = "left";
+    }
+
+    function drawHealthBar(screen, hp, maxHp) {
+        const width = 36;
+        const height = 5;
+
+        const safeMaxHp = maxHp || 100;
+        const safeHp = hp === undefined ? safeMaxHp : hp;
+        const rate = Math.max(0, Math.min(safeHp / safeMaxHp, 1));
+
+        const x = screen.x - width / 2;
+        const y = screen.y - 22;
+
+        ctx.fillStyle = "#222";
+        ctx.fillRect(x, y, width, height);
+
+        ctx.fillStyle = rate > 0.5 ? "#4caf50" : rate > 0.25 ? "#ffb300" : "#e53935";
+        ctx.fillRect(x, y, width * rate, height);
+
+        ctx.strokeStyle = "#000";
+        ctx.lineWidth = 1;
+        ctx.strokeRect(x, y, width, height);
     }
 
     function drawGatherHint() {
@@ -618,6 +713,7 @@
         drawPlayers();
         drawGatherHint();
         drawFloatingTexts();
+        drawSystemMessages();
         drawCameraInfo();
     }
 
@@ -626,6 +722,14 @@
         return tag === "input" || tag === "textarea";
     }
 
+    function addSystemMessage(text, color) {
+        systemMessages.push({
+            text,
+            color: color || "#333",
+            createdAt: performance.now(),
+            duration: 2000
+        });
+    }
 
     document.addEventListener("keydown", (e) => {
         if (isTypingTarget(e)) return;
@@ -663,7 +767,7 @@
     loadDefaultUID();
     renderInventory({});
     animationLoop();
-    
+
 </script>
 
 </body>

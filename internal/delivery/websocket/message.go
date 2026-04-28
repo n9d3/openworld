@@ -10,6 +10,8 @@ const (
 	MessageTypePlayerInput  = "player.input"
 	MessageTypePlayerMoved  = "player.moved"
 	MessageTypePlayerGather = "player.gather"
+	MessageTypePlayerJoined = "player.joined"
+	MessageTypePlayerLeft   = "player.left"
 
 	// inventory
 	MessageTypeInventorySnapshot = "inventory.snapshot"

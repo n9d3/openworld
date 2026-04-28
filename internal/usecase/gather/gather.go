@@ -54,7 +54,7 @@ func (u *Usecase) Execute(ctx context.Context, in Input) (*Output, error) {
 	if !ok {
 		return &Output{Gathered: false}, nil
 	}
-	
+
 	nodes := u.World.ListResources()
 
 	for _, n := range nodes {
@@ -69,10 +69,23 @@ func (u *Usecase) Execute(ctx context.Context, in Input) (*Output, error) {
 			continue
 		}
 
-		itemID := n.Type.ItemID()
+		var firstItemID string
 
-		if err := u.InventoryRepo.AddItem(ctx, in.PlayerID, itemID, 1); err != nil {
-			return nil, err
+		for _, drop := range n.Drops {
+			itemID := string(drop.ItemID)
+			qty := int(drop.Qty)
+
+			if qty <= 0 {
+				continue
+			}
+
+			if firstItemID == "" {
+				firstItemID = itemID
+			}
+
+			if err := u.InventoryRepo.AddItem(ctx, in.PlayerID, itemID, qty); err != nil {
+				return nil, err
+			}
 		}
 
 		inv, err := u.InventoryRepo.List(ctx, in.PlayerID)
@@ -85,7 +98,7 @@ func (u *Usecase) Execute(ctx context.Context, in Input) (*Output, error) {
 			Gathered:     true,
 			ResourceID:   n.ID,
 			ResourceType: string(n.Type),
-			ItemID:       itemID,
+			ItemID:       firstItemID,
 		}, nil
 	}
 

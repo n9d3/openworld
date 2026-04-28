@@ -95,12 +95,14 @@ func (h *Handler) Connect(c echo.Context) error {
 	}
 
 	var x, y, z float64
+	playerName := "Unknown"
 
 	p, err := h.PlayerRepo.GetByID(c.Request().Context(), client.PlayerID)
 	if err == nil {
 		x = p.PosX
 		y = p.PosY
 		z = p.PosZ
+		playerName = p.Name
 	} else {
 		h.Logger.Warn().
 			Err(err).
@@ -109,9 +111,9 @@ func (h *Handler) Connect(c echo.Context) error {
 	}
 
 	y = h.World.GetHeight(x, z)
-	self := h.State.SetInitialPosition(client.PlayerID, x, y, z)
+	self := h.State.SetInitialPlayer(client.PlayerID, playerName, x, y, z)
 
-	initMsg, _ := json.Marshal(Message{
+	initMsg := MustMessage(Message{
 		Type: "world.init",
 		Data: jsonutil.MustRawMessage(map[string]any{
 			"self":      self,
@@ -121,6 +123,13 @@ func (h *Handler) Connect(c echo.Context) error {
 	})
 
 	client.Send <- initMsg
+
+	h.Hub.BroadcastExcept(client.PlayerID, MustMessage(Message{
+		Type: MessageTypePlayerJoined,
+		Data: jsonutil.MustRawMessage(map[string]any{
+			"player": self,
+		}),
+	}))
 
 	h.Logger.Info().
 		Str("playerID", client.PlayerID).
@@ -137,6 +146,13 @@ func (h *Handler) readPump(c *Client) {
 		c.Hub.Unregister(c)
 		h.State.Remove(c.PlayerID)
 		_ = c.Conn.Close()
+
+		h.Hub.BroadcastAll(MustMessage(Message{
+			Type: MessageTypePlayerLeft,
+			Data: jsonutil.MustRawMessage(map[string]any{
+				"playerId": c.PlayerID,
+			}),
+		}))
 
 		h.Logger.Info().
 			Str("playerID", c.PlayerID).

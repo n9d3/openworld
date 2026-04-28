@@ -3,10 +3,15 @@ package websocket
 import "sync"
 
 type PlayerState struct {
-	PlayerID string  `json:"playerId"`
-	X        float64 `json:"x"`
-	Y        float64 `json:"y"`
-	Z        float64 `json:"z"`
+	PlayerID string `json:"playerId"`
+	Name     string `json:"name"`
+
+	X float64 `json:"x"`
+	Y float64 `json:"y"`
+	Z float64 `json:"z"`
+
+	HP    int `json:"hp"`
+	MaxHP int `json:"maxHp"`
 
 	InputDX float64 `json:"-"`
 	InputDZ float64 `json:"-"`
@@ -26,20 +31,23 @@ func NewStateStore() *StateStore {
 }
 
 // 初始（從 DB 載入）
-func (s *StateStore) SetInitialPosition(playerID string, x, y, z float64) PlayerState {
+func (s *StateStore) SetInitialPlayer(playerID, name string, x, y, z float64) PlayerState {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 
-	state := PlayerState{
+	p := PlayerState{
 		PlayerID: playerID,
+		Name:     name,
 		X:        x,
 		Y:        y,
 		Z:        z,
+		HP:       100,
+		MaxHP:    100,
 		Dirty:    false,
 	}
 
-	s.players[playerID] = state
-	return state
+	s.players[playerID] = p
+	return p
 }
 
 // 移動（client 操作）
@@ -47,16 +55,14 @@ func (s *StateStore) SetPosition(playerID string, x, y, z float64) PlayerState {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 
-	state := PlayerState{
-		PlayerID: playerID,
-		X:        x,
-		Y:        y,
-		Z:        z,
-		Dirty:    true,
-	}
+	p := s.players[playerID]
+	p.X = x
+	p.Y = y
+	p.Z = z
+	p.Dirty = true
 
-	s.players[playerID] = state
-	return state
+	s.players[playerID] = p
+	return p
 }
 
 func (s *StateStore) GetPosition(playerID string) (PlayerState, bool) {
