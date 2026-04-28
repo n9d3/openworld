@@ -15,8 +15,8 @@ import (
 	"github.com/n9d3/openworld/internal/infrastructure/persistence/sqlstore"
 	jwtinfra "github.com/n9d3/openworld/internal/infrastructure/security/jwt"
 	"github.com/n9d3/openworld/internal/runtime"
-	runtimepkg "github.com/n9d3/openworld/internal/runtime"
 	authuc "github.com/n9d3/openworld/internal/usecase/auth"
+	"github.com/n9d3/openworld/internal/usecase/craft"
 	gatheruc "github.com/n9d3/openworld/internal/usecase/gather"
 	playeruc "github.com/n9d3/openworld/internal/usecase/player"
 )
@@ -63,6 +63,7 @@ func main() {
 	createPlayerUC := playeruc.NewCreatePlayerUsecase(playerRepo, jwtSvc)
 	getProfileUC := playeruc.NewGetProfileUsecase(playerRepo)
 	gatherUC := gatheruc.NewGatherUsecase(inventoryRepo, world, cooldownStore)
+	craftUC := craft.NewCraftUsecase(inventoryRepo)
 
 	// 6. Realtime background loops
 	tickLoop := &runtime.TickLoop{
@@ -87,7 +88,7 @@ func main() {
 		Hub:    hub,
 	}
 
-	gameRuntime := &runtimepkg.GameRuntime{
+	gameRuntime := &runtime.GameRuntime{
 		TickLoop:        tickLoop,
 		Saver:           saver,
 		ResourceRespawn: resourceRespawnLoop,
@@ -106,6 +107,7 @@ func main() {
 		playerRepo,
 		inventoryRepo,
 		gatherUC,
+		craftUC,
 		world,
 	)
 

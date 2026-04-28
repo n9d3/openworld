@@ -15,6 +15,7 @@
         .ok { color: green; font-weight: bold; }
         .bad { color: red; font-weight: bold; }
         .hint { color: #666; font-size: 13px; }
+
         .inventory-box {
             display: flex;
             gap: 8px;
@@ -33,12 +34,39 @@
             font-size: 14px;
         }
 
-        .inventory-icon {
-            font-size: 18px;
+        .inventory-icon { font-size: 18px; }
+        .inventory-qty { font-weight: bold; }
+
+        .crafting-box {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 6px;
         }
 
-        .inventory-qty {
-            font-weight: bold;
+        .recipe-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 8px 10px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            background: #fafafa;
+        }
+
+        .recipe-main {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .recipe-title { font-weight: bold; }
+        .recipe-requirements { font-size: 13px; color: #555; }
+
+        .recipe-card button:disabled {
+            cursor: not-allowed;
+            opacity: 0.45;
         }
     </style>
 </head>
@@ -62,10 +90,17 @@
     <div class="row">Player ID: <span id="playerId" class="mono">-</span></div>
     <div class="row">Token: <span id="tokenStatus" class="mono">-</span></div>
     <div class="row">Position: <span id="position" class="mono">-</span></div>
+
     <div class="row">
         <div><b>Inventory</b></div>
         <div id="inventory" class="inventory-box"></div>
     </div>
+
+    <div class="row">
+        <div><b>Crafting</b></div>
+        <div id="crafting" class="crafting-box"></div>
+    </div>
+
     <div class="row">Resources: <span id="resourceCount" class="mono">0</span></div>
 </div>
 
@@ -78,7 +113,6 @@
     <div class="hint">紅色是自己，藍色是其他玩家，綠色方塊是資源，黃色是可採集資源。</div>
 </div>
 
-
 <script>
     let ws;
     let players = {};
@@ -89,18 +123,34 @@
     let keys = {};
     let inputTimer = null;
     let floatingTexts = [];
-    let lastInventory = {};
     let systemMessages = [];
+    let lastInventory = {};
+    let currentInventory = {};
 
     const canvas = document.getElementById("game");
     const ctx = canvas.getContext("2d");
-
     const SCALE = 20;
 
     const ITEM_META = {
         wood:  { label: "Wood",  icon: "🪵", color: "#8d6e63" },
         stone: { label: "Stone", icon: "🪨", color: "#607d8b" },
+        axe:   { label: "Axe",   icon: "🪓", color: "#795548" },
     };
+
+    const RECIPES = [
+        {
+            id: "axe",
+            label: "Axe",
+            icon: "🪓",
+            ingredients: [
+                { itemId: "wood", qty: 3 },
+                { itemId: "stone", qty: 2 },
+            ],
+            outputs: [
+                { itemId: "axe", qty: 1 },
+            ],
+        },
+    ];
 
     function setText(id, value) {
         document.getElementById(id).innerText = value || "-";
@@ -194,6 +244,8 @@
 
         players = {};
         resources = {};
+        floatingTexts = [];
+        systemMessages = [];
         updateResourceCount();
 
         const protocol = location.protocol === "https:" ? "wss" : "ws";
@@ -235,7 +287,6 @@
                         resources[r.id] = r;
                     });
                 }
-
                 updateResourceCount();
             }
 
@@ -251,7 +302,6 @@
 
             if (msg.type === "player.moved") {
                 const id = msg.data.playerId;
-
                 players[id] = {
                     ...(players[id] || {}),
                     ...msg.data
@@ -260,6 +310,21 @@
                 if (id === selfId) {
                     updatePositionText(players[id]);
                 }
+            }
+
+            if (msg.type === "player.joined") {
+                const p = msg.data.player;
+                if (p && p.playerId) {
+                    players[p.playerId] = p;
+                    addSystemMessage(`+ ${p.name || p.playerId} joined`, "#2e7d32");
+                }
+            }
+
+            if (msg.type === "player.left") {
+                const id = msg.data.playerId;
+                const name = players[id]?.name || id;
+                delete players[id];
+                addSystemMessage(`- ${name} left`, "#c62828");
             }
 
             if (msg.type === "resource.removed") {
@@ -311,27 +376,6 @@
                     renderInventory(newInv);
                 }
             }
-
-            if (msg.type === "player.joined") {
-                const p = msg.data.player;
-                if (p && p.playerId) {
-                    players[p.playerId] = p;
-
-                    addSystemMessage(`+ ${p.name || p.playerId} joined`, "#2e7d32");
-                }
-            }
-
-            if (msg.type === "player.left") {
-                const id = msg.data.playerId;
-
-                const name = players[id]?.name || id;
-
-                delete players[id];
-
-                addSystemMessage(`- ${name} left`, "#c62828");
-            }
-
-            draw();
         };
     }
 
@@ -372,6 +416,17 @@
         }));
     }
 
+    function sendCraft(recipeId) {
+        if (!ws || ws.readyState !== WebSocket.OPEN) return;
+
+        ws.send(JSON.stringify({
+            type: "player.craft",
+            data: {
+                recipeId: recipeId
+            }
+        }));
+    }
+
     function startInputLoop() {
         stopInputLoop();
         inputTimer = setInterval(sendInput, 50);
@@ -390,7 +445,6 @@
 
     function worldToScreen(x, z) {
         const self = getSelf();
-
         const originX = canvas.width / 2;
         const originY = canvas.height / 2;
 
@@ -418,6 +472,15 @@
         });
     }
 
+    function addSystemMessage(text, color) {
+        systemMessages.push({
+            text,
+            color: color || "#333",
+            createdAt: performance.now(),
+            duration: 2000
+        });
+    }
+
     function getNearestResource() {
         const self = getSelf();
         if (!self) return null;
@@ -427,7 +490,6 @@
 
         for (const id in resources) {
             const r = resources[id];
-
             const dx = self.x - r.x;
             const dz = self.z - r.z;
             const distSq = dx * dx + dz * dz;
@@ -446,17 +508,20 @@
     }
 
     function renderInventory(inv) {
+        currentInventory = {...(inv || {})};
+
         const el = document.getElementById("inventory");
         el.innerHTML = "";
 
-        const keys = Object.keys(inv || {});
+        const keys = Object.keys(currentInventory);
         if (keys.length === 0) {
             el.innerHTML = `<span class="mono">Empty</span>`;
+            renderCrafting();
             return;
         }
 
         keys.forEach((itemId) => {
-            const qty = inv[itemId];
+            const qty = currentInventory[itemId];
             const meta = ITEM_META[itemId] || {
                 label: itemId,
                 icon: "📦",
@@ -468,10 +533,54 @@
             div.style.borderColor = meta.color;
 
             div.innerHTML = `
-            <span class="inventory-icon">${meta.icon}</span>
-            <span>${meta.label}</span>
-            <span class="inventory-qty" style="color:${meta.color}">x${qty}</span>
-        `;
+                <span class="inventory-icon">${meta.icon}</span>
+                <span>${meta.label}</span>
+                <span class="inventory-qty" style="color:${meta.color}">x${qty}</span>
+            `;
+
+            el.appendChild(div);
+        });
+
+        renderCrafting();
+    }
+
+    function hasEnoughItems(recipe) {
+        return recipe.ingredients.every((ing) => {
+            return (currentInventory[ing.itemId] || 0) >= ing.qty;
+        });
+    }
+
+    function renderCrafting() {
+        const el = document.getElementById("crafting");
+        el.innerHTML = "";
+
+        RECIPES.forEach((recipe) => {
+            const canCraft = hasEnoughItems(recipe);
+
+            const reqText = recipe.ingredients.map((ing) => {
+                const meta = ITEM_META[ing.itemId] || { label: ing.itemId, icon: "📦" };
+                const owned = currentInventory[ing.itemId] || 0;
+                return `${meta.icon} ${meta.label} ${owned}/${ing.qty}`;
+            }).join(" · ");
+
+            const outText = recipe.outputs.map((out) => {
+                const meta = ITEM_META[out.itemId] || { label: out.itemId, icon: "📦" };
+                return `${meta.icon} ${meta.label} x${out.qty}`;
+            }).join(" · ");
+
+            const div = document.createElement("div");
+            div.className = "recipe-card";
+
+            div.innerHTML = `
+                <div class="recipe-main">
+                    <div class="recipe-title">${recipe.icon} ${recipe.label}</div>
+                    <div class="recipe-requirements">Need: ${reqText}</div>
+                    <div class="recipe-requirements">Make: ${outText}</div>
+                </div>
+                <button ${canCraft ? "" : "disabled"} onclick="sendCraft('${recipe.id}')">
+                    Craft
+                </button>
+            `;
 
             el.appendChild(div);
         });
@@ -479,7 +588,6 @@
 
     function drawGrid() {
         const self = getSelf();
-
         ctx.strokeStyle = "#eee";
         ctx.lineWidth = 1;
 
@@ -525,39 +633,13 @@
         ctx.stroke();
     }
 
-    function drawSystemMessages() {
-        const now = performance.now();
-        const next = [];
+    function drawWorldBounds() {
+        const min = worldToScreen(-50, -50);
+        const max = worldToScreen(50, 50);
 
-        let y = 20;
-
-        for (const msg of systemMessages) {
-            const elapsed = now - msg.createdAt;
-            const progress = elapsed / msg.duration;
-
-            if (progress >= 1) {
-                continue;
-            }
-
-            const alpha = 1 - progress;
-
-            ctx.globalAlpha = alpha;
-
-            ctx.fillStyle = "rgba(255,255,255,0.9)";
-            ctx.fillRect(10, y - 14, 220, 22);
-
-            ctx.fillStyle = msg.color;
-            ctx.font = "14px Arial";
-            ctx.textAlign = "left";
-            ctx.fillText(msg.text, 16, y);
-
-            ctx.globalAlpha = 1;
-
-            y += 26;
-            next.push(msg);
-        }
-
-        systemMessages = next;
+        ctx.strokeStyle = "#444";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(min.x, min.y, max.x - min.x, max.y - min.y);
     }
 
     function drawResources() {
@@ -583,8 +665,30 @@
 
             ctx.fillStyle = "#111";
             ctx.font = "12px Arial";
+            ctx.textAlign = "left";
             ctx.fillText(r.type + " " + shortId(r.id), p.x + 10, p.y - 10);
         }
+    }
+
+    function drawHealthBar(screen, hp, maxHp) {
+        const width = 36;
+        const height = 5;
+        const safeMaxHp = maxHp || 100;
+        const safeHp = hp === undefined ? safeMaxHp : hp;
+        const rate = Math.max(0, Math.min(safeHp / safeMaxHp, 1));
+
+        const x = screen.x - width / 2;
+        const y = screen.y - 22;
+
+        ctx.fillStyle = "#222";
+        ctx.fillRect(x, y, width, height);
+
+        ctx.fillStyle = rate > 0.5 ? "#4caf50" : rate > 0.25 ? "#ffb300" : "#e53935";
+        ctx.fillRect(x, y, width * rate, height);
+
+        ctx.strokeStyle = "#000";
+        ctx.lineWidth = 1;
+        ctx.strokeRect(x, y, width, height);
     }
 
     function drawPlayers() {
@@ -593,7 +697,6 @@
         for (const id in players) {
             const p = players[id];
             const screen = worldToScreen(p.x, p.z);
-
             const hp = p.hp ?? 100;
             const maxHp = p.maxHp ?? 100;
             const label = p.name || shortId(id);
@@ -617,28 +720,6 @@
         ctx.textAlign = "left";
     }
 
-    function drawHealthBar(screen, hp, maxHp) {
-        const width = 36;
-        const height = 5;
-
-        const safeMaxHp = maxHp || 100;
-        const safeHp = hp === undefined ? safeMaxHp : hp;
-        const rate = Math.max(0, Math.min(safeHp / safeMaxHp, 1));
-
-        const x = screen.x - width / 2;
-        const y = screen.y - 22;
-
-        ctx.fillStyle = "#222";
-        ctx.fillRect(x, y, width, height);
-
-        ctx.fillStyle = rate > 0.5 ? "#4caf50" : rate > 0.25 ? "#ffb300" : "#e53935";
-        ctx.fillRect(x, y, width * rate, height);
-
-        ctx.strokeStyle = "#000";
-        ctx.lineWidth = 1;
-        ctx.strokeRect(x, y, width, height);
-    }
-
     function drawGatherHint() {
         const nearest = getNearestResource();
         if (!nearest) return;
@@ -648,7 +729,63 @@
 
         ctx.fillStyle = "#111";
         ctx.font = "16px Arial";
+        ctx.textAlign = "left";
         ctx.fillText("Press E to gather " + nearest.type, 20, 32);
+    }
+
+    function drawFloatingTexts() {
+        const now = performance.now();
+        const next = [];
+
+        for (const ft of floatingTexts) {
+            const elapsed = now - ft.createdAt;
+            const progress = Math.min(elapsed / ft.duration, 1);
+            if (progress >= 1) continue;
+
+            const p = worldToScreen(ft.x, ft.z);
+            const yOffset = progress * 36;
+            const alpha = 1 - progress;
+
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = ft.color;
+            ctx.font = "bold 16px Arial";
+            ctx.textAlign = "left";
+            ctx.fillText(ft.text, p.x + 12, p.y - 24 - yOffset);
+            ctx.globalAlpha = 1;
+
+            next.push(ft);
+        }
+
+        floatingTexts = next;
+    }
+
+    function drawSystemMessages() {
+        const now = performance.now();
+        const next = [];
+        let y = 20;
+
+        for (const msg of systemMessages) {
+            const elapsed = now - msg.createdAt;
+            const progress = elapsed / msg.duration;
+            if (progress >= 1) continue;
+
+            const alpha = 1 - progress;
+            ctx.globalAlpha = alpha;
+
+            ctx.fillStyle = "rgba(255,255,255,0.9)";
+            ctx.fillRect(10, y - 14, 220, 22);
+
+            ctx.fillStyle = msg.color;
+            ctx.font = "14px Arial";
+            ctx.textAlign = "left";
+            ctx.fillText(msg.text, 16, y);
+            ctx.globalAlpha = 1;
+
+            y += 26;
+            next.push(msg);
+        }
+
+        systemMessages = next;
     }
 
     function drawCameraInfo() {
@@ -660,49 +797,8 @@
 
         ctx.fillStyle = "#333";
         ctx.font = "12px Arial";
+        ctx.textAlign = "left";
         ctx.fillText("Camera follows YOU", canvas.width - 158, 31);
-    }
-
-    function drawWorldBounds() {
-        const min = worldToScreen(-50, -50);
-        const max = worldToScreen(50, 50);
-
-        const x = min.x;
-        const y = min.y;
-        const w = max.x - min.x;
-        const h = max.y - min.y;
-
-        ctx.strokeStyle = "#444";
-        ctx.lineWidth = 3;
-        ctx.strokeRect(x, y, w, h);
-    }
-
-    function drawFloatingTexts() {
-        const now = performance.now();
-        const next = [];
-
-        for (const ft of floatingTexts) {
-            const elapsed = now - ft.createdAt;
-            const progress = Math.min(elapsed / ft.duration, 1);
-
-            if (progress >= 1) {
-                continue;
-            }
-
-            const p = worldToScreen(ft.x, ft.z);
-            const yOffset = progress * 36;
-            const alpha = 1 - progress;
-
-            ctx.globalAlpha = alpha;
-            ctx.fillStyle = ft.color;
-            ctx.font = "bold 16px Arial";
-            ctx.fillText(ft.text, p.x + 12, p.y - 24 - yOffset);
-            ctx.globalAlpha = 1;
-
-            next.push(ft);
-        }
-
-        floatingTexts = next;
     }
 
     function draw() {
@@ -720,15 +816,6 @@
     function isTypingTarget(e) {
         const tag = e.target.tagName.toLowerCase();
         return tag === "input" || tag === "textarea";
-    }
-
-    function addSystemMessage(text, color) {
-        systemMessages.push({
-            text,
-            color: color || "#333",
-            createdAt: performance.now(),
-            duration: 2000
-        });
     }
 
     document.addEventListener("keydown", (e) => {
@@ -752,7 +839,6 @@
         if (isTypingTarget(e)) return;
 
         const key = e.key.toLowerCase();
-
         if (["w", "a", "s", "d"].includes(key)) {
             keys[key] = false;
             e.preventDefault();
@@ -767,7 +853,6 @@
     loadDefaultUID();
     renderInventory({});
     animationLoop();
-
 </script>
 
 </body>

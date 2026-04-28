@@ -12,6 +12,7 @@ const (
 	MessageTypePlayerGather = "player.gather"
 	MessageTypePlayerJoined = "player.joined"
 	MessageTypePlayerLeft   = "player.left"
+	MessageTypePlayerCraft  = "player.craft"
 
 	// inventory
 	MessageTypeInventorySnapshot = "inventory.snapshot"

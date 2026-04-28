@@ -6,6 +6,7 @@ import (
 	"math"
 
 	"github.com/n9d3/openworld/internal/shared/jsonutil"
+	"github.com/n9d3/openworld/internal/usecase/craft"
 	gatheruc "github.com/n9d3/openworld/internal/usecase/gather"
 )
 
@@ -15,6 +16,8 @@ func (h *Handler) handleMessage(c *Client, msg Message) {
 		h.handlePlayerInput(c, msg.Data)
 	case MessageTypePlayerGather:
 		h.handlePlayerGather(c)
+	case MessageTypePlayerCraft:
+		h.handlePlayerCraft(c, msg.Data)
 	default:
 		h.Logger.Debug().
 			Str("type", msg.Type).
@@ -83,5 +86,28 @@ func (h *Handler) handlePlayerGather(c *Client) {
 			"id":   out.ResourceID,
 			"type": out.ResourceType,
 		}),
+	}))
+}
+
+func (h *Handler) handlePlayerCraft(c *Client, raw json.RawMessage) {
+	var req struct {
+		RecipeID string `json:"recipeId"`
+	}
+
+	if err := json.Unmarshal(raw, &req); err != nil {
+		return
+	}
+
+	out, err := h.CraftUC.Execute(context.Background(), craft.Input{
+		PlayerID: c.PlayerID,
+		RecipeID: req.RecipeID,
+	})
+	if err != nil || !out.Success {
+		return
+	}
+
+	h.Hub.SendTo(c.PlayerID, MustMessage(Message{
+		Type: MessageTypeInventoryUpdated,
+		Data: jsonutil.MustRawMessage(out.Inventory),
 	}))
 }

@@ -14,6 +14,7 @@ import (
 	"github.com/n9d3/openworld/internal/domain/world"
 	jwtinfra "github.com/n9d3/openworld/internal/infrastructure/security/jwt"
 	"github.com/n9d3/openworld/internal/shared/jsonutil"
+	"github.com/n9d3/openworld/internal/usecase/craft"
 	gatheruc "github.com/n9d3/openworld/internal/usecase/gather"
 )
 
@@ -25,6 +26,7 @@ type Handler struct {
 	PlayerRepo    playerdomain.Repository
 	InventoryRepo inventorydomain.Repository
 	GatherUC      *gatheruc.Usecase
+	CraftUC       *craft.Usecase
 	World         *world.World
 }
 
@@ -36,6 +38,7 @@ func NewHandler(
 	playerRepo playerdomain.Repository,
 	inventoryRepo inventorydomain.Repository,
 	gatherUC *gatheruc.Usecase,
+	craftUC *craft.Usecase,
 	world *world.World,
 ) *Handler {
 	return &Handler{
@@ -46,6 +49,7 @@ func NewHandler(
 		PlayerRepo:    playerRepo,
 		InventoryRepo: inventoryRepo,
 		GatherUC:      gatherUC,
+		CraftUC:       craftUC,
 		World:         world,
 	}
 }
