@@ -1,19 +1,20 @@
-package websocket
+package runtime
 
 import (
 	"context"
-	"encoding/json"
 	"time"
 
 	"github.com/rs/zerolog"
 
+	"github.com/n9d3/openworld/internal/delivery/websocket"
 	worlddomain "github.com/n9d3/openworld/internal/domain/world"
+	"github.com/n9d3/openworld/internal/shared/jsonutil"
 )
 
 type TickLoop struct {
 	Logger zerolog.Logger
-	State  *StateStore
-	Hub    *Hub
+	State  *websocket.StateStore
+	Hub    *websocket.Hub
 	World  *worlddomain.World
 
 	TickRate time.Duration
@@ -63,13 +64,16 @@ func (t *TickLoop) step(dt float64) {
 
 		newX := cur.X + cur.InputDX*t.Speed*dt
 		newZ := cur.Z + cur.InputDZ*t.Speed*dt
+
+		newX, newZ = worlddomain.ClampPosition(newX, newZ)
+
 		newY := t.World.GetHeight(newX, newZ)
 
 		state := t.State.SetPosition(cur.PlayerID, newX, newY, newZ)
 
-		out, _ := json.Marshal(Message{
-			Type: MessageTypePlayerMoved,
-			Data: mustJSON(PlayerMovedData{
+		out := websocket.MustMessage(websocket.Message{
+			Type: websocket.MessageTypePlayerMoved,
+			Data: jsonutil.MustRawMessage(websocket.PlayerMovedData{
 				PlayerID: state.PlayerID,
 				X:        state.X,
 				Y:        state.Y,
@@ -77,7 +81,6 @@ func (t *TickLoop) step(dt float64) {
 			}),
 		})
 
-		//t.Hub.BroadcastExcept(cur.PlayerID, out)
 		t.Hub.BroadcastAll(out)
 	}
 }

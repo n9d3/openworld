@@ -11,8 +11,11 @@ import (
 	router "github.com/n9d3/openworld/internal/delivery/http/router"
 	ws "github.com/n9d3/openworld/internal/delivery/websocket"
 	worlddomain "github.com/n9d3/openworld/internal/domain/world"
+	"github.com/n9d3/openworld/internal/infrastructure/memory"
 	"github.com/n9d3/openworld/internal/infrastructure/persistence/sqlstore"
 	jwtinfra "github.com/n9d3/openworld/internal/infrastructure/security/jwt"
+	"github.com/n9d3/openworld/internal/runtime"
+	runtimepkg "github.com/n9d3/openworld/internal/runtime"
 	authuc "github.com/n9d3/openworld/internal/usecase/auth"
 	gatheruc "github.com/n9d3/openworld/internal/usecase/gather"
 	playeruc "github.com/n9d3/openworld/internal/usecase/player"
@@ -46,6 +49,8 @@ func main() {
 	sessionRepo := &sqlstore.SessionRepo{DB: res.DB}
 	inventoryRepo := &sqlstore.InventoryRepo{DB: res.DB}
 
+	cooldownStore := memory.NewCooldownStore()
+
 	// 4. Security services
 	ttl, err := time.ParseDuration(res.Config.Auth.AccessTokenTTL)
 	if err != nil {
@@ -57,10 +62,10 @@ func main() {
 	loginUC := authuc.NewLoginUsecase(accountRepo, playerRepo, sessionRepo, jwtSvc)
 	createPlayerUC := playeruc.NewCreatePlayerUsecase(playerRepo, jwtSvc)
 	getProfileUC := playeruc.NewGetProfileUsecase(playerRepo)
-	gatherUC := gatheruc.NewGatherUsecase(inventoryRepo, world)
+	gatherUC := gatheruc.NewGatherUsecase(inventoryRepo, world, cooldownStore)
 
 	// 6. Realtime background loops
-	tickLoop := &ws.TickLoop{
+	tickLoop := &runtime.TickLoop{
 		Logger:   res.Logger,
 		State:    state,
 		Hub:      hub,
@@ -68,26 +73,28 @@ func main() {
 		TickRate: 50 * time.Millisecond,
 		Speed:    5,
 	}
-	go tickLoop.Run(ctx)
-
-	saver := &ws.Saver{
+	saver := &runtime.Saver{
 		Logger: res.Logger,
 		State:  state,
 		UpdateFunc: func(playerID string, x, y, z float64) error {
 			return playerRepo.UpdatePosition(ctx, playerID, x, y, z)
 		},
 	}
-	go saver.Run(ctx)
 
-	resourceRespawnLoop := &ws.ResourceRespawnLoop{
-		Logger:   res.Logger,
-		World:    world,
-		Hub:      hub,
-		Interval: time.Second,
+	resourceRespawnLoop := &runtime.ResourceRespawnLoop{
+		Logger: res.Logger,
+		World:  world,
+		Hub:    hub,
 	}
 
-	go resourceRespawnLoop.Run(ctx)
-	
+	gameRuntime := &runtimepkg.GameRuntime{
+		TickLoop:        tickLoop,
+		Saver:           saver,
+		ResourceRespawn: resourceRespawnLoop,
+	}
+
+	gameRuntime.Run(ctx)
+
 	// 7. Handlers
 	authHandler := handler.NewAuthHandler(loginUC)
 	playerHandler := handler.NewPlayerHandler(createPlayerUC, getProfileUC)
@@ -97,6 +104,7 @@ func main() {
 		state,
 		jwtSvc,
 		playerRepo,
+		inventoryRepo,
 		gatherUC,
 		world,
 	)

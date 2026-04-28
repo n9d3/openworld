@@ -5,16 +5,8 @@ import (
 	"encoding/json"
 	"math"
 
+	"github.com/n9d3/openworld/internal/shared/jsonutil"
 	gatheruc "github.com/n9d3/openworld/internal/usecase/gather"
-)
-
-const (
-	MessageTypePlayerInput      = "player.input"
-	MessageTypePlayerMoved      = "player.moved"
-	MessageTypePlayerGather     = "player.gather"
-	MessageTypeInventoryUpdated = "inventory.updated"
-	MessageTypeResourceRemoved  = "resource.removed"
-	MessageTypeResourceSpawned  = "resource.spawned"
 )
 
 func (h *Handler) handleMessage(c *Client, msg Message) {
@@ -58,11 +50,6 @@ func clamp(v, min, max float64) float64 {
 	return v
 }
 
-func mustJSON(v any) json.RawMessage {
-	b, _ := json.Marshal(v)
-	return b
-}
-
 func (h *Handler) handlePlayerGather(c *Client) {
 	ctx := context.Background()
 
@@ -85,19 +72,16 @@ func (h *Handler) handlePlayerGather(c *Client) {
 		return
 	}
 
-	invMsg, _ := json.Marshal(Message{
+	c.Send <- MustMessage(Message{
 		Type: MessageTypeInventoryUpdated,
-		Data: mustJSON(out.Inventory),
+		Data: jsonutil.MustRawMessage(out.Inventory),
 	})
-	c.Send <- invMsg
 
-	resourceMsg, _ := json.Marshal(Message{
+	h.Hub.BroadcastAll(MustMessage(Message{
 		Type: MessageTypeResourceRemoved,
-		Data: mustJSON(map[string]any{
+		Data: jsonutil.MustRawMessage(map[string]any{
 			"id":   out.ResourceID,
 			"type": out.ResourceType,
 		}),
-	})
-
-	h.Hub.BroadcastAll(resourceMsg)
+	}))
 }

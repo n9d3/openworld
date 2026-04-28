@@ -4,6 +4,7 @@ import (
 	"context"
 	"time"
 
+	cooldowndomain "github.com/n9d3/openworld/internal/domain/cooldown"
 	inventorydomain "github.com/n9d3/openworld/internal/domain/inventory"
 	"github.com/n9d3/openworld/internal/domain/world"
 )
@@ -11,6 +12,7 @@ import (
 type Usecase struct {
 	InventoryRepo inventorydomain.Repository
 	World         *world.World
+	CooldownStore cooldowndomain.Store
 }
 
 type Input struct {
@@ -24,19 +26,35 @@ type Output struct {
 	Gathered     bool
 	ResourceID   string
 	ResourceType string
+	ItemID       string
 }
 
 func NewGatherUsecase(
 	inventoryRepo inventorydomain.Repository,
 	world *world.World,
+	cooldownStore cooldowndomain.Store,
 ) *Usecase {
 	return &Usecase{
 		InventoryRepo: inventoryRepo,
 		World:         world,
+		CooldownStore: cooldownStore,
 	}
 }
 
 func (u *Usecase) Execute(ctx context.Context, in Input) (*Output, error) {
+	ok, _, err := u.CooldownStore.Allow(
+		ctx,
+		in.PlayerID,
+		cooldowndomain.ActionGather,
+		500*time.Millisecond,
+	)
+	if err != nil {
+		return nil, err
+	}
+	if !ok {
+		return &Output{Gathered: false}, nil
+	}
+	
 	nodes := u.World.ListResources()
 
 	for _, n := range nodes {
@@ -47,11 +65,13 @@ func (u *Usecase) Execute(ctx context.Context, in Input) (*Output, error) {
 			continue
 		}
 
-		if !u.World.RemoveResource(n.ID, 10*time.Second) {
+		if !u.World.RemoveResource(n.ID) {
 			continue
 		}
 
-		if err := u.InventoryRepo.AddItem(ctx, in.PlayerID, n.Type, 1); err != nil {
+		itemID := n.Type.ItemID()
+
+		if err := u.InventoryRepo.AddItem(ctx, in.PlayerID, itemID, 1); err != nil {
 			return nil, err
 		}
 
@@ -64,7 +84,8 @@ func (u *Usecase) Execute(ctx context.Context, in Input) (*Output, error) {
 			Inventory:    inv,
 			Gathered:     true,
 			ResourceID:   n.ID,
-			ResourceType: n.Type,
+			ResourceType: string(n.Type),
+			ItemID:       itemID,
 		}, nil
 	}
 

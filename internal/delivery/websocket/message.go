@@ -2,15 +2,33 @@ package websocket
 
 import "encoding/json"
 
+const (
+	// generic
+	MessageTypeError = "error"
+
+	// player
+	MessageTypePlayerInput  = "player.input"
+	MessageTypePlayerMoved  = "player.moved"
+	MessageTypePlayerGather = "player.gather"
+
+	// inventory
+	MessageTypeInventorySnapshot = "inventory.snapshot"
+	MessageTypeInventoryUpdated  = "inventory.updated"
+
+	// resource
+	MessageTypeResourceSnapshot = "resource.snapshot"
+	MessageTypeResourceRemoved  = "resource.removed"
+	MessageTypeResourceSpawned  = "resource.spawned"
+)
+
 type Message struct {
 	Type string          `json:"type"`
 	Data json.RawMessage `json:"data,omitempty"`
 }
 
-type PlayerMoveData struct {
-	X float64 `json:"x"`
-	Y float64 `json:"y"`
-	Z float64 `json:"z"`
+type PlayerInputData struct {
+	DX float64 `json:"dx"`
+	DZ float64 `json:"dz"`
 }
 
 type PlayerMovedData struct {
@@ -20,7 +38,12 @@ type PlayerMovedData struct {
 	Z        float64 `json:"z"`
 }
 
-type PlayerInputData struct {
-	DX float64 `json:"dx"` // -1 ~ 1
-	DZ float64 `json:"dz"` // -1 ~ 1
+type GatherData struct {
+	X float64 `json:"x"`
+	Z float64 `json:"z"`
+}
+
+func MustMessage(msg Message) []byte {
+	b, _ := json.Marshal(msg)
+	return b
 }

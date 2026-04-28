@@ -9,20 +9,23 @@ import (
 	"github.com/labstack/echo/v4"
 	"github.com/rs/zerolog"
 
+	inventorydomain "github.com/n9d3/openworld/internal/domain/inventory"
 	playerdomain "github.com/n9d3/openworld/internal/domain/player"
 	"github.com/n9d3/openworld/internal/domain/world"
 	jwtinfra "github.com/n9d3/openworld/internal/infrastructure/security/jwt"
+	"github.com/n9d3/openworld/internal/shared/jsonutil"
 	gatheruc "github.com/n9d3/openworld/internal/usecase/gather"
 )
 
 type Handler struct {
-	Logger     zerolog.Logger
-	Hub        *Hub
-	State      *StateStore
-	JWT        *jwtinfra.Service
-	PlayerRepo playerdomain.Repository
-	GatherUC   *gatheruc.Usecase
-	World      *world.World
+	Logger        zerolog.Logger
+	Hub           *Hub
+	State         *StateStore
+	JWT           *jwtinfra.Service
+	PlayerRepo    playerdomain.Repository
+	InventoryRepo inventorydomain.Repository
+	GatherUC      *gatheruc.Usecase
+	World         *world.World
 }
 
 func NewHandler(
@@ -31,17 +34,19 @@ func NewHandler(
 	state *StateStore,
 	jwtSvc *jwtinfra.Service,
 	playerRepo playerdomain.Repository,
+	inventoryRepo inventorydomain.Repository,
 	gatherUC *gatheruc.Usecase,
 	world *world.World,
 ) *Handler {
 	return &Handler{
-		Logger:     logger,
-		Hub:        hub,
-		State:      state,
-		JWT:        jwtSvc,
-		PlayerRepo: playerRepo,
-		GatherUC:   gatherUC,
-		World:      world,
+		Logger:        logger,
+		Hub:           hub,
+		State:         state,
+		JWT:           jwtSvc,
+		PlayerRepo:    playerRepo,
+		InventoryRepo: inventoryRepo,
+		GatherUC:      gatherUC,
+		World:         world,
 	}
 }
 
@@ -80,6 +85,14 @@ func (h *Handler) Connect(c echo.Context) error {
 	}
 
 	h.Hub.Register(client)
+	SendResourceSnapshot(h.Hub, client.PlayerID, h.World.ListResources())
+	inv, err := h.InventoryRepo.List(c.Request().Context(), client.PlayerID)
+	if err == nil {
+		h.Hub.SendTo(client.PlayerID, MustMessage(Message{
+			Type: MessageTypeInventorySnapshot,
+			Data: jsonutil.MustRawMessage(inv),
+		}))
+	}
 
 	var x, y, z float64
 
@@ -100,7 +113,7 @@ func (h *Handler) Connect(c echo.Context) error {
 
 	initMsg, _ := json.Marshal(Message{
 		Type: "world.init",
-		Data: mustJSON(map[string]any{
+		Data: jsonutil.MustRawMessage(map[string]any{
 			"self":      self,
 			"players":   h.State.ListPlayersExcept(client.PlayerID),
 			"resources": h.World.ListResources(),

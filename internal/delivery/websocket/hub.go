@@ -2,6 +2,8 @@ package websocket
 
 import (
 	"sync"
+
+	"github.com/n9d3/openworld/internal/shared/jsonutil"
 )
 
 type Hub struct {
@@ -60,4 +62,28 @@ func (h *Hub) BroadcastAll(msg []byte) {
 		default:
 		}
 	}
+}
+
+func (h *Hub) SendTo(playerID string, msg []byte) {
+	h.mu.RLock()
+	defer h.mu.RUnlock()
+
+	c, ok := h.clients[playerID]
+	if !ok {
+		return
+	}
+
+	select {
+	case c.Send <- msg:
+	default:
+	}
+}
+
+func (h *Hub) SendError(playerID string, message string) {
+	h.SendTo(playerID, MustMessage(Message{
+		Type: MessageTypeError,
+		Data: jsonutil.MustRawMessage(map[string]any{
+			"message": message,
+		}),
+	}))
 }

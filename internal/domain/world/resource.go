@@ -1,24 +1,52 @@
 package world
 
-import "time"
+import (
+	"time"
+
+	"github.com/n9d3/openworld/internal/domain/item"
+)
+
+type ResourceType string
+
+const (
+	ResourceTypeTree ResourceType = "tree"
+	ResourceTypeRock ResourceType = "rock"
+)
+
+func (t ResourceType) ItemID() string {
+	switch t {
+	case ResourceTypeTree:
+		return "wood"
+	case ResourceTypeRock:
+		return "stone"
+	default:
+		return string(t)
+	}
+}
 
 type ResourceNode struct {
-	ID        string     `json:"id"`
-	Type      string     `json:"type"`
-	X         float64    `json:"x"`
-	Z         float64    `json:"z"`
-	Active    bool       `json:"active"`
-	RespawnAt *time.Time `json:"-"`
+	ID           string         `json:"id"`
+	Type         ResourceType   `json:"type"`
+	X            float64        `json:"x"`
+	Z            float64        `json:"z"`
+	Active       bool           `json:"active"`
+	Drops        []ResourceDrop `json:"-"`
+	RespawnAfter time.Duration  `json:"-"`
+	RespawnAt    *time.Time     `json:"-"`
+
+	MinX float64
+	MaxX float64
+	MinZ float64
+	MaxZ float64
+}
+
+type ResourceDrop struct {
+	ItemID item.ItemID `json:"itemId"`
+	Qty    int64       `json:"qty"`
 }
 
 func (w *World) initResources() {
-	w.resources["tree_1"] = &ResourceNode{
-		ID:     "tree_1",
-		Type:   "wood",
-		X:      3,
-		Z:      2,
-		Active: true,
-	}
+	w.SpawnFromConfig(DefaultResourceConfigs)
 }
 
 func (w *World) ListResources() []ResourceNode {
@@ -35,7 +63,7 @@ func (w *World) ListResources() []ResourceNode {
 	return result
 }
 
-func (w *World) RemoveResource(id string, respawnAfter time.Duration) bool {
+func (w *World) RemoveResource(id string) bool {
 	w.mu.Lock()
 	defer w.mu.Unlock()
 
@@ -44,10 +72,17 @@ func (w *World) RemoveResource(id string, respawnAfter time.Duration) bool {
 		return false
 	}
 
+	respawnAfter := r.RespawnAfter
+	if respawnAfter <= 0 {
+		respawnAfter = 10 * time.Second
+	}
+
 	respawnAt := time.Now().Add(respawnAfter)
 
 	r.Active = false
 	r.RespawnAt = &respawnAt
+
+	println("resource removed:", r.ID, "respawnAt:", respawnAt.String())
 
 	return true
 }
@@ -66,6 +101,10 @@ func (w *World) RespawnDueResources(now time.Time) []ResourceNode {
 		if now.Before(*r.RespawnAt) {
 			continue
 		}
+
+		// 👉 新位置
+		r.X = randomRange(r.MinX, r.MaxX)
+		r.Z = randomRange(r.MinZ, r.MaxZ)
 
 		r.Active = true
 		r.RespawnAt = nil

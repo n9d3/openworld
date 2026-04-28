@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title>OpenWorld Demo</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f7f7f7; }
+        .panel { margin-bottom: 12px; padding: 12px; background: white; border: 1px solid #ddd; border-radius: 8px; max-width: 760px; }
+        label { display: inline-block; width: 120px; margin-bottom: 6px; }
+        input { padding: 6px; width: 220px; margin-bottom: 6px; }
+        button { padding: 8px 12px; cursor: pointer; }
+        canvas { border: 1px solid #222; background: #fff; }
+        .row { margin: 4px 0; }
+        .mono { font-family: monospace; word-break: break-all; }
+        .ok { color: green; font-weight: bold; }
+        .bad { color: red; font-weight: bold; }
+        .hint { color: #666; font-size: 13px; }
+    </style>
+</head>
+<body>
+
+<h2>OpenWorld Demo Client</h2>
+
+<div class="panel">
+    <div class="row">
+        <label>帳號 ID</label>
+        <input id="uid" placeholder="例如 playerA" />
+        <button onclick="start()">Start / Login</button>
+        <button onclick="logoutLocal()">Clear Local</button>
+    </div>
+    <div class="hint">建議開兩個瀏覽器，用不同帳號 ID，例如 playerA / playerB。</div>
+</div>
+
+<div class="panel">
+    <div class="row">Status: <span id="status" class="bad">Disconnected</span></div>
+    <div class="row">Account ID: <span id="accountId" class="mono">-</span></div>
+    <div class="row">Player ID: <span id="playerId" class="mono">-</span></div>
+    <div class="row">Token: <span id="tokenStatus" class="mono">-</span></div>
+    <div class="row">Position: <span id="position" class="mono">-</span></div>
+    <div class="row">Inventory: <span id="inventory" class="mono">{}</span></div>
+    <div class="row">Resources: <span id="resourceCount" class="mono">0</span></div>
+</div>
+
+<canvas id="game" width="760" height="460"></canvas>
+
+<div class="panel">
+    <div><b>Controls</b></div>
+    <div>W / A / S / D 移動，放開按鍵停止。</div>
+    <div>E 採集附近資源。</div>
+    <div class="hint">紅色是自己，藍色是其他玩家，綠色方塊是資源，黃色是可採集資源。</div>
+</div>
+
+<script>
+    let ws;
+    let players = {};
+    let resources = {};
+    let selfId = null;
+    let accessToken = "";
+    let accountId = "";
+    let keys = {};
+    let inputTimer = null;
+
+    const canvas = document.getElementById("game");
+    const ctx = canvas.getContext("2d");
+
+    function setText(id, value) {
+        document.getElementById(id).innerText = value || "-";
+    }
+
+    function setStatus(text, ok) {
+        const el = document.getElementById("status");
+        el.innerText = text;
+        el.className = ok ? "ok" : "bad";
+    }
+
+    function shortId(id) {
+        if (!id) return "-";
+        return id.length > 8 ? id.slice(0, 8) : id;
+    }
+
+    function loadDefaultUID() {
+        let uid = localStorage.getItem("openworld_uid");
+        if (!uid) {
+            uid = "player-" + Math.floor(Math.random() * 100000);
+            localStorage.setItem("openworld_uid", uid);
+        }
+        document.getElementById("uid").value = uid;
+    }
+
+    function logoutLocal() {
+        localStorage.removeItem("openworld_uid");
+        location.reload();
+    }
+
+    async function start() {
+        const uidInput = document.getElementById("uid").value.trim();
+        if (!uidInput) {
+            alert("請輸入帳號 ID，例如 playerA");
+            return;
+        }
+
+        localStorage.setItem("openworld_uid", uidInput);
+        setStatus("Logging in...", false);
+
+        const login = await fetch("/api/v1/auth/login", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({ platform: "local", platformUserId: uidInput })
+        }).then(r => r.json());
+
+        if (login.error || !login.accessToken) {
+            console.error(login);
+            alert("Login failed");
+            setStatus("Login failed", false);
+            return;
+        }
+
+        accountId = login.accountId;
+        accessToken = login.accessToken;
+        selfId = login.playerId || "";
+
+        setText("accountId", accountId);
+        setText("playerId", selfId || "尚未建立角色");
+        setText("tokenStatus", accessToken.slice(0, 24) + "...");
+
+        if (!login.hasPlayer) {
+            const create = await fetch("/api/v1/players", {
+                method: "POST",
+                headers: {
+                    "Authorization": "Bearer " + accessToken,
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ name: uidInput })
+            }).then(r => r.json());
+
+            if (create.error || !create.accessToken) {
+                console.error(create);
+                alert("Create player failed");
+                setStatus("Create player failed", false);
+                return;
+            }
+
+            accessToken = create.accessToken;
+            selfId = create.id;
+
+            setText("playerId", selfId);
+            setText("tokenStatus", accessToken.slice(0, 24) + "...");
+        }
+
+        connectWS();
+    }
+
+    function connectWS() {
+        if (ws) ws.close();
+
+        players = {};
+        resources = {};
+        updateResourceCount();
+
+        const protocol = location.protocol === "https:" ? "wss" : "ws";
+        ws = new WebSocket(protocol + "://" + location.host + "/ws?token=" + encodeURIComponent(accessToken));
+
+        ws.onopen = () => {
+            setStatus("Connected", true);
+            startInputLoop();
+        };
+
+        ws.onclose = () => {
+            setStatus("Disconnected", false);
+            stopInputLoop();
+        };
+
+        ws.onerror = (e) => {
+            console.error("ws error", e);
+            setStatus("WS Error", false);
+        };
+
+        ws.onmessage = (e) => {
+            const msg = JSON.parse(e.data);
+
+            if (msg.type === "world.init") {
+                selfId = msg.data.self.playerId;
+                players[selfId] = msg.data.self;
+                setText("playerId", selfId);
+                updatePositionText(msg.data.self);
+
+                if (Array.isArray(msg.data.players)) {
+                    msg.data.players.forEach(p => {
+                        players[p.playerId] = p;
+                    });
+                }
+
+                resources = {};
+                if (Array.isArray(msg.data.resources)) {
+                    msg.data.resources.forEach(r => {
+                        resources[r.id] = r;
+                    });
+                }
+
+                updateResourceCount();
+            }
+
+            if (msg.type === "resource.snapshot") {
+                resources = {};
+                if (Array.isArray(msg.data.resources)) {
+                    msg.data.resources.forEach(r => {
+                        resources[r.id] = r;
+                    });
+                }
+
+                updateResourceCount();
+            }
+
+            if (msg.type === "player.moved") {
+                players[msg.data.playerId] = msg.data;
+
+                if (msg.data.playerId === selfId) {
+                    updatePositionText(msg.data);
+                }
+            }
+
+            if (msg.type === "resource.removed") {
+                delete resources[msg.data.id];
+                updateResourceCount();
+            }
+
+            if (msg.type === "resource.spawned") {
+                const r = msg.data.resource;
+
+                if (r && r.id) {
+                    resources[r.id] = r;
+                    updateResourceCount();
+                }
+            }
+
+            if (msg.type === "inventory.snapshot" || msg.type === "inventory.updated") {
+                setText("inventory", JSON.stringify(msg.data));
+            }
+
+            draw();
+        };
+    }
+
+    function updatePositionText(p) {
+        setText("position", "x=" + p.x.toFixed(2) + ", y=" + p.y.toFixed(2) + ", z=" + p.z.toFixed(2));
+    }
+
+    function updateResourceCount() {
+        setText("resourceCount", String(Object.keys(resources).length));
+    }
+
+    function getInput() {
+        let dx = 0;
+        let dz = 0;
+
+        if (keys["w"]) dz -= 1;
+        if (keys["s"]) dz += 1;
+        if (keys["a"]) dx -= 1;
+        if (keys["d"]) dx += 1;
+
+        return {dx, dz};
+    }
+
+    function sendInput() {
+        if (!ws || ws.readyState !== WebSocket.OPEN) return;
+
+        ws.send(JSON.stringify({
+            type: "player.input",
+            data: getInput()
+        }));
+    }
+
+    function sendGather() {
+        if (!ws || ws.readyState !== WebSocket.OPEN) return;
+
+        ws.send(JSON.stringify({
+            type: "player.gather"
+        }));
+    }
+
+    function startInputLoop() {
+        stopInputLoop();
+        inputTimer = setInterval(sendInput, 50);
+    }
+
+    function stopInputLoop() {
+        if (inputTimer) {
+            clearInterval(inputTimer);
+            inputTimer = null;
+        }
+    }
+
+    function getNearestResource() {
+        const self = players[selfId];
+        if (!self) return null;
+
+        let nearest = null;
+        let nearestDistSq = Infinity;
+
+        for (const id in resources) {
+            const r = resources[id];
+
+            const dx = self.x - r.x;
+            const dz = self.z - r.z;
+            const distSq = dx * dx + dz * dz;
+
+            if (distSq < nearestDistSq) {
+                nearest = r;
+                nearestDistSq = distSq;
+            }
+        }
+
+        // 後端目前距離判斷是 dx*dx + dz*dz < 4，所以前端也用 4
+        if (nearestDistSq < 4) {
+            return nearest;
+        }
+
+        return null;
+    }
+
+    function drawGrid() {
+        ctx.strokeStyle = "#eee";
+        ctx.lineWidth = 1;
+
+        for (let x = 0; x <= canvas.width; x += 20) {
+            ctx.beginPath();
+            ctx.moveTo(x, 0);
+            ctx.lineTo(x, canvas.height);
+            ctx.stroke();
+        }
+
+        for (let y = 0; y <= canvas.height; y += 20) {
+            ctx.beginPath();
+            ctx.moveTo(0, y);
+            ctx.lineTo(canvas.width, y);
+            ctx.stroke();
+        }
+    }
+
+    function worldToScreen(x, z) {
+        const originX = canvas.width / 2;
+        const originY = canvas.height / 2;
+
+        return {
+            x: originX + x * 20,
+            y: originY + z * 20
+        };
+    }
+
+    function drawResources() {
+        const nearest = getNearestResource();
+
+        for (const id in resources) {
+            const r = resources[id];
+            const p = worldToScreen(r.x, r.z);
+            const isNearest = nearest && nearest.id === r.id;
+
+            ctx.fillStyle = isNearest ? "#fbc02d" : "#43a047";
+            ctx.fillRect(p.x - 7, p.y - 7, 14, 14);
+
+            if (isNearest) {
+                ctx.strokeStyle = "#f57f17";
+                ctx.lineWidth = 3;
+                ctx.strokeRect(p.x - 10, p.y - 10, 20, 20);
+            }
+
+            ctx.fillStyle = "#111";
+            ctx.font = "12px Arial";
+            ctx.fillText(r.type + " " + shortId(r.id), p.x + 10, p.y - 10);
+        }
+    }
+
+    function drawPlayers() {
+        for (const id in players) {
+            const p = players[id];
+            const screen = worldToScreen(p.x, p.z);
+
+            ctx.fillStyle = id === selfId ? "#e53935" : "#1e88e5";
+            ctx.beginPath();
+            ctx.arc(screen.x, screen.y, 8, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = "#111";
+            ctx.font = "12px Arial";
+            ctx.fillText(id === selfId ? "YOU" : shortId(id), screen.x + 10, screen.y - 10);
+            ctx.fillText("(" + p.x.toFixed(1) + ", " + p.z.toFixed(1) + ")", screen.x + 10, screen.y + 6);
+        }
+    }
+
+    function drawGatherHint() {
+        const nearest = getNearestResource();
+        if (!nearest) return;
+
+        ctx.fillStyle = "#111";
+        ctx.font = "16px Arial";
+        ctx.fillText("Press E to gather " + nearest.type, 20, 30);
+    }
+
+    function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        drawGrid();
+        drawResources();
+        drawPlayers();
+        drawGatherHint();
+    }
+
+    function isTypingTarget(e) {
+        const tag = e.target.tagName.toLowerCase();
+        return tag === "input" || tag === "textarea";
+    }
+
+    document.addEventListener("keydown", (e) => {
+        if (isTypingTarget(e)) return;
+
+        const key = e.key.toLowerCase();
+
+        if (key === "e") {
+            sendGather();
+            e.preventDefault();
+            return;
+        }
+
+        if (["w", "a", "s", "d"].includes(key)) {
+            keys[key] = true;
+            e.preventDefault();
+        }
+    });
+
+    document.addEventListener("keyup", (e) => {
+        if (isTypingTarget(e)) return;
+
+        const key = e.key.toLowerCase();
+
+        if (["w", "a", "s", "d"].includes(key)) {
+            keys[key] = false;
+            e.preventDefault();
+        }
+    });
+
+    loadDefaultUID();
+    draw();
+</script>
+
+</body>
+</html>

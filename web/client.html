@@ -15,6 +15,31 @@
         .ok { color: green; font-weight: bold; }
         .bad { color: red; font-weight: bold; }
         .hint { color: #666; font-size: 13px; }
+        .inventory-box {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 6px;
+        }
+
+        .inventory-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: #f8f8f8;
+            border: 1px solid #ddd;
+            font-size: 14px;
+        }
+
+        .inventory-icon {
+            font-size: 18px;
+        }
+
+        .inventory-qty {
+            font-weight: bold;
+        }
     </style>
 </head>
 <body>
@@ -37,7 +62,10 @@
     <div class="row">Player ID: <span id="playerId" class="mono">-</span></div>
     <div class="row">Token: <span id="tokenStatus" class="mono">-</span></div>
     <div class="row">Position: <span id="position" class="mono">-</span></div>
-    <div class="row">Inventory: <span id="inventory" class="mono">{}</span></div>
+    <div class="row">
+        <div><b>Inventory</b></div>
+        <div id="inventory" class="inventory-box"></div>
+    </div>
     <div class="row">Resources: <span id="resourceCount" class="mono">0</span></div>
 </div>
 
@@ -47,8 +75,9 @@
     <div><b>Controls</b></div>
     <div>W / A / S / D 移動，放開按鍵停止。</div>
     <div>E 採集附近資源。</div>
-    <div class="hint">紅色是自己，藍色是其他玩家，綠色方塊是資源。</div>
+    <div class="hint">紅色是自己，藍色是其他玩家，綠色方塊是資源，黃色是可採集資源。</div>
 </div>
+
 
 <script>
     let ws;
@@ -59,9 +88,18 @@
     let accountId = "";
     let keys = {};
     let inputTimer = null;
+    let floatingTexts = [];
+    let lastInventory = {};
 
     const canvas = document.getElementById("game");
     const ctx = canvas.getContext("2d");
+
+    const SCALE = 20;
+
+    const ITEM_META = {
+        wood:  { label: "Wood",  icon: "🪵", color: "#8d6e63" },
+        stone: { label: "Stone", icon: "🪨", color: "#607d8b" },
+    };
 
     function setText(id, value) {
         document.getElementById(id).innerText = value || "-";
@@ -196,6 +234,17 @@
                         resources[r.id] = r;
                     });
                 }
+
+                updateResourceCount();
+            }
+
+            if (msg.type === "resource.snapshot") {
+                resources = {};
+                if (Array.isArray(msg.data.resources)) {
+                    msg.data.resources.forEach(r => {
+                        resources[r.id] = r;
+                    });
+                }
                 updateResourceCount();
             }
 
@@ -213,12 +262,48 @@
             }
 
             if (msg.type === "resource.spawned") {
-                resources[msg.data.id] = msg.data;
-                updateResourceCount();
+                const r = msg.data.resource;
+                if (r && r.id) {
+                    resources[r.id] = r;
+                    updateResourceCount();
+                }
             }
-            
-            if (msg.type === "inventory.updated") {
-                setText("inventory", JSON.stringify(msg.data));
+
+            if (msg.type === "inventory.snapshot" || msg.type === "inventory.updated") {
+                const newInv = msg.data || {};
+
+                if (msg.type === "inventory.snapshot") {
+                    lastInventory = {...newInv};
+                    renderInventory(newInv);
+                } else {
+                    const self = getSelf();
+
+                    if (self) {
+                        for (const key in newInv) {
+                            const prev = lastInventory[key] || 0;
+                            const cur = newInv[key];
+                            const diff = cur - prev;
+
+                            if (diff > 0) {
+                                const meta = ITEM_META[key] || {
+                                    label: key,
+                                    icon: "📦",
+                                    color: "#666"
+                                };
+
+                                addFloatingText(
+                                    `${meta.icon} ${meta.label} +${diff}`,
+                                    self.x + (Math.random() - 0.5) * 0.5,
+                                    self.z + (Math.random() - 0.5) * 0.5,
+                                    meta.color
+                                );
+                            }
+                        }
+                    }
+
+                    lastInventory = {...newInv};
+                    renderInventory(newInv);
+                }
             }
 
             draw();
@@ -274,42 +359,167 @@
         }
     }
 
-    function drawGrid() {
-        ctx.strokeStyle = "#eee";
-        ctx.lineWidth = 1;
-
-        for (let x = 0; x <= canvas.width; x += 20) {
-            ctx.beginPath();
-            ctx.moveTo(x, 0);
-            ctx.lineTo(x, canvas.height);
-            ctx.stroke();
-        }
-
-        for (let y = 0; y <= canvas.height; y += 20) {
-            ctx.beginPath();
-            ctx.moveTo(0, y);
-            ctx.lineTo(canvas.width, y);
-            ctx.stroke();
-        }
+    function getSelf() {
+        return selfId ? players[selfId] : null;
     }
 
     function worldToScreen(x, z) {
+        const self = getSelf();
+
         const originX = canvas.width / 2;
         const originY = canvas.height / 2;
 
+        if (!self) {
+            return {
+                x: originX + x * SCALE,
+                y: originY + z * SCALE
+            };
+        }
+
         return {
-            x: originX + x * 20,
-            y: originY + z * 20
+            x: originX + (x - self.x) * SCALE,
+            y: originY + (z - self.z) * SCALE
         };
     }
 
+    function addFloatingText(text, x, z, color) {
+        floatingTexts.push({
+            text,
+            x,
+            z,
+            color: color || "#fbc02d",
+            createdAt: performance.now(),
+            duration: 900
+        });
+    }
+
+    function getNearestResource() {
+        const self = getSelf();
+        if (!self) return null;
+
+        let nearest = null;
+        let nearestDistSq = Infinity;
+
+        for (const id in resources) {
+            const r = resources[id];
+
+            const dx = self.x - r.x;
+            const dz = self.z - r.z;
+            const distSq = dx * dx + dz * dz;
+
+            if (distSq < nearestDistSq) {
+                nearest = r;
+                nearestDistSq = distSq;
+            }
+        }
+
+        if (nearestDistSq < 4) {
+            return nearest;
+        }
+
+        return null;
+    }
+
+    function renderInventory(inv) {
+        const el = document.getElementById("inventory");
+        el.innerHTML = "";
+
+        const keys = Object.keys(inv || {});
+        if (keys.length === 0) {
+            el.innerHTML = `<span class="mono">Empty</span>`;
+            return;
+        }
+
+        keys.forEach((itemId) => {
+            const qty = inv[itemId];
+            const meta = ITEM_META[itemId] || {
+                label: itemId,
+                icon: "📦",
+                color: "#666"
+            };
+
+            const div = document.createElement("div");
+            div.className = "inventory-item";
+            div.style.borderColor = meta.color;
+
+            div.innerHTML = `
+            <span class="inventory-icon">${meta.icon}</span>
+            <span>${meta.label}</span>
+            <span class="inventory-qty" style="color:${meta.color}">x${qty}</span>
+        `;
+
+            el.appendChild(div);
+        });
+    }
+
+    function drawGrid() {
+        const self = getSelf();
+
+        ctx.strokeStyle = "#eee";
+        ctx.lineWidth = 1;
+
+        let offsetX = 0;
+        let offsetY = 0;
+
+        if (self) {
+            offsetX = ((self.x * SCALE) % SCALE + SCALE) % SCALE;
+            offsetY = ((self.z * SCALE) % SCALE + SCALE) % SCALE;
+        }
+
+        for (let x = -SCALE; x <= canvas.width + SCALE; x += SCALE) {
+            ctx.beginPath();
+            ctx.moveTo(x - offsetX, 0);
+            ctx.lineTo(x - offsetX, canvas.height);
+            ctx.stroke();
+        }
+
+        for (let y = -SCALE; y <= canvas.height + SCALE; y += SCALE) {
+            ctx.beginPath();
+            ctx.moveTo(0, y - offsetY);
+            ctx.lineTo(canvas.width, y - offsetY);
+            ctx.stroke();
+        }
+
+        drawAxis();
+    }
+
+    function drawAxis() {
+        const zero = worldToScreen(0, 0);
+
+        ctx.strokeStyle = "#ddd";
+        ctx.lineWidth = 2;
+
+        ctx.beginPath();
+        ctx.moveTo(0, zero.y);
+        ctx.lineTo(canvas.width, zero.y);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(zero.x, 0);
+        ctx.lineTo(zero.x, canvas.height);
+        ctx.stroke();
+    }
+
     function drawResources() {
+        const nearest = getNearestResource();
+
         for (const id in resources) {
             const r = resources[id];
             const p = worldToScreen(r.x, r.z);
+            const isNearest = nearest && nearest.id === r.id;
 
-            ctx.fillStyle = "#43a047";
+            if (p.x < -50 || p.x > canvas.width + 50 || p.y < -50 || p.y > canvas.height + 50) {
+                continue;
+            }
+
+            ctx.fillStyle = isNearest ? "#fbc02d" : "#43a047";
             ctx.fillRect(p.x - 7, p.y - 7, 14, 14);
+
+            if (isNearest) {
+                ctx.strokeStyle = "#f57f17";
+                ctx.lineWidth = 3;
+                ctx.strokeRect(p.x - 10, p.y - 10, 20, 20);
+            }
 
             ctx.fillStyle = "#111";
             ctx.font = "12px Arial";
@@ -334,17 +544,88 @@
         }
     }
 
+    function drawGatherHint() {
+        const nearest = getNearestResource();
+        if (!nearest) return;
+
+        ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
+        ctx.fillRect(12, 12, 230, 28);
+
+        ctx.fillStyle = "#111";
+        ctx.font = "16px Arial";
+        ctx.fillText("Press E to gather " + nearest.type, 20, 32);
+    }
+
+    function drawCameraInfo() {
+        const self = getSelf();
+        if (!self) return;
+
+        ctx.fillStyle = "rgba(255, 255, 255, 0.75)";
+        ctx.fillRect(canvas.width - 170, 12, 150, 28);
+
+        ctx.fillStyle = "#333";
+        ctx.font = "12px Arial";
+        ctx.fillText("Camera follows YOU", canvas.width - 158, 31);
+    }
+
+    function drawWorldBounds() {
+        const min = worldToScreen(-50, -50);
+        const max = worldToScreen(50, 50);
+
+        const x = min.x;
+        const y = min.y;
+        const w = max.x - min.x;
+        const h = max.y - min.y;
+
+        ctx.strokeStyle = "#444";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(x, y, w, h);
+    }
+
+    function drawFloatingTexts() {
+        const now = performance.now();
+        const next = [];
+
+        for (const ft of floatingTexts) {
+            const elapsed = now - ft.createdAt;
+            const progress = Math.min(elapsed / ft.duration, 1);
+
+            if (progress >= 1) {
+                continue;
+            }
+
+            const p = worldToScreen(ft.x, ft.z);
+            const yOffset = progress * 36;
+            const alpha = 1 - progress;
+
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = ft.color;
+            ctx.font = "bold 16px Arial";
+            ctx.fillText(ft.text, p.x + 12, p.y - 24 - yOffset);
+            ctx.globalAlpha = 1;
+
+            next.push(ft);
+        }
+
+        floatingTexts = next;
+    }
+
     function draw() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         drawGrid();
+        drawWorldBounds();
         drawResources();
         drawPlayers();
+        drawGatherHint();
+        drawFloatingTexts();
+        drawCameraInfo();
     }
 
     function isTypingTarget(e) {
         const tag = e.target.tagName.toLowerCase();
         return tag === "input" || tag === "textarea";
     }
+
 
     document.addEventListener("keydown", (e) => {
         if (isTypingTarget(e)) return;
@@ -367,14 +648,22 @@
         if (isTypingTarget(e)) return;
 
         const key = e.key.toLowerCase();
+
         if (["w", "a", "s", "d"].includes(key)) {
             keys[key] = false;
             e.preventDefault();
         }
     });
 
+    function animationLoop() {
+        draw();
+        requestAnimationFrame(animationLoop);
+    }
+
     loadDefaultUID();
-    draw();
+    renderInventory({});
+    animationLoop();
+    
 </script>
 
 </body>

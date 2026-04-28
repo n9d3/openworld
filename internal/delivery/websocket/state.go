@@ -115,3 +115,31 @@ func (s *StateStore) Snapshot() []PlayerState {
 
 	return result
 }
+
+func (s *StateStore) DirtyPlayers() []PlayerState {
+	s.mu.RLock()
+	defer s.mu.RUnlock()
+
+	result := make([]PlayerState, 0)
+
+	for _, p := range s.players {
+		if p.Dirty {
+			result = append(result, p)
+		}
+	}
+
+	return result
+}
+
+func (s *StateStore) MarkClean(playerID string) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+
+	p, ok := s.players[playerID]
+	if !ok {
+		return
+	}
+
+	p.Dirty = false
+	s.players[playerID] = p
+}

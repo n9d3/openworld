@@ -1,15 +1,17 @@
-package websocket
+package runtime
 
 import (
 	"context"
 	"time"
 
 	"github.com/rs/zerolog"
+
+	"github.com/n9d3/openworld/internal/delivery/websocket"
 )
 
 type Saver struct {
 	Logger     zerolog.Logger
-	State      *StateStore
+	State      *websocket.StateStore
 	UpdateFunc func(playerID string, x, y, z float64) error
 }
 
@@ -30,20 +32,17 @@ func (s *Saver) Run(ctx context.Context) {
 }
 
 func (s *Saver) flush() {
-	s.State.mu.Lock()
-	defer s.State.mu.Unlock()
+	players := s.State.DirtyPlayers()
 
-	for id, p := range s.State.players {
-		if !p.Dirty {
+	for _, p := range players {
+		if err := s.UpdateFunc(p.PlayerID, p.X, p.Y, p.Z); err != nil {
+			s.Logger.Error().
+				Err(err).
+				Str("playerID", p.PlayerID).
+				Msg("save position failed")
 			continue
 		}
 
-		if err := s.UpdateFunc(id, p.X, p.Y, p.Z); err != nil {
-			s.Logger.Error().Err(err).Str("playerID", id).Msg("save position failed")
-			continue
-		}
-
-		p.Dirty = false
-		s.State.players[id] = p
+		s.State.MarkClean(p.PlayerID)
 	}
 }
