@@ -34,10 +34,10 @@ type ResourceNode struct {
 	RespawnAfter time.Duration  `json:"-"`
 	RespawnAt    *time.Time     `json:"-"`
 
-	MinX float64
-	MaxX float64
-	MinZ float64
-	MaxZ float64
+	RequiredTool       string        `json:"-"`
+	PreferredTool      string        `json:"-"`
+	BaseGatherDuration time.Duration `json:"-"`
+	ToolGatherDuration time.Duration `json:"-"`
 }
 
 type ResourceDrop struct {
@@ -102,9 +102,11 @@ func (w *World) RespawnDueResources(now time.Time) []ResourceNode {
 			continue
 		}
 
-		// 👉 新位置
-		r.X = randomRange(r.MinX, r.MaxX)
-		r.Z = randomRange(r.MinZ, r.MaxZ)
+		cfg, ok := w.resourceConfigs[r.Type]
+		if ok {
+			r.X = randomRange(cfg.MinX, cfg.MaxX)
+			r.Z = randomRange(cfg.MinZ, cfg.MaxZ)
+		}
 
 		r.Active = true
 		r.RespawnAt = nil

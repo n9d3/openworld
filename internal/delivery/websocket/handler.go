@@ -9,6 +9,7 @@ import (
 	"github.com/labstack/echo/v4"
 	"github.com/rs/zerolog"
 
+	actiondomain "github.com/n9d3/openworld/internal/domain/action"
 	inventorydomain "github.com/n9d3/openworld/internal/domain/inventory"
 	playerdomain "github.com/n9d3/openworld/internal/domain/player"
 	"github.com/n9d3/openworld/internal/domain/world"
@@ -22,6 +23,7 @@ type Handler struct {
 	Logger        zerolog.Logger
 	Hub           *Hub
 	State         *StateStore
+	ActionStore   actiondomain.Store
 	JWT           *jwtinfra.Service
 	PlayerRepo    playerdomain.Repository
 	InventoryRepo inventorydomain.Repository
@@ -34,6 +36,7 @@ func NewHandler(
 	logger zerolog.Logger,
 	hub *Hub,
 	state *StateStore,
+	actionStore actiondomain.Store,
 	jwtSvc *jwtinfra.Service,
 	playerRepo playerdomain.Repository,
 	inventoryRepo inventorydomain.Repository,
@@ -45,6 +48,7 @@ func NewHandler(
 		Logger:        logger,
 		Hub:           hub,
 		State:         state,
+		ActionStore:   actionStore,
 		JWT:           jwtSvc,
 		PlayerRepo:    playerRepo,
 		InventoryRepo: inventoryRepo,
@@ -149,6 +153,11 @@ func (h *Handler) readPump(c *Client) {
 	defer func() {
 		c.Hub.Unregister(c)
 		h.State.Remove(c.PlayerID)
+
+		if h.ActionStore != nil {
+			h.ActionStore.Clear(c.PlayerID)
+		}
+		
 		_ = c.Conn.Close()
 
 		h.Hub.BroadcastAll(MustMessage(Message{

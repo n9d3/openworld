@@ -3,6 +3,7 @@ package websocket
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"math"
 
 	"github.com/n9d3/openworld/internal/shared/jsonutil"
@@ -17,7 +18,12 @@ func (h *Handler) handleMessage(c *Client, msg Message) {
 	case MessageTypePlayerGather:
 		h.handlePlayerGather(c)
 	case MessageTypePlayerCraft:
+		fmt.Println("received craft message:", string(msg.Data))
 		h.handlePlayerCraft(c, msg.Data)
+	case MessageTypePlayerEquip:
+		h.handlePlayerEquip(c, msg.Data)
+	case MessageTypeGatherCancel:
+		h.handlePlayerGatherCancel(c)
 	default:
 		h.Logger.Debug().
 			Str("type", msg.Type).
@@ -61,32 +67,31 @@ func (h *Handler) handlePlayerGather(c *Client) {
 		return
 	}
 
+	equippedTool := h.State.GetEquipped(c.PlayerID, "tool")
+
 	out, err := h.GatherUC.Execute(ctx, gatheruc.Input{
-		PlayerID: c.PlayerID,
-		X:        cur.X,
-		Z:        cur.Z,
+		PlayerID:     c.PlayerID,
+		X:            cur.X,
+		Z:            cur.Z,
+		EquippedTool: equippedTool,
 	})
 	if err != nil {
 		h.Logger.Error().Err(err).Str("playerID", c.PlayerID).Msg("gather failed")
 		return
 	}
 
-	if !out.Gathered {
+	if !out.Started {
 		return
 	}
 
 	c.Send <- MustMessage(Message{
-		Type: MessageTypeInventoryUpdated,
-		Data: jsonutil.MustRawMessage(out.Inventory),
-	})
-
-	h.Hub.BroadcastAll(MustMessage(Message{
-		Type: MessageTypeResourceRemoved,
+		Type: MessageTypeGatherStarted,
 		Data: jsonutil.MustRawMessage(map[string]any{
-			"id":   out.ResourceID,
-			"type": out.ResourceType,
+			"resourceId":   out.ResourceID,
+			"resourceType": out.ResourceType,
+			"durationMs":   out.DurationMs,
 		}),
-	}))
+	})
 }
 
 func (h *Handler) handlePlayerCraft(c *Client, raw json.RawMessage) {
@@ -95,6 +100,7 @@ func (h *Handler) handlePlayerCraft(c *Client, raw json.RawMessage) {
 	}
 
 	if err := json.Unmarshal(raw, &req); err != nil {
+		h.Hub.SendError(c.PlayerID, "invalid craft payload")
 		return
 	}
 
@@ -102,12 +108,63 @@ func (h *Handler) handlePlayerCraft(c *Client, raw json.RawMessage) {
 		PlayerID: c.PlayerID,
 		RecipeID: req.RecipeID,
 	})
-	if err != nil || !out.Success {
+	if err != nil {
+		h.Hub.SendError(c.PlayerID, err.Error())
+		return
+	}
+
+	if !out.Success {
+		h.Hub.SendError(c.PlayerID, "craft failed")
 		return
 	}
 
 	h.Hub.SendTo(c.PlayerID, MustMessage(Message{
 		Type: MessageTypeInventoryUpdated,
 		Data: jsonutil.MustRawMessage(out.Inventory),
+	}))
+}
+
+func (h *Handler) handlePlayerGatherCancel(c *Client) {
+	if h.ActionStore == nil {
+		return
+	}
+
+	h.ActionStore.Clear(c.PlayerID)
+}
+
+func (h *Handler) handlePlayerEquip(c *Client, raw json.RawMessage) {
+	ctx := context.Background()
+
+	var req struct {
+		Slot   string `json:"slot"`
+		ItemID string `json:"itemId"`
+	}
+
+	if err := json.Unmarshal(raw, &req); err != nil {
+		return
+	}
+
+	if req.Slot == "" || req.ItemID == "" {
+		return
+	}
+
+	inv, err := h.InventoryRepo.List(ctx, c.PlayerID)
+	if err != nil {
+		return
+	}
+
+	if inv[req.ItemID] <= 0 {
+		return
+	}
+
+	state := h.State.SetEquip(c.PlayerID, req.Slot, req.ItemID)
+
+	h.Hub.BroadcastAll(MustMessage(Message{
+		Type: MessageTypePlayerEquipped,
+		Data: jsonutil.MustRawMessage(map[string]any{
+			"playerId": state.PlayerID,
+			"slot":     req.Slot,
+			"itemId":   req.ItemID,
+		}),
 	}))
 }

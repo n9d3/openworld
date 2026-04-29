@@ -7,12 +7,14 @@ const (
 	MessageTypeError = "error"
 
 	// player
-	MessageTypePlayerInput  = "player.input"
-	MessageTypePlayerMoved  = "player.moved"
-	MessageTypePlayerGather = "player.gather"
-	MessageTypePlayerJoined = "player.joined"
-	MessageTypePlayerLeft   = "player.left"
-	MessageTypePlayerCraft  = "player.craft"
+	MessageTypePlayerInput    = "player.input"
+	MessageTypePlayerMoved    = "player.moved"
+	MessageTypePlayerGather   = "player.gather"
+	MessageTypePlayerJoined   = "player.joined"
+	MessageTypePlayerLeft     = "player.left"
+	MessageTypePlayerCraft    = "player.craft"
+	MessageTypePlayerEquip    = "player.equip"
+	MessageTypePlayerEquipped = "player.equipped"
 
 	// inventory
 	MessageTypeInventorySnapshot = "inventory.snapshot"
@@ -22,6 +24,10 @@ const (
 	MessageTypeResourceSnapshot = "resource.snapshot"
 	MessageTypeResourceRemoved  = "resource.removed"
 	MessageTypeResourceSpawned  = "resource.spawned"
+
+	// gather
+	MessageTypeGatherStarted = "gather.started"
+	MessageTypeGatherCancel  = "gather.cancel"
 )
 
 type Message struct {

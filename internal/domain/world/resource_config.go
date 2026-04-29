@@ -17,6 +17,11 @@ type ResourceConfig struct {
 	MaxZ float64
 
 	Drops []ResourceDrop
+
+	RequiredTool       string
+	PreferredTool      string
+	BaseGatherDuration time.Duration
+	ToolGatherDuration time.Duration
 }
 
 var DefaultResourceConfigs = []ResourceConfig{
@@ -24,24 +29,32 @@ var DefaultResourceConfigs = []ResourceConfig{
 		Type:         ResourceTypeTree,
 		Count:        10,
 		RespawnAfter: 10 * time.Second,
-		MinX:         -20,
-		MaxX:         20,
-		MinZ:         -20,
-		MaxZ:         20,
+		MinX:         -18,
+		MaxX:         18,
+		MinZ:         -10,
+		MaxZ:         10,
 		Drops: []ResourceDrop{
 			{ItemID: item.ItemWood, Qty: 3},
 		},
+		RequiredTool:       "",
+		PreferredTool:      "axe",
+		BaseGatherDuration: 2 * time.Second,
+		ToolGatherDuration: 800 * time.Millisecond,
 	},
 	{
 		Type:         ResourceTypeRock,
 		Count:        6,
 		RespawnAfter: 15 * time.Second,
-		MinX:         -20,
-		MaxX:         20,
-		MinZ:         -20,
-		MaxZ:         20,
+		MinX:         -18,
+		MaxX:         18,
+		MinZ:         -10,
+		MaxZ:         10,
 		Drops: []ResourceDrop{
 			{ItemID: item.ItemStone, Qty: 2},
 		},
+		RequiredTool:       "pickaxe",
+		PreferredTool:      "pickaxe",
+		BaseGatherDuration: 0,
+		ToolGatherDuration: 1200 * time.Millisecond,
 	},
 }

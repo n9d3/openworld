@@ -1,0 +1,15 @@
+recipes:
+  - id: axe
+    in:
+      - itemId: wood
+        qty: 3
+      - itemId: stone
+        qty: 2
+    out:
+      - itemId: axe
+        qty: 1
+  - id: pickaxe
+    in:
+    out:
+      - itemId: pickaxe
+        qty: 1

@@ -16,6 +16,8 @@ type PlayerState struct {
 	InputDX float64 `json:"-"`
 	InputDZ float64 `json:"-"`
 
+	Equipped map[string]string // slot -> itemId
+
 	Dirty bool `json:"-"`
 }
 
@@ -43,6 +45,7 @@ func (s *StateStore) SetInitialPlayer(playerID, name string, x, y, z float64) Pl
 		Z:        z,
 		HP:       100,
 		MaxHP:    100,
+		Equipped: map[string]string{},
 		Dirty:    false,
 	}
 
@@ -148,4 +151,32 @@ func (s *StateStore) MarkClean(playerID string) {
 
 	p.Dirty = false
 	s.players[playerID] = p
+}
+
+func (s *StateStore) SetEquip(playerID, slot, itemID string) PlayerState {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+
+	p := s.players[playerID]
+
+	if p.Equipped == nil {
+		p.Equipped = make(map[string]string)
+	}
+
+	p.Equipped[slot] = itemID
+
+	s.players[playerID] = p
+	return p
+}
+
+func (s *StateStore) GetEquipped(playerID, slot string) string {
+	s.mu.RLock()
+	defer s.mu.RUnlock()
+
+	p, ok := s.players[playerID]
+	if !ok || p.Equipped == nil {
+		return ""
+	}
+
+	return p.Equipped[slot]
 }

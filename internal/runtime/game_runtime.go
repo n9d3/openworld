@@ -6,6 +6,7 @@ type GameRuntime struct {
 	TickLoop        *TickLoop
 	Saver           *Saver
 	ResourceRespawn *ResourceRespawnLoop
+	GatherComplete  *GatherCompleteLoop
 }
 
 func (r *GameRuntime) Run(ctx context.Context) {
@@ -17,5 +18,8 @@ func (r *GameRuntime) Run(ctx context.Context) {
 	}
 	if r.ResourceRespawn != nil {
 		go r.ResourceRespawn.Run(ctx)
+	}
+	if r.GatherComplete != nil {
+		go r.GatherComplete.Run(ctx)
 	}
 }

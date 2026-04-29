@@ -22,6 +22,20 @@ DO UPDATE SET amount = amount + ?, updated_at = CURRENT_TIMESTAMP;
 	return err
 }
 
+func (r *InventoryRepo) RemoveItem(ctx context.Context, playerID string, itemID string, qty int) error {
+	if qty <= 0 {
+		return nil
+	}
+
+	_, err := r.DB.ExecContext(ctx, `
+		UPDATE inventories
+		SET amount = amount - ?
+		WHERE player_id = ? AND item_code = ? AND amount >= ?
+	`, qty, playerID, itemID, qty)
+
+	return err
+}
+
 func (r *InventoryRepo) List(ctx context.Context, playerID string) (map[string]int, error) {
 	const q = `SELECT item_code, amount FROM inventories WHERE player_id = ?`
 

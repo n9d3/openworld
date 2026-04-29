@@ -68,6 +68,29 @@
             cursor: not-allowed;
             opacity: 0.45;
         }
+        .equip-button {
+            padding: 4px 8px;
+            font-size: 12px;
+            border: 1px solid #ccc;
+            border-radius: 999px;
+            background: white;
+            cursor: pointer;
+        }
+
+        .equip-button:hover {
+            background: #f1f1f1;
+        }
+
+        .equipped-badge {
+            padding: 3px 7px;
+            font-size: 12px;
+            border-radius: 999px;
+            background: #e8f5e9;
+            color: #2e7d32;
+            border: 1px solid #a5d6a7;
+            font-weight: bold;
+        }
+
     </style>
 </head>
 <body>
@@ -126,6 +149,7 @@
     let systemMessages = [];
     let lastInventory = {};
     let currentInventory = {};
+    let gatherAction = null;
 
     const canvas = document.getElementById("game");
     const ctx = canvas.getContext("2d");
@@ -146,25 +170,43 @@
     };
 
     const ITEM_META = {
-        wood:  { label: "Wood",  icon: "🪵", color: "#8d6e63" },
-        stone: { label: "Stone", icon: "🪨", color: "#607d8b" },
-        axe:   { label: "Axe",   icon: "🪓", color: "#795548" },
+        wood:      { label: "Wood",  icon: "🪵", color: "#8d6e63" },
+        stone:     { label: "Stone", icon: "🪨", color: "#607d8b" },
+        axe:       { label: "Axe",   icon: "🪓", color: "#795548", equipSlot: "tool" },
+        pickaxe:   { label: "PickAxe", icon: "⛏️", color: "#795548", equipSlot: "tool" },
     };
 
-    const RECIPES = [
-        {
-            id: "axe",
-            label: "Axe",
-            icon: "🪓",
-            ingredients: [
-                { itemId: "wood", qty: 3 },
-                { itemId: "stone", qty: 2 },
-            ],
-            outputs: [
-                { itemId: "axe", qty: 1 },
-            ],
-        },
-    ];
+    function getItemMeta(itemId) {
+        return ITEM_META[itemId] || {
+            label: itemId || "Unknown",
+            icon: "📦",
+            color: "#666"
+        };
+    }
+
+    function getEquipSlot(itemId) {
+        return getItemMeta(itemId).equipSlot || "";
+    }
+
+    function getEquipped(player, slot) {
+        if (!player) return "";
+        const equipped = player.equipped || player.Equipped || {};
+        return equipped[slot] || "";
+    }
+
+    function setLocalEquipped(playerId, slot, itemId) {
+        if (!players[playerId]) {
+            players[playerId] = { playerId };
+        }
+
+        if (!players[playerId].equipped) {
+            players[playerId].equipped = {};
+        }
+
+        players[playerId].equipped[slot] = itemId;
+    }
+
+    let recipes = [];
 
     function setText(id, value) {
         document.getElementById(id).innerText = value || "-";
@@ -343,6 +385,9 @@
 
             if (msg.type === "resource.removed") {
                 delete resources[msg.data.id];
+                if (gatherAction && gatherAction.resourceId === msg.data.id) {
+                    gatherAction = null;
+                }
                 updateResourceCount();
             }
 
@@ -370,11 +415,7 @@
                             const diff = cur - prev;
 
                             if (diff > 0) {
-                                const meta = ITEM_META[key] || {
-                                    label: key,
-                                    icon: "📦",
-                                    color: "#666"
-                                };
+                                const meta = getItemMeta(key);
 
                                 addFloatingText(
                                     `${meta.icon} ${meta.label} +${diff}`,
@@ -388,6 +429,34 @@
 
                     lastInventory = {...newInv};
                     renderInventory(newInv);
+                }
+            }
+
+            if (msg.type === "player.equipped") {
+                const playerId = msg.data.playerId;
+                const slot = msg.data.slot;
+                const itemId = msg.data.itemId;
+
+                if (playerId && slot) {
+                    setLocalEquipped(playerId, slot, itemId);
+
+                    if (playerId === selfId) {
+                        const meta = getItemMeta(itemId);
+                        addSystemMessage(`Equipped ${meta.icon} ${meta.label}`, meta.color);
+                        renderInventory(currentInventory);
+                    }
+                }
+            }
+
+            if (msg.type === "gather.started") {
+                const self = getSelf();
+                if (self) {
+                    gatherAction = {
+                        resourceId: msg.data.resourceId,
+                        resourceType: msg.data.resourceType,
+                        startedAt: performance.now(),
+                        durationMs: msg.data.durationMs || 1000,
+                    };
                 }
             }
         };
@@ -430,6 +499,15 @@
         }));
     }
 
+
+    function sendGatherCancel() {
+        if (!ws || ws.readyState !== WebSocket.OPEN) return;
+
+        ws.send(JSON.stringify({
+            type: "gather.cancel"
+        }));
+    }
+
     function sendCraft(recipeId) {
         if (!ws || ws.readyState !== WebSocket.OPEN) return;
 
@@ -437,6 +515,18 @@
             type: "player.craft",
             data: {
                 recipeId: recipeId
+            }
+        }));
+    }
+
+    function sendEquip(slot, itemId) {
+        if (!ws || ws.readyState !== WebSocket.OPEN) return;
+
+        ws.send(JSON.stringify({
+            type: "player.equip",
+            data: {
+                slot: slot,
+                itemId: itemId
             }
         }));
     }
@@ -534,23 +624,31 @@
             return;
         }
 
+        const self = getSelf();
+
         keys.forEach((itemId) => {
             const qty = currentInventory[itemId];
-            const meta = ITEM_META[itemId] || {
-                label: itemId,
-                icon: "📦",
-                color: "#666"
-            };
+            const meta = getItemMeta(itemId);
+            const equipSlot = getEquipSlot(itemId);
+            const equippedItem = equipSlot ? getEquipped(self, equipSlot) : "";
+            const isEquipped = equipSlot && equippedItem === itemId;
 
             const div = document.createElement("div");
             div.className = "inventory-item";
             div.style.borderColor = meta.color;
 
+            const actionHTML = equipSlot
+                ? (isEquipped
+                    ? `<span class="equipped-badge">Equipped</span>`
+                    : `<button class="equip-button" onclick="sendEquip('${equipSlot}', '${itemId}')">Equip</button>`)
+                : "";
+
             div.innerHTML = `
-                <span class="inventory-icon">${meta.icon}</span>
-                <span>${meta.label}</span>
-                <span class="inventory-qty" style="color:${meta.color}">x${qty}</span>
-            `;
+            <span class="inventory-icon">${meta.icon}</span>
+            <span>${meta.label}</span>
+            <span class="inventory-qty" style="color:${meta.color}">x${qty}</span>
+            ${actionHTML}
+        `;
 
             el.appendChild(div);
         });
@@ -568,17 +666,29 @@
         const el = document.getElementById("crafting");
         el.innerHTML = "";
 
-        RECIPES.forEach((recipe) => {
-            const canCraft = hasEnoughItems(recipe);
+        recipes.forEach((recipe) => {
+            const ingredients = recipe.in || [];
+            const outputs = recipe.out || [];
 
-            const reqText = recipe.ingredients.map((ing) => {
-                const meta = ITEM_META[ing.itemId] || { label: ing.itemId, icon: "📦" };
+            const canCraft = ingredients.every((ing) => {
+                return (currentInventory[ing.itemId] || 0) >= ing.qty;
+            });
+
+            const mainOutput = outputs[0];
+            const recipeMeta = mainOutput ? getItemMeta(mainOutput.itemId) : {
+                label: recipe.id,
+                icon: "🧰",
+                color: "#666"
+            };
+
+            const reqText = ingredients.map((ing) => {
+                const meta = getItemMeta(ing.itemId);
                 const owned = currentInventory[ing.itemId] || 0;
                 return `${meta.icon} ${meta.label} ${owned}/${ing.qty}`;
             }).join(" · ");
 
-            const outText = recipe.outputs.map((out) => {
-                const meta = ITEM_META[out.itemId] || { label: out.itemId, icon: "📦" };
+            const outText = outputs.map((out) => {
+                const meta = getItemMeta(out.itemId);
                 return `${meta.icon} ${meta.label} x${out.qty}`;
             }).join(" · ");
 
@@ -586,15 +696,15 @@
             div.className = "recipe-card";
 
             div.innerHTML = `
-                <div class="recipe-main">
-                    <div class="recipe-title">${recipe.icon} ${recipe.label}</div>
-                    <div class="recipe-requirements">Need: ${reqText}</div>
-                    <div class="recipe-requirements">Make: ${outText}</div>
-                </div>
-                <button ${canCraft ? "" : "disabled"} onclick="sendCraft('${recipe.id}')">
-                    Craft
-                </button>
-            `;
+            <div class="recipe-main">
+                <div class="recipe-title">${recipeMeta.icon} ${recipeMeta.label}</div>
+                <div class="recipe-requirements">Need: ${reqText}</div>
+                <div class="recipe-requirements">Make: ${outText}</div>
+            </div>
+            <button ${canCraft ? "" : "disabled"} onclick="sendCraft('${recipe.id}')">
+                Craft
+            </button>
+        `;
 
             el.appendChild(div);
         });
@@ -759,6 +869,17 @@
         ctx.strokeRect(x, y, width, height);
     }
 
+    function drawEquippedTool(screen, player) {
+        const tool = getEquipped(player, "tool");
+        if (!tool) return;
+
+        const meta = getItemMeta(tool);
+
+        ctx.font = "18px Arial";
+        ctx.textAlign = "center";
+        ctx.fillText(meta.icon, screen.x, screen.y - 44);
+    }
+
     function drawPlayers() {
         ctx.textAlign = "center";
 
@@ -768,6 +889,8 @@
             const hp = p.hp ?? 100;
             const maxHp = p.maxHp ?? 100;
             const label = p.name || shortId(id);
+
+            drawEquippedTool(screen, p);
 
             ctx.fillStyle = "#111";
             ctx.font = "bold 12px Arial";
@@ -869,12 +992,85 @@
         ctx.fillText("Camera follows YOU", canvas.width - 158, 31);
     }
 
+
+    function updateGatherAction() {
+        if (!gatherAction) return;
+
+        const self = getSelf();
+        if (!self) {
+            gatherAction = null;
+            return;
+        }
+
+        const resource = resources[gatherAction.resourceId];
+        if (!resource) {
+            gatherAction = null;
+            return;
+        }
+
+        const dx = self.x - resource.x;
+        const dz = self.z - resource.z;
+        const distSq = dx * dx + dz * dz;
+
+        if (distSq >= 4) {
+            sendGatherCancel();
+            gatherAction = null;
+            addSystemMessage("Gather canceled", "#c62828");
+            return;
+        }
+
+        const elapsed = performance.now() - gatherAction.startedAt;
+        if (elapsed >= gatherAction.durationMs) {
+            gatherAction = null;
+        }
+    }
+
+    function drawGatherProgress() {
+        if (!gatherAction) return;
+
+        const self = getSelf();
+        if (!self) return;
+
+        const screen = worldToScreen(self.x, self.z);
+
+        const elapsed = performance.now() - gatherAction.startedAt;
+        const rate = Math.max(0, Math.min(elapsed / gatherAction.durationMs, 1));
+
+        const w = 42;
+        const h = 6;
+        const x = screen.x - w / 2;
+        const y = screen.y - 38;
+
+        ctx.fillStyle = "rgba(255,255,255,0.9)";
+        ctx.fillRect(x - 4, y - 14, w + 8, h + 20);
+
+        ctx.fillStyle = "#111";
+        ctx.font = "11px Arial";
+        ctx.textAlign = "center";
+        ctx.fillText("Gathering", screen.x, y - 4);
+
+        ctx.fillStyle = "#333";
+        ctx.fillRect(x, y, w, h);
+
+        ctx.fillStyle = "#4caf50";
+        ctx.fillRect(x, y, w * rate, h);
+
+        ctx.strokeStyle = "#111";
+        ctx.lineWidth = 1;
+        ctx.strokeRect(x, y, w, h);
+
+        ctx.textAlign = "left";
+    }
+
     function draw() {
+        updateGatherAction();
+
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         drawGrid();
         drawWorldBounds();
         drawResources();
         drawPlayers();
+        drawGatherProgress();
         drawGatherHint();
         drawFloatingTexts();
         drawSystemMessages();
@@ -884,6 +1080,14 @@
     function isTypingTarget(e) {
         const tag = e.target.tagName.toLowerCase();
         return tag === "input" || tag === "textarea";
+    }
+
+    async function loadRecipes() {
+        const res = await fetch("/api/v1/recipes");
+        const data = await res.json();
+
+        recipes = data.recipes || [];
+        renderCrafting();
     }
 
     document.addEventListener("keydown", (e) => {
@@ -921,6 +1125,7 @@
     loadDefaultUID();
     loadResourceImages();
     renderInventory({});
+    loadRecipes();
     animationLoop();
 </script>
 

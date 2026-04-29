@@ -8,8 +8,14 @@ import (
 	inventorydomain "github.com/n9d3/openworld/internal/domain/inventory"
 )
 
+var (
+	ErrRecipeNotFound = errors.New("recipe not found")
+	ErrNotEnoughItems = errors.New("not enough items")
+)
+
 type Usecase struct {
 	InventoryRepo inventorydomain.Repository
+	RecipeRepo    crafting.Repository
 }
 
 type Input struct {
@@ -18,20 +24,27 @@ type Input struct {
 }
 
 type Output struct {
-	Inventory map[string]int
 	Success   bool
+	Inventory map[string]int
 }
 
-func NewCraftUsecase(repo inventorydomain.Repository) *Usecase {
+func NewCraftUsecase(
+	inventoryRepo inventorydomain.Repository,
+	recipeRepo crafting.Repository,
+) *Usecase {
 	return &Usecase{
-		InventoryRepo: repo,
+		InventoryRepo: inventoryRepo,
+		RecipeRepo:    recipeRepo,
 	}
 }
 
 func (u *Usecase) Execute(ctx context.Context, in Input) (*Output, error) {
-	recipe, ok := crafting.Recipes[crafting.RecipeID(in.RecipeID)]
+	recipe, ok, err := u.RecipeRepo.Get(ctx, crafting.RecipeID(in.RecipeID))
+	if err != nil {
+		return nil, err
+	}
 	if !ok {
-		return nil, errors.New("invalid recipe")
+		return nil, ErrRecipeNotFound
 	}
 
 	rawInv, err := u.InventoryRepo.List(ctx, in.PlayerID)
@@ -41,24 +54,22 @@ func (u *Usecase) Execute(ctx context.Context, in Input) (*Output, error) {
 
 	inv := inventorydomain.NewInventoryFromMap(rawInv)
 
-	// 檢查材料
 	for _, ing := range recipe.In {
 		if !inv.HasEnough(ing.ItemID, ing.Qty) {
-			return &Output{Success: false}, nil
+			return &Output{
+				Success:   false,
+				Inventory: rawInv,
+			}, ErrNotEnoughItems
 		}
 	}
 
-	// 扣材料
 	for _, ing := range recipe.In {
-		inv.Remove(ing.ItemID, ing.Qty)
-		if err := u.InventoryRepo.AddItem(ctx, in.PlayerID, string(ing.ItemID), -ing.Qty); err != nil {
+		if err := u.InventoryRepo.RemoveItem(ctx, in.PlayerID, string(ing.ItemID), ing.Qty); err != nil {
 			return nil, err
 		}
 	}
 
-	// 加產物
 	for _, out := range recipe.Out {
-		inv.Add(out.ItemID, out.Qty)
 		if err := u.InventoryRepo.AddItem(ctx, in.PlayerID, string(out.ItemID), out.Qty); err != nil {
 			return nil, err
 		}
@@ -70,7 +81,7 @@ func (u *Usecase) Execute(ctx context.Context, in Input) (*Output, error) {
 	}
 
 	return &Output{
-		Inventory: newInv,
 		Success:   true,
+		Inventory: newInv,
 	}, nil
 }

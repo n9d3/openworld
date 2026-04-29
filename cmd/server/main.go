@@ -11,6 +11,7 @@ import (
 	router "github.com/n9d3/openworld/internal/delivery/http/router"
 	ws "github.com/n9d3/openworld/internal/delivery/websocket"
 	worlddomain "github.com/n9d3/openworld/internal/domain/world"
+	"github.com/n9d3/openworld/internal/infrastructure/config"
 	"github.com/n9d3/openworld/internal/infrastructure/memory"
 	"github.com/n9d3/openworld/internal/infrastructure/persistence/sqlstore"
 	jwtinfra "github.com/n9d3/openworld/internal/infrastructure/security/jwt"
@@ -43,14 +44,19 @@ func main() {
 	world := worlddomain.NewWorld()
 	hub := ws.NewHub()
 	state := ws.NewStateStore()
+	recipes, err := config.LoadRecipes("configs/recipes.yaml")
+	if err != nil {
+		res.Logger.Fatal().Err(err).Msg("load recipes failed")
+	}
 
 	// 3. Infrastructure repos
 	accountRepo := &sqlstore.AccountRepo{DB: res.DB}
 	playerRepo := &sqlstore.PlayerRepo{DB: res.DB}
 	sessionRepo := &sqlstore.SessionRepo{DB: res.DB}
 	inventoryRepo := &sqlstore.InventoryRepo{DB: res.DB}
+	recipeRepo := config.NewRecipeConfigRepo(recipes)
 
-	cooldownStore := memory.NewCooldownStore()
+	actionStore := memory.NewActionStore()
 
 	// 4. Security services
 	ttl, err := time.ParseDuration(res.Config.Auth.AccessTokenTTL)
@@ -63,8 +69,8 @@ func main() {
 	loginUC := authuc.NewLoginUsecase(accountRepo, playerRepo, sessionRepo, jwtSvc)
 	createPlayerUC := playeruc.NewCreatePlayerUsecase(playerRepo, jwtSvc)
 	getProfileUC := playeruc.NewGetProfileUsecase(playerRepo)
-	gatherUC := gatheruc.NewGatherUsecase(inventoryRepo, world, cooldownStore)
-	craftUC := craft.NewCraftUsecase(inventoryRepo)
+	gatherUC := gatheruc.NewGatherUsecase(inventoryRepo, world, actionStore)
+	craftUC := craft.NewCraftUsecase(inventoryRepo, recipeRepo)
 
 	// 6. Realtime background loops
 	tickLoop := &runtime.TickLoop{
@@ -89,10 +95,20 @@ func main() {
 		Hub:    hub,
 	}
 
+	gatherCompleteLoop := &runtime.GatherCompleteLoop{
+		Logger:        res.Logger,
+		ActionStore:   actionStore,
+		InventoryRepo: inventoryRepo,
+		World:         world,
+		Hub:           hub,
+		State:         state,
+	}
+
 	gameRuntime := &runtime.GameRuntime{
 		TickLoop:        tickLoop,
 		Saver:           saver,
 		ResourceRespawn: resourceRespawnLoop,
+		GatherComplete:  gatherCompleteLoop,
 	}
 
 	gameRuntime.Run(ctx)
@@ -100,10 +116,12 @@ func main() {
 	// 7. Handlers
 	authHandler := handler.NewAuthHandler(loginUC)
 	playerHandler := handler.NewPlayerHandler(createPlayerUC, getProfileUC)
+	recipeHandler := handler.NewRecipeHandler(recipeRepo)
 	wsHandler := ws.NewHandler(
 		res.Logger,
 		hub,
 		state,
+		actionStore,
 		jwtSvc,
 		playerRepo,
 		inventoryRepo,
@@ -116,6 +134,7 @@ func main() {
 	router.RegisterRoutes(server, &router.Handlers{
 		Auth:   authHandler,
 		Player: playerHandler,
+		Recipe: recipeHandler,
 		WS:     wsHandler,
 	}, &router.Middlewares{
 		Auth: httpmiddleware.AuthMiddleware(jwtSvc),

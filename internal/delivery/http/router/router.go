@@ -10,6 +10,7 @@ import (
 type Handlers struct {
 	Auth   *handler.AuthHandler
 	Player *handler.PlayerHandler
+	Recipe *handler.RecipeHandler
 	WS     *websocket.Handler
 }
 
@@ -27,6 +28,9 @@ func RegisterRoutes(e *echo.Echo, h *Handlers, m *Middlewares) {
 	player.Use(m.Auth)
 	player.POST("", h.Player.Create)
 	player.GET("/me", h.Player.GetMe)
+
+	recipe := api.Group("/recipes")
+	recipe.GET("", h.Recipe.List)
 
 	e.GET("/ws", h.WS.Connect)
 }

@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	cooldowndomain "github.com/n9d3/openworld/internal/domain/cooldown"
+	actiondomain "github.com/n9d3/openworld/internal/domain/action"
 	inventorydomain "github.com/n9d3/openworld/internal/domain/inventory"
 	"github.com/n9d3/openworld/internal/domain/world"
 )
@@ -12,50 +12,40 @@ import (
 type Usecase struct {
 	InventoryRepo inventorydomain.Repository
 	World         *world.World
-	CooldownStore cooldowndomain.Store
+	ActionStore   actiondomain.Store
 }
 
 type Input struct {
 	PlayerID string
 	X        float64
 	Z        float64
+
+	EquippedTool string
 }
 
 type Output struct {
-	Inventory    map[string]int
-	Gathered     bool
+	Started      bool
 	ResourceID   string
 	ResourceType string
-	ItemID       string
+	DurationMs   int64
 }
 
 func NewGatherUsecase(
 	inventoryRepo inventorydomain.Repository,
 	world *world.World,
-	cooldownStore cooldowndomain.Store,
+	actionStore actiondomain.Store,
 ) *Usecase {
 	return &Usecase{
 		InventoryRepo: inventoryRepo,
 		World:         world,
-		CooldownStore: cooldownStore,
+		ActionStore:   actionStore,
 	}
 }
 
 func (u *Usecase) Execute(ctx context.Context, in Input) (*Output, error) {
-	ok, _, err := u.CooldownStore.Allow(
-		ctx,
-		in.PlayerID,
-		cooldowndomain.ActionGather,
-		500*time.Millisecond,
-	)
-	if err != nil {
-		return nil, err
-	}
-	if !ok {
-		return &Output{Gathered: false}, nil
-	}
-
 	nodes := u.World.ListResources()
+
+	var target *world.ResourceNode
 
 	for _, n := range nodes {
 		dx := in.X - n.X
@@ -65,44 +55,47 @@ func (u *Usecase) Execute(ctx context.Context, in Input) (*Output, error) {
 			continue
 		}
 
-		if !u.World.RemoveResource(n.ID) {
-			continue
-		}
+		cp := n
+		target = &cp
+		break
+	}
 
-		var firstItemID string
+	if target == nil {
+		return &Output{Started: false}, nil
+	}
+	
+	if target.RequiredTool != "" && in.EquippedTool != target.RequiredTool {
+		return &Output{Started: false}, nil
+	}
 
-		for _, drop := range n.Drops {
-			itemID := string(drop.ItemID)
-			qty := int(drop.Qty)
+	duration := target.BaseGatherDuration
+	if duration <= 0 {
+		duration = 1500 * time.Millisecond
+	}
 
-			if qty <= 0 {
-				continue
-			}
+	if target.PreferredTool != "" &&
+		in.EquippedTool == target.PreferredTool &&
+		target.ToolGatherDuration > 0 {
+		duration = target.ToolGatherDuration
+	}
 
-			if firstItemID == "" {
-				firstItemID = itemID
-			}
+	now := time.Now()
 
-			if err := u.InventoryRepo.AddItem(ctx, in.PlayerID, itemID, qty); err != nil {
-				return nil, err
-			}
-		}
-
-		inv, err := u.InventoryRepo.List(ctx, in.PlayerID)
-		if err != nil {
-			return nil, err
-		}
-
-		return &Output{
-			Inventory:    inv,
-			Gathered:     true,
-			ResourceID:   n.ID,
-			ResourceType: string(n.Type),
-			ItemID:       firstItemID,
-		}, nil
+	ok := u.ActionStore.Start(actiondomain.Action{
+		PlayerID:   in.PlayerID,
+		Type:       actiondomain.TypeGather,
+		ResourceID: target.ID,
+		StartAt:    now,
+		EndAt:      now.Add(duration),
+	})
+	if !ok {
+		return &Output{Started: false}, nil
 	}
 
 	return &Output{
-		Gathered: false,
+		Started:      true,
+		ResourceID:   target.ID,
+		ResourceType: string(target.Type),
+		DurationMs:   duration.Milliseconds(),
 	}, nil
 }

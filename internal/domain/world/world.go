@@ -3,8 +3,9 @@ package world
 import "sync"
 
 type World struct {
-	mu        sync.RWMutex
-	resources map[string]*ResourceNode
+	mu              sync.RWMutex
+	resources       map[string]*ResourceNode
+	resourceConfigs map[ResourceType]ResourceConfig
 }
 
 const (
@@ -16,7 +17,8 @@ const (
 
 func NewWorld() *World {
 	w := &World{
-		resources: make(map[string]*ResourceNode),
+		resources:       make(map[string]*ResourceNode),
+		resourceConfigs: make(map[ResourceType]ResourceConfig),
 	}
 
 	w.initResources()
@@ -42,4 +44,17 @@ func ClampPosition(x, z float64) (float64, float64) {
 		z = WorldMaxZ
 	}
 	return x, z
+}
+
+func (w *World) GetResource(id string) (ResourceNode, bool) {
+	w.mu.RLock()
+	defer w.mu.RUnlock()
+
+	r, ok := w.resources[id]
+	if !ok {
+		return ResourceNode{}, false
+	}
+
+	cp := *r
+	return cp, true
 }
