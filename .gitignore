@@ -8,3 +8,8 @@ bin/
 .vscode/
 .idea/
 .DS_Store
+Icon?
+
+# Local runtime data
+saves/*.db
+saves/*.db-*

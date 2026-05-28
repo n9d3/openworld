@@ -1,5 +1,9 @@
 package inventory
 
+import "errors"
+
+var ErrNotEnoughItems = errors.New("not enough items")
+
 type ItemID string
 
 type ItemStack struct {

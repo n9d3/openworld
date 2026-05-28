@@ -47,36 +47,25 @@ func (u *Usecase) Execute(ctx context.Context, in Input) (*Output, error) {
 		return nil, ErrRecipeNotFound
 	}
 
-	rawInv, err := u.InventoryRepo.List(ctx, in.PlayerID)
+	newInv, err := u.InventoryRepo.ApplyChanges(
+		ctx,
+		in.PlayerID,
+		toInventoryStacks(recipe.In),
+		toInventoryStacks(recipe.Out),
+	)
 	if err != nil {
-		return nil, err
-	}
+		if errors.Is(err, inventorydomain.ErrNotEnoughItems) {
+			rawInv, listErr := u.InventoryRepo.List(ctx, in.PlayerID)
+			if listErr != nil {
+				return nil, listErr
+			}
 
-	inv := inventorydomain.NewInventoryFromMap(rawInv)
-
-	for _, ing := range recipe.In {
-		if !inv.HasEnough(ing.ItemID, ing.Qty) {
 			return &Output{
 				Success:   false,
 				Inventory: rawInv,
 			}, ErrNotEnoughItems
 		}
-	}
 
-	for _, ing := range recipe.In {
-		if err := u.InventoryRepo.RemoveItem(ctx, in.PlayerID, string(ing.ItemID), ing.Qty); err != nil {
-			return nil, err
-		}
-	}
-
-	for _, out := range recipe.Out {
-		if err := u.InventoryRepo.AddItem(ctx, in.PlayerID, string(out.ItemID), out.Qty); err != nil {
-			return nil, err
-		}
-	}
-
-	newInv, err := u.InventoryRepo.List(ctx, in.PlayerID)
-	if err != nil {
 		return nil, err
 	}
 
@@ -84,4 +73,16 @@ func (u *Usecase) Execute(ctx context.Context, in Input) (*Output, error) {
 		Success:   true,
 		Inventory: newInv,
 	}, nil
+}
+
+func toInventoryStacks(items []crafting.Ingredient) []inventorydomain.ItemStack {
+	result := make([]inventorydomain.ItemStack, 0, len(items))
+	for _, item := range items {
+		result = append(result, inventorydomain.ItemStack{
+			ItemID: item.ItemID,
+			Qty:    item.Qty,
+		})
+	}
+
+	return result
 }

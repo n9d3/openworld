@@ -21,19 +21,32 @@ func (h *Hub) Register(c *Client) {
 	h.mu.Lock()
 	defer h.mu.Unlock()
 
-	h.clients[c.PlayerID] = c
+	if old, ok := h.clients[c.PlayerID]; ok && old != c {
+		close(old.Send)
+	}
 
-	println("register player:", c.PlayerID, "total:", len(h.clients))
+	h.clients[c.PlayerID] = c
 }
 
-func (h *Hub) Unregister(c *Client) {
+func (h *Hub) Unregister(c *Client) bool {
 	h.mu.Lock()
 	defer h.mu.Unlock()
 
 	if old, ok := h.clients[c.PlayerID]; ok && old == c {
 		delete(h.clients, c.PlayerID)
 		close(c.Send)
+		return true
 	}
+
+	return false
+}
+
+func (h *Hub) IsCurrent(c *Client) bool {
+	h.mu.RLock()
+	defer h.mu.RUnlock()
+
+	current, ok := h.clients[c.PlayerID]
+	return ok && current == c
 }
 
 func (h *Hub) BroadcastExcept(senderPlayerID string, msg []byte) {

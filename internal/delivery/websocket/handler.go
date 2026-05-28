@@ -1,6 +1,7 @@
 package websocket
 
 import (
+	"context"
 	"encoding/json"
 	"net/http"
 	"time"
@@ -151,13 +152,18 @@ func (h *Handler) Connect(c echo.Context) error {
 
 func (h *Handler) readPump(c *Client) {
 	defer func() {
-		c.Hub.Unregister(c)
+		if !c.Hub.Unregister(c) {
+			_ = c.Conn.Close()
+			return
+		}
+
+		h.savePositionOnDisconnect(c)
 		h.State.Remove(c.PlayerID)
 
 		if h.ActionStore != nil {
 			h.ActionStore.Clear(c.PlayerID)
 		}
-		
+
 		_ = c.Conn.Close()
 
 		h.Hub.BroadcastAll(MustMessage(Message{
@@ -190,6 +196,20 @@ func (h *Handler) readPump(c *Client) {
 		}
 
 		h.handleMessage(c, msg)
+	}
+}
+
+func (h *Handler) savePositionOnDisconnect(c *Client) {
+	pos, ok := h.State.GetPosition(c.PlayerID)
+	if !ok {
+		return
+	}
+
+	if err := h.PlayerRepo.UpdatePosition(context.Background(), c.PlayerID, pos.X, pos.Y, pos.Z); err != nil {
+		h.Logger.Error().
+			Err(err).
+			Str("playerID", c.PlayerID).
+			Msg("save disconnect position failed")
 	}
 }
 
