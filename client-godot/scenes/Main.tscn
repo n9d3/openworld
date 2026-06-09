@@ -1,0 +1,46 @@
+[gd_scene load_steps=2 format=3 uid="uid://openworld_main"]
+
+[ext_resource type="Script" path="res://scripts/Main.gd" id="1_main"]
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_main")
+
+[node name="World" type="Node3D" parent="."]
+
+[node name="Players" type="Node3D" parent="World"]
+
+[node name="Resources" type="Node3D" parent="World"]
+
+[node name="Scenery" type="Node3D" parent="World"]
+
+[node name="Terrain" type="MeshInstance3D" parent="World"]
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.707107, -0.353553, 0.612372, 0, 0.866025, 0.5, -0.707107, -0.353553, 0.612372, 0, 12, 0)
+light_color = Color(1, 0.88, 0.68, 1)
+light_energy = 3.4
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.707107, 0.707107, 0, -0.707107, 0.707107, 0, 18, 18)
+current = true
+fov = 58.0
+near = 0.05
+
+[node name="HTTPRequest" type="HTTPRequest" parent="."]
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Status" type="Label" parent="HUD"]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 720.0
+offset_bottom = 96.0
+text = "OpenWorld Godot Client"
+
+[node name="Help" type="Label" parent="HUD"]
+offset_left = 16.0
+offset_top = 640.0
+offset_right = 900.0
+offset_bottom = 700.0
+text = "W/A/S/D move | E gather | V switch first/third person | Mouse look in first person"

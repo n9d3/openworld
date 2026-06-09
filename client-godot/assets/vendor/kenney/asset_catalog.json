@@ -1,0 +1,4149 @@
+{
+  "assets": [
+    {
+      "category": "prop",
+      "generation": "place_in_camp_or_inventory_scene",
+      "key": "bed",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/bed.glb",
+      "role": "survival_prop",
+      "sockets": ""
+    },
+    {
+      "category": "prop",
+      "generation": "place_in_camp_or_inventory_scene",
+      "key": "bed_floor",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/bed_floor.glb",
+      "role": "survival_prop",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "place_on_river_crossing",
+      "key": "bridge_center_stone",
+      "notes": "Rotate by crossing direction; prefer narrow/round variants for small rivers.",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/bridge_center_stone.glb",
+      "role": "bridge_tile",
+      "sockets": "NS"
+    },
+    {
+      "category": "terrain",
+      "generation": "place_on_river_crossing",
+      "key": "bridge_center_stoneRound",
+      "notes": "Rotate by crossing direction; prefer narrow/round variants for small rivers.",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/bridge_center_stoneRound.glb",
+      "role": "bridge_tile",
+      "sockets": "NS"
+    },
+    {
+      "category": "terrain",
+      "generation": "place_on_river_crossing",
+      "key": "bridge_center_wood",
+      "notes": "Rotate by crossing direction; prefer narrow/round variants for small rivers.",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/bridge_center_wood.glb",
+      "role": "bridge_tile",
+      "sockets": "NS"
+    },
+    {
+      "category": "terrain",
+      "generation": "place_on_river_crossing",
+      "key": "bridge_center_woodRound",
+      "notes": "Rotate by crossing direction; prefer narrow/round variants for small rivers.",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/bridge_center_woodRound.glb",
+      "role": "bridge_tile",
+      "sockets": "NS"
+    },
+    {
+      "category": "terrain",
+      "generation": "place_on_river_crossing",
+      "key": "bridge_side_stone",
+      "notes": "Rotate by crossing direction; prefer narrow/round variants for small rivers.",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/bridge_side_stone.glb",
+      "role": "bridge_tile",
+      "sockets": "NS"
+    },
+    {
+      "category": "terrain",
+      "generation": "place_on_river_crossing",
+      "key": "bridge_side_stoneRound",
+      "notes": "Rotate by crossing direction; prefer narrow/round variants for small rivers.",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/bridge_side_stoneRound.glb",
+      "role": "bridge_tile",
+      "sockets": "NS"
+    },
+    {
+      "category": "terrain",
+      "generation": "place_on_river_crossing",
+      "key": "bridge_side_wood",
+      "notes": "Rotate by crossing direction; prefer narrow/round variants for small rivers.",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/bridge_side_wood.glb",
+      "role": "bridge_tile",
+      "sockets": "NS"
+    },
+    {
+      "category": "terrain",
+      "generation": "place_on_river_crossing",
+      "key": "bridge_side_woodRound",
+      "notes": "Rotate by crossing direction; prefer narrow/round variants for small rivers.",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/bridge_side_woodRound.glb",
+      "role": "bridge_tile",
+      "sockets": "NS"
+    },
+    {
+      "category": "terrain",
+      "generation": "place_on_river_crossing",
+      "key": "bridge_stone",
+      "notes": "Rotate by crossing direction; prefer narrow/round variants for small rivers.",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/bridge_stone.glb",
+      "role": "bridge_tile",
+      "sockets": "NS"
+    },
+    {
+      "category": "terrain",
+      "generation": "place_on_river_crossing",
+      "key": "bridge_stoneNarrow",
+      "notes": "Rotate by crossing direction; prefer narrow/round variants for small rivers.",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/bridge_stoneNarrow.glb",
+      "role": "bridge_tile",
+      "sockets": "NS"
+    },
+    {
+      "category": "terrain",
+      "generation": "place_on_river_crossing",
+      "key": "bridge_stoneRound",
+      "notes": "Rotate by crossing direction; prefer narrow/round variants for small rivers.",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/bridge_stoneRound.glb",
+      "role": "bridge_tile",
+      "sockets": "NS"
+    },
+    {
+      "category": "terrain",
+      "generation": "place_on_river_crossing",
+      "key": "bridge_stoneRoundNarrow",
+      "notes": "Rotate by crossing direction; prefer narrow/round variants for small rivers.",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/bridge_stoneRoundNarrow.glb",
+      "role": "bridge_tile",
+      "sockets": "NS"
+    },
+    {
+      "category": "terrain",
+      "generation": "place_on_river_crossing",
+      "key": "bridge_wood",
+      "notes": "Rotate by crossing direction; prefer narrow/round variants for small rivers.",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/bridge_wood.glb",
+      "role": "bridge_tile",
+      "sockets": "NS"
+    },
+    {
+      "category": "terrain",
+      "generation": "place_on_river_crossing",
+      "key": "bridge_woodNarrow",
+      "notes": "Rotate by crossing direction; prefer narrow/round variants for small rivers.",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/bridge_woodNarrow.glb",
+      "role": "bridge_tile",
+      "sockets": "NS"
+    },
+    {
+      "category": "terrain",
+      "generation": "place_on_river_crossing",
+      "key": "bridge_woodRound",
+      "notes": "Rotate by crossing direction; prefer narrow/round variants for small rivers.",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/bridge_woodRound.glb",
+      "role": "bridge_tile",
+      "sockets": "NS"
+    },
+    {
+      "category": "terrain",
+      "generation": "place_on_river_crossing",
+      "key": "bridge_woodRoundNarrow",
+      "notes": "Rotate by crossing direction; prefer narrow/round variants for small rivers.",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/bridge_woodRoundNarrow.glb",
+      "role": "bridge_tile",
+      "sockets": "NS"
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_ground_detail",
+      "key": "cactus_short",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/cactus_short.glb",
+      "role": "cactus",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_ground_detail",
+      "key": "cactus_tall",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/cactus_tall.glb",
+      "role": "cactus",
+      "sockets": ""
+    },
+    {
+      "category": "camp",
+      "generation": "place_in_camp_cluster",
+      "key": "campfire_bricks",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/campfire_bricks.glb",
+      "role": "camp_prop",
+      "sockets": ""
+    },
+    {
+      "category": "camp",
+      "generation": "place_in_camp_cluster",
+      "key": "campfire_logs",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/campfire_logs.glb",
+      "role": "camp_prop",
+      "sockets": ""
+    },
+    {
+      "category": "camp",
+      "generation": "place_in_camp_cluster",
+      "key": "campfire_planks",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/campfire_planks.glb",
+      "role": "camp_prop",
+      "sockets": ""
+    },
+    {
+      "category": "camp",
+      "generation": "place_in_camp_cluster",
+      "key": "campfire_stones",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/campfire_stones.glb",
+      "role": "camp_prop",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "canoe",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/canoe.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "canoe_paddle",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/canoe_paddle.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "reserved_for_heightmap_or_biome",
+      "key": "cliff_blockCave_rock",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/cliff_blockCave_rock.glb",
+      "role": "terrain_block",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "reserved_for_heightmap_or_biome",
+      "key": "cliff_blockCave_stone",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/cliff_blockCave_stone.glb",
+      "role": "terrain_block",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "reserved_for_heightmap_or_biome",
+      "key": "cliff_blockDiagonal_rock",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/cliff_blockDiagonal_rock.glb",
+      "role": "terrain_block",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "reserved_for_heightmap_or_biome",
+      "key": "cliff_blockDiagonal_stone",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/cliff_blockDiagonal_stone.glb",
+      "role": "terrain_block",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "reserved_for_heightmap_or_biome",
+      "key": "cliff_blockHalf_rock",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/cliff_blockHalf_rock.glb",
+      "role": "terrain_block",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "reserved_for_heightmap_or_biome",
+      "key": "cliff_blockHalf_stone",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/cliff_blockHalf_stone.glb",
+      "role": "terrain_block",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "reserved_for_heightmap_or_biome",
+      "key": "cliff_blockQuarter_rock",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/cliff_blockQuarter_rock.glb",
+      "role": "terrain_block",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "reserved_for_heightmap_or_biome",
+      "key": "cliff_blockQuarter_stone",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/cliff_blockQuarter_stone.glb",
+      "role": "terrain_block",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "reserved_for_heightmap_or_biome",
+      "key": "cliff_blockSlopeHalfWalls_rock",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/cliff_blockSlopeHalfWalls_rock.glb",
+      "role": "terrain_block",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "reserved_for_heightmap_or_biome",
+      "key": "cliff_blockSlopeHalfWalls_stone",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/cliff_blockSlopeHalfWalls_stone.glb",
+      "role": "terrain_block",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "reserved_for_heightmap_or_biome",
+      "key": "cliff_blockSlopeWalls_rock",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/cliff_blockSlopeWalls_rock.glb",
+      "role": "terrain_block",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "reserved_for_heightmap_or_biome",
+      "key": "cliff_blockSlopeWalls_stone",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/cliff_blockSlopeWalls_stone.glb",
+      "role": "terrain_block",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "reserved_for_heightmap_or_biome",
+      "key": "cliff_blockSlope_rock",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/cliff_blockSlope_rock.glb",
+      "role": "terrain_block",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "reserved_for_heightmap_or_biome",
+      "key": "cliff_blockSlope_stone",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/cliff_blockSlope_stone.glb",
+      "role": "terrain_block",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "reserved_for_heightmap_or_biome",
+      "key": "cliff_block_rock",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/cliff_block_rock.glb",
+      "role": "terrain_block",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "reserved_for_heightmap_or_biome",
+      "key": "cliff_block_stone",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/cliff_block_stone.glb",
+      "role": "terrain_block",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "reserved_for_heightmap_or_biome",
+      "key": "cliff_cave_rock",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/cliff_cave_rock.glb",
+      "role": "terrain_block",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "reserved_for_heightmap_or_biome",
+      "key": "cliff_cave_stone",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/cliff_cave_stone.glb",
+      "role": "terrain_block",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "reserved_for_heightmap_or_biome",
+      "key": "cliff_cornerInnerLarge_rock",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/cliff_cornerInnerLarge_rock.glb",
+      "role": "terrain_block",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "reserved_for_heightmap_or_biome",
+      "key": "cliff_cornerInnerLarge_stone",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/cliff_cornerInnerLarge_stone.glb",
+      "role": "terrain_block",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "reserved_for_heightmap_or_biome",
+      "key": "cliff_cornerInnerTop_rock",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/cliff_cornerInnerTop_rock.glb",
+      "role": "terrain_block",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "reserved_for_heightmap_or_biome",
+      "key": "cliff_cornerInnerTop_stone",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/cliff_cornerInnerTop_stone.glb",
+      "role": "terrain_block",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "reserved_for_heightmap_or_biome",
+      "key": "cliff_cornerInner_rock",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/cliff_cornerInner_rock.glb",
+      "role": "terrain_block",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "reserved_for_heightmap_or_biome",
+      "key": "cliff_cornerInner_stone",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/cliff_cornerInner_stone.glb",
+      "role": "terrain_block",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "reserved_for_heightmap_or_biome",
+      "key": "cliff_cornerLarge_rock",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/cliff_cornerLarge_rock.glb",
+      "role": "terrain_block",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "reserved_for_heightmap_or_biome",
+      "key": "cliff_cornerLarge_stone",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/cliff_cornerLarge_stone.glb",
+      "role": "terrain_block",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "reserved_for_heightmap_or_biome",
+      "key": "cliff_cornerTop_rock",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/cliff_cornerTop_rock.glb",
+      "role": "terrain_block",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "reserved_for_heightmap_or_biome",
+      "key": "cliff_cornerTop_stone",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/cliff_cornerTop_stone.glb",
+      "role": "terrain_block",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "reserved_for_heightmap_or_biome",
+      "key": "cliff_corner_rock",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/cliff_corner_rock.glb",
+      "role": "terrain_block",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "reserved_for_heightmap_or_biome",
+      "key": "cliff_corner_stone",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/cliff_corner_stone.glb",
+      "role": "terrain_block",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "reserved_for_heightmap_or_biome",
+      "key": "cliff_diagonal_rock",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/cliff_diagonal_rock.glb",
+      "role": "terrain_block",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "reserved_for_heightmap_or_biome",
+      "key": "cliff_diagonal_stone",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/cliff_diagonal_stone.glb",
+      "role": "terrain_block",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "reserved_for_heightmap_or_biome",
+      "key": "cliff_halfCornerInner_rock",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/cliff_halfCornerInner_rock.glb",
+      "role": "terrain_block",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "reserved_for_heightmap_or_biome",
+      "key": "cliff_halfCornerInner_stone",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/cliff_halfCornerInner_stone.glb",
+      "role": "terrain_block",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "reserved_for_heightmap_or_biome",
+      "key": "cliff_halfCorner_rock",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/cliff_halfCorner_rock.glb",
+      "role": "terrain_block",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "reserved_for_heightmap_or_biome",
+      "key": "cliff_halfCorner_stone",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/cliff_halfCorner_stone.glb",
+      "role": "terrain_block",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "reserved_for_heightmap_or_biome",
+      "key": "cliff_half_rock",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/cliff_half_rock.glb",
+      "role": "terrain_block",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "reserved_for_heightmap_or_biome",
+      "key": "cliff_half_stone",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/cliff_half_stone.glb",
+      "role": "terrain_block",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "reserved_for_heightmap_or_biome",
+      "key": "cliff_large_rock",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/cliff_large_rock.glb",
+      "role": "terrain_block",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "reserved_for_heightmap_or_biome",
+      "key": "cliff_large_stone",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/cliff_large_stone.glb",
+      "role": "terrain_block",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "reserved_for_heightmap_or_biome",
+      "key": "cliff_rock",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/cliff_rock.glb",
+      "role": "terrain_block",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "reserved_for_heightmap_or_biome",
+      "key": "cliff_stepsCornerInner_rock",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/cliff_stepsCornerInner_rock.glb",
+      "role": "terrain_block",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "reserved_for_heightmap_or_biome",
+      "key": "cliff_stepsCornerInner_stone",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/cliff_stepsCornerInner_stone.glb",
+      "role": "terrain_block",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "reserved_for_heightmap_or_biome",
+      "key": "cliff_stepsCorner_rock",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/cliff_stepsCorner_rock.glb",
+      "role": "terrain_block",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "reserved_for_heightmap_or_biome",
+      "key": "cliff_stepsCorner_stone",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/cliff_stepsCorner_stone.glb",
+      "role": "terrain_block",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "reserved_for_heightmap_or_biome",
+      "key": "cliff_steps_rock",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/cliff_steps_rock.glb",
+      "role": "terrain_block",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "reserved_for_heightmap_or_biome",
+      "key": "cliff_steps_stone",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/cliff_steps_stone.glb",
+      "role": "terrain_block",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "reserved_for_heightmap_or_biome",
+      "key": "cliff_stone",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/cliff_stone.glb",
+      "role": "terrain_block",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "reserved_for_heightmap_or_biome",
+      "key": "cliff_topDiagonal_rock",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/cliff_topDiagonal_rock.glb",
+      "role": "terrain_block",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "reserved_for_heightmap_or_biome",
+      "key": "cliff_topDiagonal_stone",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/cliff_topDiagonal_stone.glb",
+      "role": "terrain_block",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "reserved_for_heightmap_or_biome",
+      "key": "cliff_top_rock",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/cliff_top_rock.glb",
+      "role": "terrain_block",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "reserved_for_heightmap_or_biome",
+      "key": "cliff_top_stone",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/cliff_top_stone.glb",
+      "role": "terrain_block",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "reserved_for_heightmap_or_biome",
+      "key": "cliff_waterfallTop_rock",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/cliff_waterfallTop_rock.glb",
+      "role": "terrain_block",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "reserved_for_heightmap_or_biome",
+      "key": "cliff_waterfallTop_stone",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/cliff_waterfallTop_stone.glb",
+      "role": "terrain_block",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "reserved_for_heightmap_or_biome",
+      "key": "cliff_waterfall_rock",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/cliff_waterfall_rock.glb",
+      "role": "terrain_block",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "reserved_for_heightmap_or_biome",
+      "key": "cliff_waterfall_stone",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/cliff_waterfall_stone.glb",
+      "role": "terrain_block",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "crop_carrot",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/crop_carrot.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "crop_melon",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/crop_melon.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "crop_pumpkin",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/crop_pumpkin.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "crop_turnip",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/crop_turnip.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "crops_bambooStageA",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/crops_bambooStageA.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "crops_bambooStageB",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/crops_bambooStageB.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "crops_cornStageA",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/crops_cornStageA.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "crops_cornStageB",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/crops_cornStageB.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "crops_cornStageC",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/crops_cornStageC.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "crops_cornStageD",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/crops_cornStageD.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "crops_dirtDoubleRow",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/crops_dirtDoubleRow.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "crops_dirtDoubleRowCorner",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/crops_dirtDoubleRowCorner.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "crops_dirtDoubleRowEnd",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/crops_dirtDoubleRowEnd.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "crops_dirtRow",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/crops_dirtRow.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "crops_dirtRowCorner",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/crops_dirtRowCorner.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "crops_dirtRowEnd",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/crops_dirtRowEnd.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "crops_dirtSingle",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/crops_dirtSingle.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "crops_leafsStageA",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/crops_leafsStageA.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "crops_leafsStageB",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/crops_leafsStageB.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "crops_wheatStageA",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/crops_wheatStageA.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "crops_wheatStageB",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/crops_wheatStageB.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "structure",
+      "generation": "reserved_for_building_system",
+      "key": "fence_bend",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/fence_bend.glb",
+      "role": "building_piece",
+      "sockets": ""
+    },
+    {
+      "category": "structure",
+      "generation": "reserved_for_building_system",
+      "key": "fence_bendCenter",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/fence_bendCenter.glb",
+      "role": "building_piece",
+      "sockets": ""
+    },
+    {
+      "category": "structure",
+      "generation": "reserved_for_building_system",
+      "key": "fence_corner",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/fence_corner.glb",
+      "role": "building_piece",
+      "sockets": ""
+    },
+    {
+      "category": "structure",
+      "generation": "reserved_for_building_system",
+      "key": "fence_gate",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/fence_gate.glb",
+      "role": "building_piece",
+      "sockets": ""
+    },
+    {
+      "category": "structure",
+      "generation": "reserved_for_building_system",
+      "key": "fence_planks",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/fence_planks.glb",
+      "role": "building_piece",
+      "sockets": ""
+    },
+    {
+      "category": "structure",
+      "generation": "reserved_for_building_system",
+      "key": "fence_planksDouble",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/fence_planksDouble.glb",
+      "role": "building_piece",
+      "sockets": ""
+    },
+    {
+      "category": "structure",
+      "generation": "reserved_for_building_system",
+      "key": "fence_simple",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/fence_simple.glb",
+      "role": "building_piece",
+      "sockets": ""
+    },
+    {
+      "category": "structure",
+      "generation": "reserved_for_building_system",
+      "key": "fence_simpleCenter",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/fence_simpleCenter.glb",
+      "role": "building_piece",
+      "sockets": ""
+    },
+    {
+      "category": "structure",
+      "generation": "reserved_for_building_system",
+      "key": "fence_simpleDiagonal",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/fence_simpleDiagonal.glb",
+      "role": "building_piece",
+      "sockets": ""
+    },
+    {
+      "category": "structure",
+      "generation": "reserved_for_building_system",
+      "key": "fence_simpleDiagonalCenter",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/fence_simpleDiagonalCenter.glb",
+      "role": "building_piece",
+      "sockets": ""
+    },
+    {
+      "category": "structure",
+      "generation": "reserved_for_building_system",
+      "key": "fence_simpleHigh",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/fence_simpleHigh.glb",
+      "role": "building_piece",
+      "sockets": ""
+    },
+    {
+      "category": "structure",
+      "generation": "reserved_for_building_system",
+      "key": "fence_simpleLow",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/fence_simpleLow.glb",
+      "role": "building_piece",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_ground_detail",
+      "key": "flower_purpleA",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/flower_purpleA.glb",
+      "role": "flower",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_ground_detail",
+      "key": "flower_purpleB",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/flower_purpleB.glb",
+      "role": "flower",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_ground_detail",
+      "key": "flower_purpleC",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/flower_purpleC.glb",
+      "role": "flower",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_ground_detail",
+      "key": "flower_redA",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/flower_redA.glb",
+      "role": "flower",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_ground_detail",
+      "key": "flower_redB",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/flower_redB.glb",
+      "role": "flower",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_ground_detail",
+      "key": "flower_redC",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/flower_redC.glb",
+      "role": "flower",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_ground_detail",
+      "key": "flower_yellowA",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/flower_yellowA.glb",
+      "role": "flower",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_ground_detail",
+      "key": "flower_yellowB",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/flower_yellowB.glb",
+      "role": "flower",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_ground_detail",
+      "key": "flower_yellowC",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/flower_yellowC.glb",
+      "role": "flower",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_ground_detail",
+      "key": "grass",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/grass.glb",
+      "role": "grass",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_ground_detail",
+      "key": "grass_large",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/grass_large.glb",
+      "role": "grass",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_ground_detail",
+      "key": "grass_leafs",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/grass_leafs.glb",
+      "role": "grass",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_ground_detail",
+      "key": "grass_leafsLarge",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/grass_leafsLarge.glb",
+      "role": "grass",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "fill_empty_tile",
+      "key": "ground_grass",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/ground_grass.glb",
+      "role": "base_ground",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "socket_tile",
+      "key": "ground_pathBend",
+      "notes": "Default sockets are measured from Kenney geometry.",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/ground_pathBend.glb",
+      "role": "path_tile",
+      "sockets": "ES"
+    },
+    {
+      "category": "terrain",
+      "generation": "optional_path_detail",
+      "key": "ground_pathBendBank",
+      "notes": "Needs visual review before socket use.",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/ground_pathBendBank.glb",
+      "role": "path_variant",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "optional_path_detail",
+      "key": "ground_pathCorner",
+      "notes": "Needs visual review before socket use.",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/ground_pathCorner.glb",
+      "role": "path_variant",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "optional_path_detail",
+      "key": "ground_pathCornerSmall",
+      "notes": "Needs visual review before socket use.",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/ground_pathCornerSmall.glb",
+      "role": "path_variant",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "socket_tile",
+      "key": "ground_pathCross",
+      "notes": "Default sockets are measured from Kenney geometry.",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/ground_pathCross.glb",
+      "role": "path_tile",
+      "sockets": "NESW"
+    },
+    {
+      "category": "terrain",
+      "generation": "socket_tile",
+      "key": "ground_pathEnd",
+      "notes": "Default sockets are measured from Kenney geometry.",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/ground_pathEnd.glb",
+      "role": "path_tile",
+      "sockets": "S"
+    },
+    {
+      "category": "terrain",
+      "generation": "optional_path_detail",
+      "key": "ground_pathEndClosed",
+      "notes": "Needs visual review before socket use.",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/ground_pathEndClosed.glb",
+      "role": "path_variant",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "optional_path_detail",
+      "key": "ground_pathOpen",
+      "notes": "Needs visual review before socket use.",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/ground_pathOpen.glb",
+      "role": "path_variant",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "optional_path_detail",
+      "key": "ground_pathRocks",
+      "notes": "Needs visual review before socket use.",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/ground_pathRocks.glb",
+      "role": "path_variant",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "optional_path_detail",
+      "key": "ground_pathSide",
+      "notes": "Needs visual review before socket use.",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/ground_pathSide.glb",
+      "role": "path_variant",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "optional_path_detail",
+      "key": "ground_pathSideOpen",
+      "notes": "Needs visual review before socket use.",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/ground_pathSideOpen.glb",
+      "role": "path_variant",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "socket_tile",
+      "key": "ground_pathSplit",
+      "notes": "Default sockets are measured from Kenney geometry.",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/ground_pathSplit.glb",
+      "role": "path_tile",
+      "sockets": "ESW"
+    },
+    {
+      "category": "terrain",
+      "generation": "socket_tile",
+      "key": "ground_pathStraight",
+      "notes": "Default sockets are measured from Kenney geometry.",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/ground_pathStraight.glb",
+      "role": "path_tile",
+      "sockets": "NS"
+    },
+    {
+      "category": "terrain",
+      "generation": "optional_path_detail",
+      "key": "ground_pathTile",
+      "notes": "Needs visual review before socket use.",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/ground_pathTile.glb",
+      "role": "path_variant",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "socket_tile",
+      "key": "ground_riverBend",
+      "notes": "Default sockets are measured from Kenney geometry.",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/ground_riverBend.glb",
+      "role": "river_tile",
+      "sockets": "ES"
+    },
+    {
+      "category": "terrain",
+      "generation": "optional_river_detail",
+      "key": "ground_riverBendBank",
+      "notes": "Needs visual review before socket use.",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/ground_riverBendBank.glb",
+      "role": "river_variant",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "optional_river_detail",
+      "key": "ground_riverCorner",
+      "notes": "Needs visual review before socket use.",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/ground_riverCorner.glb",
+      "role": "river_variant",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "optional_river_detail",
+      "key": "ground_riverCornerSmall",
+      "notes": "Needs visual review before socket use.",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/ground_riverCornerSmall.glb",
+      "role": "river_variant",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "socket_tile",
+      "key": "ground_riverCross",
+      "notes": "Default sockets are measured from Kenney geometry.",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/ground_riverCross.glb",
+      "role": "river_tile",
+      "sockets": "NESW"
+    },
+    {
+      "category": "terrain",
+      "generation": "socket_tile",
+      "key": "ground_riverEnd",
+      "notes": "Default sockets are measured from Kenney geometry.",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/ground_riverEnd.glb",
+      "role": "river_tile",
+      "sockets": "S"
+    },
+    {
+      "category": "terrain",
+      "generation": "optional_river_detail",
+      "key": "ground_riverEndClosed",
+      "notes": "Needs visual review before socket use.",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/ground_riverEndClosed.glb",
+      "role": "river_variant",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "optional_river_detail",
+      "key": "ground_riverOpen",
+      "notes": "Needs visual review before socket use.",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/ground_riverOpen.glb",
+      "role": "river_variant",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "optional_river_detail",
+      "key": "ground_riverRocks",
+      "notes": "Needs visual review before socket use.",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/ground_riverRocks.glb",
+      "role": "river_variant",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "optional_river_detail",
+      "key": "ground_riverSide",
+      "notes": "Needs visual review before socket use.",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/ground_riverSide.glb",
+      "role": "river_variant",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "optional_river_detail",
+      "key": "ground_riverSideOpen",
+      "notes": "Needs visual review before socket use.",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/ground_riverSideOpen.glb",
+      "role": "river_variant",
+      "sockets": ""
+    },
+    {
+      "category": "terrain",
+      "generation": "socket_tile",
+      "key": "ground_riverSplit",
+      "notes": "Default sockets are measured from Kenney geometry.",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/ground_riverSplit.glb",
+      "role": "river_tile",
+      "sockets": "ESW"
+    },
+    {
+      "category": "terrain",
+      "generation": "socket_tile",
+      "key": "ground_riverStraight",
+      "notes": "Default sockets are measured from Kenney geometry.",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/ground_riverStraight.glb",
+      "role": "river_tile",
+      "sockets": "NS"
+    },
+    {
+      "category": "terrain",
+      "generation": "optional_river_detail",
+      "key": "ground_riverTile",
+      "notes": "Needs visual review before socket use.",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/ground_riverTile.glb",
+      "role": "river_variant",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "hanging_moss",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/hanging_moss.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "lily_large",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/lily_large.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "lily_small",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/lily_small.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "spawn_resource_node_or_camp_detail",
+      "key": "log",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/log.glb",
+      "role": "wood_resource",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "spawn_resource_node_or_camp_detail",
+      "key": "log_large",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/log_large.glb",
+      "role": "wood_resource",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "spawn_resource_node_or_camp_detail",
+      "key": "log_stack",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/log_stack.glb",
+      "role": "wood_resource",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "spawn_resource_node_or_camp_detail",
+      "key": "log_stackLarge",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/log_stackLarge.glb",
+      "role": "wood_resource",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "mushroom_red",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/mushroom_red.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "mushroom_redGroup",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/mushroom_redGroup.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "mushroom_redTall",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/mushroom_redTall.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "mushroom_tan",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/mushroom_tan.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "mushroom_tanGroup",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/mushroom_tanGroup.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "mushroom_tanTall",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/mushroom_tanTall.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "detail",
+      "generation": "scatter_along_path",
+      "key": "path_stone",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/path_stone.glb",
+      "role": "path_detail",
+      "sockets": ""
+    },
+    {
+      "category": "detail",
+      "generation": "scatter_along_path",
+      "key": "path_stoneCircle",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/path_stoneCircle.glb",
+      "role": "path_detail",
+      "sockets": ""
+    },
+    {
+      "category": "detail",
+      "generation": "scatter_along_path",
+      "key": "path_stoneCorner",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/path_stoneCorner.glb",
+      "role": "path_detail",
+      "sockets": ""
+    },
+    {
+      "category": "detail",
+      "generation": "scatter_along_path",
+      "key": "path_stoneEnd",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/path_stoneEnd.glb",
+      "role": "path_detail",
+      "sockets": ""
+    },
+    {
+      "category": "detail",
+      "generation": "scatter_along_path",
+      "key": "path_wood",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/path_wood.glb",
+      "role": "path_detail",
+      "sockets": ""
+    },
+    {
+      "category": "detail",
+      "generation": "scatter_along_path",
+      "key": "path_woodCorner",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/path_woodCorner.glb",
+      "role": "path_detail",
+      "sockets": ""
+    },
+    {
+      "category": "detail",
+      "generation": "scatter_along_path",
+      "key": "path_woodEnd",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/path_woodEnd.glb",
+      "role": "path_detail",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "plant_bush",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/plant_bush.glb",
+      "role": "bush",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "plant_bushDetailed",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/plant_bushDetailed.glb",
+      "role": "bush",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "plant_bushLarge",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/plant_bushLarge.glb",
+      "role": "bush",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "plant_bushLargeTriangle",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/plant_bushLargeTriangle.glb",
+      "role": "bush",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "plant_bushSmall",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/plant_bushSmall.glb",
+      "role": "bush",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "plant_bushTriangle",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/plant_bushTriangle.glb",
+      "role": "bush",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "plant_flatShort",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/plant_flatShort.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "plant_flatTall",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/plant_flatTall.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "platform_beach",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/platform_beach.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "platform_grass",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/platform_grass.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "platform_stone",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/platform_stone.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "pot_large",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/pot_large.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "pot_small",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/pot_small.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "spawn_resource_node",
+      "key": "rock_largeA",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/rock_largeA.glb",
+      "role": "harvestable_rock",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "spawn_resource_node",
+      "key": "rock_largeB",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/rock_largeB.glb",
+      "role": "harvestable_rock",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "spawn_resource_node",
+      "key": "rock_largeC",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/rock_largeC.glb",
+      "role": "harvestable_rock",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "spawn_resource_node",
+      "key": "rock_largeD",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/rock_largeD.glb",
+      "role": "harvestable_rock",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "spawn_resource_node",
+      "key": "rock_largeE",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/rock_largeE.glb",
+      "role": "harvestable_rock",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "spawn_resource_node",
+      "key": "rock_largeF",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/rock_largeF.glb",
+      "role": "harvestable_rock",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "rock_smallA",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/rock_smallA.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "rock_smallB",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/rock_smallB.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "rock_smallC",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/rock_smallC.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "rock_smallD",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/rock_smallD.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "rock_smallE",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/rock_smallE.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "rock_smallF",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/rock_smallF.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "rock_smallFlatA",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/rock_smallFlatA.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "rock_smallFlatB",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/rock_smallFlatB.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "rock_smallFlatC",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/rock_smallFlatC.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "rock_smallG",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/rock_smallG.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "rock_smallH",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/rock_smallH.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "rock_smallI",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/rock_smallI.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "rock_smallTopA",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/rock_smallTopA.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "rock_smallTopB",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/rock_smallTopB.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "rock_tallA",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/rock_tallA.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "rock_tallB",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/rock_tallB.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "rock_tallC",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/rock_tallC.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "rock_tallD",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/rock_tallD.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "rock_tallE",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/rock_tallE.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "rock_tallF",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/rock_tallF.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "rock_tallG",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/rock_tallG.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "rock_tallH",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/rock_tallH.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "rock_tallI",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/rock_tallI.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "rock_tallJ",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/rock_tallJ.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "sign",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/sign.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "statue_block",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/statue_block.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "statue_column",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/statue_column.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "statue_columnDamaged",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/statue_columnDamaged.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "statue_head",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/statue_head.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "statue_obelisk",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/statue_obelisk.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "statue_ring",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/statue_ring.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "stone_largeA",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/stone_largeA.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "stone_largeB",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/stone_largeB.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "stone_largeC",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/stone_largeC.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "stone_largeD",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/stone_largeD.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "stone_largeE",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/stone_largeE.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "stone_largeF",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/stone_largeF.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "stone_smallA",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/stone_smallA.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "stone_smallB",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/stone_smallB.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "stone_smallC",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/stone_smallC.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "stone_smallD",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/stone_smallD.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "stone_smallE",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/stone_smallE.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "stone_smallF",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/stone_smallF.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "stone_smallFlatA",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/stone_smallFlatA.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "stone_smallFlatB",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/stone_smallFlatB.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "stone_smallFlatC",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/stone_smallFlatC.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "stone_smallG",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/stone_smallG.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "stone_smallH",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/stone_smallH.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "stone_smallI",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/stone_smallI.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "stone_smallTopA",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/stone_smallTopA.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "stone_smallTopB",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/stone_smallTopB.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "stone_tallA",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/stone_tallA.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "stone_tallB",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/stone_tallB.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "stone_tallC",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/stone_tallC.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "stone_tallD",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/stone_tallD.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "stone_tallE",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/stone_tallE.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "stone_tallF",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/stone_tallF.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "stone_tallG",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/stone_tallG.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "stone_tallH",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/stone_tallH.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "stone_tallI",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/stone_tallI.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "stone_tallJ",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/stone_tallJ.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "stump_old",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/stump_old.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "stump_oldTall",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/stump_oldTall.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "stump_round",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/stump_round.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "stump_roundDetailed",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/stump_roundDetailed.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "stump_square",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/stump_square.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "stump_squareDetailed",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/stump_squareDetailed.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "stump_squareDetailedWide",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/stump_squareDetailedWide.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "camp",
+      "generation": "place_in_camp_cluster",
+      "key": "tent_detailedClosed",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tent_detailedClosed.glb",
+      "role": "camp_prop",
+      "sockets": ""
+    },
+    {
+      "category": "camp",
+      "generation": "place_in_camp_cluster",
+      "key": "tent_detailedOpen",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tent_detailedOpen.glb",
+      "role": "camp_prop",
+      "sockets": ""
+    },
+    {
+      "category": "camp",
+      "generation": "place_in_camp_cluster",
+      "key": "tent_smallClosed",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tent_smallClosed.glb",
+      "role": "camp_prop",
+      "sockets": ""
+    },
+    {
+      "category": "camp",
+      "generation": "place_in_camp_cluster",
+      "key": "tent_smallOpen",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tent_smallOpen.glb",
+      "role": "camp_prop",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_blocks",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_blocks.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_blocks_dark",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_blocks_dark.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_blocks_fall",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_blocks_fall.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_cone",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_cone.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_cone_dark",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_cone_dark.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_cone_fall",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_cone_fall.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_default",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_default.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_default_dark",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_default_dark.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_default_fall",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_default_fall.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_detailed",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_detailed.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_detailed_dark",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_detailed_dark.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_detailed_fall",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_detailed_fall.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_fat",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_fat.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_fat_darkh",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_fat_darkh.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_fat_fall",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_fat_fall.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_oak",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_oak.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_oak_dark",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_oak_dark.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_oak_fall",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_oak_fall.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_palm",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_palm.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_palmBend",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_palmBend.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_palmDetailedShort",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_palmDetailedShort.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_palmDetailedTall",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_palmDetailedTall.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_palmShort",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_palmShort.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_palmTall",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_palmTall.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_pineDefaultA",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_pineDefaultA.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_pineDefaultB",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_pineDefaultB.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_pineGroundA",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_pineGroundA.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_pineGroundB",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_pineGroundB.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_pineRoundA",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_pineRoundA.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_pineRoundB",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_pineRoundB.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_pineRoundC",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_pineRoundC.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_pineRoundD",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_pineRoundD.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_pineRoundE",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_pineRoundE.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_pineRoundF",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_pineRoundF.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_pineSmallA",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_pineSmallA.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_pineSmallB",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_pineSmallB.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_pineSmallC",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_pineSmallC.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_pineSmallD",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_pineSmallD.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_pineTallA",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_pineTallA.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_pineTallA_detailed",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_pineTallA_detailed.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_pineTallB",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_pineTallB.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_pineTallB_detailed",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_pineTallB_detailed.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_pineTallC",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_pineTallC.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_pineTallC_detailed",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_pineTallC_detailed.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_pineTallD",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_pineTallD.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_pineTallD_detailed",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_pineTallD_detailed.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_plateau",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_plateau.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_plateau_dark",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_plateau_dark.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_plateau_fall",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_plateau_fall.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_simple",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_simple.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_simple_dark",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_simple_dark.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_simple_fall",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_simple_fall.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_small",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_small.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_small_dark",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_small_dark.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_small_fall",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_small_fall.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_tall",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_tall.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_tall_dark",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_tall_dark.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_tall_fall",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_tall_fall.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_thin",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_thin.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_thin_dark",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_thin_dark.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "tree_thin_fall",
+      "notes": "",
+      "pack": "nature-kit",
+      "path": "client-godot/assets/vendor/kenney/nature-kit/Models/GLTF format/tree_thin_fall.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "survival_barrel_open",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/barrel-open.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "camp",
+      "generation": "place_in_camp_cluster",
+      "key": "survival_barrel",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/barrel.glb",
+      "role": "camp_prop",
+      "sockets": ""
+    },
+    {
+      "category": "prop",
+      "generation": "place_in_camp_or_inventory_scene",
+      "key": "survival_bedroll_frame",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/bedroll-frame.glb",
+      "role": "survival_prop",
+      "sockets": ""
+    },
+    {
+      "category": "prop",
+      "generation": "place_in_camp_or_inventory_scene",
+      "key": "survival_bedroll_packed",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/bedroll-packed.glb",
+      "role": "survival_prop",
+      "sockets": ""
+    },
+    {
+      "category": "prop",
+      "generation": "place_in_camp_or_inventory_scene",
+      "key": "survival_bedroll",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/bedroll.glb",
+      "role": "survival_prop",
+      "sockets": ""
+    },
+    {
+      "category": "prop",
+      "generation": "place_in_camp_or_inventory_scene",
+      "key": "survival_bottle_large",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/bottle-large.glb",
+      "role": "survival_prop",
+      "sockets": ""
+    },
+    {
+      "category": "prop",
+      "generation": "place_in_camp_or_inventory_scene",
+      "key": "survival_bottle",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/bottle.glb",
+      "role": "survival_prop",
+      "sockets": ""
+    },
+    {
+      "category": "prop",
+      "generation": "place_in_camp_or_inventory_scene",
+      "key": "survival_box_large_open",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/box-large-open.glb",
+      "role": "survival_prop",
+      "sockets": ""
+    },
+    {
+      "category": "prop",
+      "generation": "place_in_camp_or_inventory_scene",
+      "key": "survival_box_large",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/box-large.glb",
+      "role": "survival_prop",
+      "sockets": ""
+    },
+    {
+      "category": "prop",
+      "generation": "place_in_camp_or_inventory_scene",
+      "key": "survival_box_open",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/box-open.glb",
+      "role": "survival_prop",
+      "sockets": ""
+    },
+    {
+      "category": "prop",
+      "generation": "place_in_camp_or_inventory_scene",
+      "key": "survival_box",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/box.glb",
+      "role": "survival_prop",
+      "sockets": ""
+    },
+    {
+      "category": "prop",
+      "generation": "place_in_camp_or_inventory_scene",
+      "key": "survival_bucket",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/bucket.glb",
+      "role": "survival_prop",
+      "sockets": ""
+    },
+    {
+      "category": "camp",
+      "generation": "place_in_camp_cluster",
+      "key": "survival_campfire_fishing_stand",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/campfire-fishing-stand.glb",
+      "role": "camp_prop",
+      "sockets": ""
+    },
+    {
+      "category": "camp",
+      "generation": "place_in_camp_cluster",
+      "key": "survival_campfire_pit",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/campfire-pit.glb",
+      "role": "camp_prop",
+      "sockets": ""
+    },
+    {
+      "category": "camp",
+      "generation": "place_in_camp_cluster",
+      "key": "survival_campfire_stand",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/campfire-stand.glb",
+      "role": "camp_prop",
+      "sockets": ""
+    },
+    {
+      "category": "camp",
+      "generation": "place_in_camp_cluster",
+      "key": "survival_chest",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/chest.glb",
+      "role": "camp_prop",
+      "sockets": ""
+    },
+    {
+      "category": "structure",
+      "generation": "reserved_for_building_system",
+      "key": "survival_fence_doorway",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/fence-doorway.glb",
+      "role": "building_piece",
+      "sockets": ""
+    },
+    {
+      "category": "structure",
+      "generation": "reserved_for_building_system",
+      "key": "survival_fence_fortified",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/fence-fortified.glb",
+      "role": "building_piece",
+      "sockets": ""
+    },
+    {
+      "category": "structure",
+      "generation": "reserved_for_building_system",
+      "key": "survival_fence",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/fence.glb",
+      "role": "building_piece",
+      "sockets": ""
+    },
+    {
+      "category": "prop",
+      "generation": "place_in_camp_or_inventory_scene",
+      "key": "survival_fish_large",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/fish-large.glb",
+      "role": "survival_prop",
+      "sockets": ""
+    },
+    {
+      "category": "prop",
+      "generation": "place_in_camp_or_inventory_scene",
+      "key": "survival_fish",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/fish.glb",
+      "role": "survival_prop",
+      "sockets": ""
+    },
+    {
+      "category": "structure",
+      "generation": "reserved_for_building_system",
+      "key": "survival_floor_hole",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/floor-hole.glb",
+      "role": "building_piece",
+      "sockets": ""
+    },
+    {
+      "category": "structure",
+      "generation": "reserved_for_building_system",
+      "key": "survival_floor_old",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/floor-old.glb",
+      "role": "building_piece",
+      "sockets": ""
+    },
+    {
+      "category": "structure",
+      "generation": "reserved_for_building_system",
+      "key": "survival_floor",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/floor.glb",
+      "role": "building_piece",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_ground_detail",
+      "key": "survival_grass_large",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/grass-large.glb",
+      "role": "grass",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_ground_detail",
+      "key": "survival_grass",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/grass.glb",
+      "role": "grass",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "survival_metal_panel_narrow",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/metal-panel-narrow.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "survival_metal_panel_screws_half",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/metal-panel-screws-half.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "survival_metal_panel_screws_narrow",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/metal-panel-screws-narrow.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "survival_metal_panel_screws",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/metal-panel-screws.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "survival_metal_panel",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/metal-panel.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "survival_patch_grass_large",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/patch-grass-large.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "survival_patch_grass",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/patch-grass.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "spawn_resource_node_or_camp_detail",
+      "key": "survival_resource_planks",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/resource-planks.glb",
+      "role": "wood_resource",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "spawn_resource_node",
+      "key": "survival_resource_stone_large",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/resource-stone-large.glb",
+      "role": "harvestable_rock",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "spawn_resource_node",
+      "key": "survival_resource_stone",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/resource-stone.glb",
+      "role": "harvestable_rock",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "spawn_resource_node_or_camp_detail",
+      "key": "survival_resource_wood",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/resource-wood.glb",
+      "role": "wood_resource",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "survival_rock_a",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/rock-a.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "survival_rock_b",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/rock-b.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "survival_rock_c",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/rock-c.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "survival_rock_flat_grass",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/rock-flat-grass.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "survival_rock_flat",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/rock-flat.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "survival_rock_sand_a",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/rock-sand-a.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "survival_rock_sand_b",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/rock-sand-b.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "resource",
+      "generation": "scatter_ground_detail",
+      "key": "survival_rock_sand_c",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/rock-sand-c.glb",
+      "role": "rock_detail",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "survival_signpost_single",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/signpost-single.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "survival_signpost",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/signpost.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "survival_structure_canvas",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/structure-canvas.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "survival_structure_floor",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/structure-floor.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "survival_structure_metal_doorway",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/structure-metal-doorway.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "survival_structure_metal_floor",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/structure-metal-floor.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "survival_structure_metal_roof",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/structure-metal-roof.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "survival_structure_metal_wall",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/structure-metal-wall.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "survival_structure_metal",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/structure-metal.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "survival_structure_roof",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/structure-roof.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "survival_structure",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/structure.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "camp",
+      "generation": "place_in_camp_cluster",
+      "key": "survival_tent_canvas_half",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/tent-canvas-half.glb",
+      "role": "camp_prop",
+      "sockets": ""
+    },
+    {
+      "category": "camp",
+      "generation": "place_in_camp_cluster",
+      "key": "survival_tent_canvas",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/tent-canvas.glb",
+      "role": "camp_prop",
+      "sockets": ""
+    },
+    {
+      "category": "camp",
+      "generation": "place_in_camp_cluster",
+      "key": "survival_tent",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/tent.glb",
+      "role": "camp_prop",
+      "sockets": ""
+    },
+    {
+      "category": "prop",
+      "generation": "place_in_camp_or_inventory_scene",
+      "key": "survival_tool_axe_upgraded",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/tool-axe-upgraded.glb",
+      "role": "survival_prop",
+      "sockets": ""
+    },
+    {
+      "category": "prop",
+      "generation": "place_in_camp_or_inventory_scene",
+      "key": "survival_tool_axe",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/tool-axe.glb",
+      "role": "survival_prop",
+      "sockets": ""
+    },
+    {
+      "category": "prop",
+      "generation": "place_in_camp_or_inventory_scene",
+      "key": "survival_tool_hammer_upgraded",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/tool-hammer-upgraded.glb",
+      "role": "survival_prop",
+      "sockets": ""
+    },
+    {
+      "category": "prop",
+      "generation": "place_in_camp_or_inventory_scene",
+      "key": "survival_tool_hammer",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/tool-hammer.glb",
+      "role": "survival_prop",
+      "sockets": ""
+    },
+    {
+      "category": "prop",
+      "generation": "place_in_camp_or_inventory_scene",
+      "key": "survival_tool_hoe_upgraded",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/tool-hoe-upgraded.glb",
+      "role": "survival_prop",
+      "sockets": ""
+    },
+    {
+      "category": "prop",
+      "generation": "place_in_camp_or_inventory_scene",
+      "key": "survival_tool_hoe",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/tool-hoe.glb",
+      "role": "survival_prop",
+      "sockets": ""
+    },
+    {
+      "category": "prop",
+      "generation": "place_in_camp_or_inventory_scene",
+      "key": "survival_tool_pickaxe_upgraded",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/tool-pickaxe-upgraded.glb",
+      "role": "survival_prop",
+      "sockets": ""
+    },
+    {
+      "category": "prop",
+      "generation": "place_in_camp_or_inventory_scene",
+      "key": "survival_tool_pickaxe",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/tool-pickaxe.glb",
+      "role": "survival_prop",
+      "sockets": ""
+    },
+    {
+      "category": "prop",
+      "generation": "place_in_camp_or_inventory_scene",
+      "key": "survival_tool_shovel_upgraded",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/tool-shovel-upgraded.glb",
+      "role": "survival_prop",
+      "sockets": ""
+    },
+    {
+      "category": "prop",
+      "generation": "place_in_camp_or_inventory_scene",
+      "key": "survival_tool_shovel",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/tool-shovel.glb",
+      "role": "survival_prop",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "survival_tree_autumn_tall",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/tree-autumn-tall.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "survival_tree_autumn_trunk",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/tree-autumn-trunk.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "survival_tree_autumn",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/tree-autumn.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "survival_tree_log_small",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/tree-log-small.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "survival_tree_log",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/tree-log.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "survival_tree_tall",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/tree-tall.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "survival_tree_trunk",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/tree-trunk.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "vegetation",
+      "generation": "scatter_by_biome",
+      "key": "survival_tree",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/tree.glb",
+      "role": "tree",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "survival_workbench_anvil",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/workbench-anvil.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "misc",
+      "generation": "manual_review",
+      "key": "survival_workbench_grind",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/workbench-grind.glb",
+      "role": "unused",
+      "sockets": ""
+    },
+    {
+      "category": "camp",
+      "generation": "place_in_camp_cluster",
+      "key": "survival_workbench",
+      "notes": "",
+      "pack": "survival-kit",
+      "path": "client-godot/assets/vendor/kenney/survival-kit/Models/GLB format/workbench.glb",
+      "role": "camp_prop",
+      "sockets": ""
+    }
+  ],
+  "generated_by": "tools/catalog_kenney_assets.py",
+  "schema": 1,
+  "source": "Kenney Nature Kit + Survival Kit GLB assets",
+  "summary": {
+    "byCategory": {
+      "camp": 17,
+      "detail": 7,
+      "misc": 74,
+      "prop": 24,
+      "resource": 76,
+      "structure": 18,
+      "terrain": 101,
+      "vegetation": 92
+    },
+    "byGeneration": {
+      "fill_empty_tile": 1,
+      "manual_review": 74,
+      "optional_path_detail": 9,
+      "optional_river_detail": 9,
+      "place_in_camp_cluster": 17,
+      "place_in_camp_or_inventory_scene": 24,
+      "place_on_river_crossing": 16,
+      "reserved_for_building_system": 18,
+      "reserved_for_heightmap_or_biome": 56,
+      "scatter_along_path": 7,
+      "scatter_by_biome": 75,
+      "scatter_ground_detail": 79,
+      "socket_tile": 10,
+      "spawn_resource_node": 8,
+      "spawn_resource_node_or_camp_detail": 6
+    },
+    "byRole": {
+      "base_ground": 1,
+      "bridge_tile": 16,
+      "building_piece": 18,
+      "bush": 6,
+      "cactus": 2,
+      "camp_prop": 17,
+      "flower": 9,
+      "grass": 6,
+      "harvestable_rock": 8,
+      "path_detail": 7,
+      "path_tile": 5,
+      "path_variant": 9,
+      "river_tile": 5,
+      "river_variant": 9,
+      "rock_detail": 62,
+      "survival_prop": 24,
+      "terrain_block": 56,
+      "tree": 69,
+      "unused": 74,
+      "wood_resource": 6
+    },
+    "total": 409
+  }
+}

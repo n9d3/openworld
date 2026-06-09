@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://bivbthtb868pg"
+path="res://.godot/imported/ground_riverTile.obj-833a8075842283d9797168c9cab761dc.mesh"
+
+[deps]
+
+files=["res://.godot/imported/ground_riverTile.obj-833a8075842283d9797168c9cab761dc.mesh"]
+
+source_file="res://assets/vendor/kenney/nature-kit/Models/OBJ format/ground_riverTile.obj"
+dest_files=["res://.godot/imported/ground_riverTile.obj-833a8075842283d9797168c9cab761dc.mesh", "res://.godot/imported/ground_riverTile.obj-833a8075842283d9797168c9cab761dc.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

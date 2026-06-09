@@ -1,0 +1,66 @@
+[gd_scene load_steps=10 format=3 uid="uid://openworld_rock_cluster_a"]
+
+[sub_resource type="StandardMaterial3D" id="mat_rock"]
+albedo_color = Color(0.42, 0.4, 0.36, 1)
+roughness = 0.98
+
+[sub_resource type="StandardMaterial3D" id="mat_rock_dark"]
+albedo_color = Color(0.18, 0.17, 0.15, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="mat_rock_light"]
+albedo_color = Color(0.58, 0.55, 0.48, 1)
+roughness = 0.92
+
+[sub_resource type="SphereMesh" id="mesh_rock_large"]
+radius = 0.82
+height = 1.08
+radial_segments = 12
+rings = 6
+
+[sub_resource type="SphereMesh" id="mesh_rock_mid"]
+radius = 0.56
+height = 0.78
+radial_segments = 10
+rings = 5
+
+[sub_resource type="SphereMesh" id="mesh_rock_small"]
+radius = 0.36
+height = 0.45
+radial_segments = 9
+rings = 4
+
+[sub_resource type="BoxMesh" id="mesh_crack"]
+size = Vector3(0.64, 0.035, 0.12)
+
+[node name="RockCluster_A" type="Node3D"]
+
+[node name="RockLarge" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.35, 0, 0, 0, 0.75, 0, 0, 0, 1.05, 0, 0.45, 0)
+mesh = SubResource("mesh_rock_large")
+material_override = SubResource("mat_rock")
+
+[node name="RockMidLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.95, 0, 0.258819, 0, 0.68, 0, -0.258819, 0, 0.95, -0.62, 0.28, 0.24)
+mesh = SubResource("mesh_rock_mid")
+material_override = SubResource("mat_rock_light")
+
+[node name="RockMidRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.766044, 0, -0.642788, 0, 0.72, 0, 0.642788, 0, 0.766044, 0.68, 0.32, -0.18)
+mesh = SubResource("mesh_rock_mid")
+material_override = SubResource("mat_rock")
+
+[node name="RockSmallFront" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.15, 0, 0, 0, 0.58, 0, 0, 0, 0.92, 0.18, 0.16, 0.72)
+mesh = SubResource("mesh_rock_small")
+material_override = SubResource("mat_rock_dark")
+
+[node name="CrackA" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.707107, 0.183013, -0.683013, 0, 0.965926, 0.258819, 0.707107, -0.183013, 0.683013, 0.12, 0.75, 0.42)
+mesh = SubResource("mesh_crack")
+material_override = SubResource("mat_rock_dark")
+
+[node name="CrackB" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.258819, -0.12941, 0.965926, 0, 0.991445, 0.130526, -0.965926, -0.033783, 0.256605, -0.42, 0.52, -0.24)
+mesh = SubResource("mesh_crack")
+material_override = SubResource("mat_rock_dark")

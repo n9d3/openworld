@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://dw2wbgubpw1nl"
+path="res://.godot/imported/campfire_logs.obj-0582fb8c886712d59b65b2f2b64a64da.mesh"
+
+[deps]
+
+files=["res://.godot/imported/campfire_logs.obj-0582fb8c886712d59b65b2f2b64a64da.mesh"]
+
+source_file="res://assets/vendor/kenney/nature-kit/Models/OBJ format/campfire_logs.obj"
+dest_files=["res://.godot/imported/campfire_logs.obj-0582fb8c886712d59b65b2f2b64a64da.mesh", "res://.godot/imported/campfire_logs.obj-0582fb8c886712d59b65b2f2b64a64da.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

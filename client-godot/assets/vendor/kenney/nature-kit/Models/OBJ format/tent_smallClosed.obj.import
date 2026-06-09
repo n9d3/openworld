@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://d1oo5wonhs7p1"
+path="res://.godot/imported/tent_smallClosed.obj-54700abb24f2f234c289c78d644af5bc.mesh"
+
+[deps]
+
+files=["res://.godot/imported/tent_smallClosed.obj-54700abb24f2f234c289c78d644af5bc.mesh"]
+
+source_file="res://assets/vendor/kenney/nature-kit/Models/OBJ format/tent_smallClosed.obj"
+dest_files=["res://.godot/imported/tent_smallClosed.obj-54700abb24f2f234c289c78d644af5bc.mesh", "res://.godot/imported/tent_smallClosed.obj-54700abb24f2f234c289c78d644af5bc.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

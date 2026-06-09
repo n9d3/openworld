@@ -1,20 +1,36 @@
-# openworld-server
+# OpenWorld 3D Survival Craft
 
-Go backend for a **real-time multiplayer open-world survival game**.
+Go server and Godot 4 client for a **3D real-time multiplayer open-world survival crafting game**.
 
-目前專案已經從「多人連線核心」推進到 **Phase 2：互動層 / 可玩 Demo**。
+目前專案方向已調整為 **3D 多人開放世界生存工藝**，重點是 server authoritative 的多人同步、可採集資源、背包、工具製作，以及可逐步擴展到建造與長期生存循環的世界系統。
+
+---
+
+## 🎮 遊戲目標
+
+```txt
+3D 開放世界
+→ 多人即時連線
+→ 探索地形
+→ 採集樹木 / 岩石
+→ 背包累積資源
+→ 製作工具
+→ 提升採集效率
+→ 後續擴展建造、飢渴、戰鬥與持久世界
+```
 
 ---
 
 ## 🎯 目前進度
 
-目前已具備一個可展示的多人 open-world demo：
+目前已具備一個可展示的 3D 多人 open-world survival craft demo，主 client 方向為 **Godot 4 + 現有 Go server**：
 
 ```txt
 登入 / 建立玩家
 → WebSocket 連線
 → 玩家移動同步
 → 看到其他玩家
+→ 3D 俯視場景與地形高度
 → 地圖上生成資源
 → 靠近資源按 E 採集
 → 背包更新
@@ -38,6 +54,8 @@ Go backend for a **real-time multiplayer open-world survival game**.
 - Position Persistence（定期寫回 DB）
 - 多玩家同步 broadcast
 - 世界邊界限制 `ClampPosition`
+- 3D 座標同步 `x / y / z`
+- 地形高度 `World.GetHeight`
 
 ### 世界與資源
 
@@ -70,13 +88,19 @@ rock → stone
     - 廣播 `resource.removed`
 - 玩家登入 / 連線時回傳 `inventory.snapshot`
 
-### 前端 Demo
+### Godot 4 Client
 
 - 登入 / 建立角色
 - WebSocket 連線
 - 玩家移動
-- camera 跟隨玩家
-- 資源顯示
+- 3D camera 跟隨玩家
+- 第一人稱 / 第三人稱視角切換
+- 第一人稱滑鼠視角
+- server authoritative 的 `x / y / z` 同步
+- 程式生成地形 mesh
+- 天空、霧、水面、營地與環境植被
+- 玩家 capsule avatar + backpack
+- 程序化真 3D 樹木 / 岩石資源模型
 - 可採集資源高亮
 - Press E 提示
 - 背包 UI
@@ -84,6 +108,11 @@ rock → stone
     - 🪵 Wood +3
     - 🪨 Stone +2
 - `resource.spawned` 後資源重新顯示
+
+### Browser Demo
+
+- `web/client.html` 保留為快速驗證用 demo
+- 主要 3D client 開發改由 `client-godot/` 承接
 
 ---
 
@@ -128,6 +157,12 @@ resource.removed
 
 ```bash
 openworld-server/
+├── client-godot/
+│   ├── project.godot
+│   ├── scenes/
+│   │   └── Main.tscn
+│   └── scripts/
+│       └── Main.gd
 ├── cmd/
 │   └── server/
 ├── configs/
@@ -167,6 +202,8 @@ openworld-server/
 │       ├── gather/
 │       └── player/
 ├── saves/
+├── web/
+│   └── client.html
 └── README.md
 ```
 
@@ -179,6 +216,32 @@ go run ./cmd/server
 ```
 
 或依照專案 Makefile / config 設定啟動。
+
+### Godot 4 Client
+
+1. 用 Godot 4.x 開啟 `client-godot/`
+2. 確認 Go server 正在 `http://localhost:8080` 執行
+3. 執行 `Main.tscn`
+
+Godot client 會自動：
+
+```txt
+POST /api/v1/auth/login
+→ 若尚未建立角色，POST /api/v1/players
+→ ws://localhost:8080/ws?token=<accessToken>
+→ 傳送 player.input
+→ 接收 world.init / player.moved / resource.* / inventory.*
+```
+
+目前操作：
+
+```txt
+W / A / S / D 移動
+E 採集附近資源
+V 切換第一人稱 / 第三人稱
+第一人稱使用滑鼠看向周圍
+Esc 釋放滑鼠
+```
 
 ---
 

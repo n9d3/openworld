@@ -4,17 +4,22 @@
     <meta charset="UTF-8" />
     <title>OpenWorld Demo</title>
     <style>
-        body { font-family: Arial, sans-serif; margin: 20px; background: #f7f7f7; }
+        body { font-family: Arial, sans-serif; margin: 20px; background: #111827; color: #e5e7eb; }
         .panel { margin-bottom: 12px; padding: 12px; background: white; border: 1px solid #ddd; border-radius: 8px; max-width: 760px; }
+        .panel { background: #172033; border-color: #2d3a52; }
         label { display: inline-block; width: 120px; margin-bottom: 6px; }
         input { padding: 6px; width: 220px; margin-bottom: 6px; }
         button { padding: 8px 12px; cursor: pointer; }
-        canvas { border: 1px solid #222; background: #fff; }
+        canvas {
+            border: 1px solid #334155;
+            background: linear-gradient(#87ceeb 0%, #dbeafe 42%, #16351f 43%, #0f2418 100%);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+        }
         .row { margin: 4px 0; }
         .mono { font-family: monospace; word-break: break-all; }
         .ok { color: green; font-weight: bold; }
         .bad { color: red; font-weight: bold; }
-        .hint { color: #666; font-size: 13px; }
+        .hint { color: #9ca3af; font-size: 13px; }
 
         .inventory-box {
             display: flex;
@@ -29,8 +34,8 @@
             gap: 6px;
             padding: 6px 10px;
             border-radius: 999px;
-            background: #f8f8f8;
-            border: 1px solid #ddd;
+            background: #0f172a;
+            border: 1px solid #334155;
             font-size: 14px;
         }
 
@@ -50,9 +55,9 @@
             justify-content: space-between;
             gap: 12px;
             padding: 8px 10px;
-            border: 1px solid #ddd;
+            border: 1px solid #334155;
             border-radius: 10px;
-            background: #fafafa;
+            background: #0f172a;
         }
 
         .recipe-main {
@@ -62,7 +67,7 @@
         }
 
         .recipe-title { font-weight: bold; }
-        .recipe-requirements { font-size: 13px; color: #555; }
+        .recipe-requirements { font-size: 13px; color: #cbd5e1; }
 
         .recipe-card button:disabled {
             cursor: not-allowed;
@@ -95,7 +100,7 @@
 </head>
 <body>
 
-<h2>OpenWorld Demo Client</h2>
+<h2>OpenWorld 3D Survival Craft Demo</h2>
 
 <div class="panel">
     <div class="row">
@@ -127,13 +132,13 @@
     <div class="row">Resources: <span id="resourceCount" class="mono">0</span></div>
 </div>
 
-<canvas id="game" width="760" height="460"></canvas>
+<canvas id="game" width="760" height="520"></canvas>
 
 <div class="panel">
     <div><b>Controls</b></div>
     <div>W / A / S / D 移動，放開按鍵停止。</div>
     <div>E 採集附近資源。</div>
-    <div class="hint">紅色是自己，藍色是其他玩家，綠色方塊是資源，黃色是可採集資源。</div>
+    <div class="hint">俯視 3D 場景會跟隨自己；紅色是自己，藍色是其他玩家，黃色光圈代表可採集資源。</div>
 </div>
 
 <script>
@@ -153,7 +158,11 @@
 
     const canvas = document.getElementById("game");
     const ctx = canvas.getContext("2d");
-    const SCALE = 20;
+    const SCALE = 18;
+    const DEPTH_SCALE = 0.58;
+    const HEIGHT_SCALE = 14;
+    const WORLD_MIN = -50;
+    const WORLD_MAX = 50;
 
     const resourceImages = {};
     const RESOURCE_META = {
@@ -547,22 +556,47 @@
         return selfId ? players[selfId] : null;
     }
 
-    function worldToScreen(x, z) {
+    function terrainHeight(x, z) {
+        const ridge = Math.sin(x * 0.18) * 0.9;
+        const rolling = Math.cos(z * 0.14) * 0.7;
+        const detail = Math.sin((x + z) * 0.08) * 0.35;
+        return ridge + rolling + detail;
+    }
+
+    function getEntityY(entity) {
+        if (!entity) return 0;
+        if (typeof entity.y === "number") return entity.y;
+        return terrainHeight(entity.x || 0, entity.z || 0);
+    }
+
+    function worldToScreen(x, z, y = terrainHeight(x, z)) {
         const self = getSelf();
         const originX = canvas.width / 2;
-        const originY = canvas.height / 2;
+        const originY = canvas.height * 0.58;
 
         if (!self) {
             return {
                 x: originX + x * SCALE,
-                y: originY + z * SCALE
+                y: originY + z * SCALE * DEPTH_SCALE - y * HEIGHT_SCALE
             };
         }
 
         return {
             x: originX + (x - self.x) * SCALE,
-            y: originY + (z - self.z) * SCALE
+            y: originY + (z - self.z) * SCALE * DEPTH_SCALE - y * HEIGHT_SCALE
         };
+    }
+
+    function drawLine3D(a, b, color, width = 1) {
+        const pa = worldToScreen(a.x, a.z, a.y ?? terrainHeight(a.x, a.z));
+        const pb = worldToScreen(b.x, b.z, b.y ?? terrainHeight(b.x, b.z));
+
+        ctx.strokeStyle = color;
+        ctx.lineWidth = width;
+        ctx.beginPath();
+        ctx.moveTo(pa.x, pa.y);
+        ctx.lineTo(pb.x, pb.y);
+        ctx.stroke();
     }
 
     function addFloatingText(text, x, z, color) {
@@ -722,59 +756,39 @@
     }
 
     function drawGrid() {
-        const self = getSelf();
-        ctx.strokeStyle = "#eee";
-        ctx.lineWidth = 1;
-
-        let offsetX = 0;
-        let offsetY = 0;
-
-        if (self) {
-            offsetX = ((self.x * SCALE) % SCALE + SCALE) % SCALE;
-            offsetY = ((self.z * SCALE) % SCALE + SCALE) % SCALE;
+        ctx.fillStyle = "rgba(19, 78, 74, 0.72)";
+        ctx.beginPath();
+        const corners = [
+            worldToScreen(WORLD_MIN, WORLD_MIN),
+            worldToScreen(WORLD_MAX, WORLD_MIN),
+            worldToScreen(WORLD_MAX, WORLD_MAX),
+            worldToScreen(WORLD_MIN, WORLD_MAX),
+        ];
+        ctx.moveTo(corners[0].x, corners[0].y);
+        for (let i = 1; i < corners.length; i++) {
+            ctx.lineTo(corners[i].x, corners[i].y);
         }
+        ctx.closePath();
+        ctx.fill();
 
-        for (let x = -SCALE; x <= canvas.width + SCALE; x += SCALE) {
-            ctx.beginPath();
-            ctx.moveTo(x - offsetX, 0);
-            ctx.lineTo(x - offsetX, canvas.height);
-            ctx.stroke();
-        }
-
-        for (let y = -SCALE; y <= canvas.height + SCALE; y += SCALE) {
-            ctx.beginPath();
-            ctx.moveTo(0, y - offsetY);
-            ctx.lineTo(canvas.width, y - offsetY);
-            ctx.stroke();
+        for (let n = WORLD_MIN; n <= WORLD_MAX; n += 10) {
+            drawLine3D({x: n, z: WORLD_MIN}, {x: n, z: WORLD_MAX}, "rgba(187, 247, 208, 0.18)");
+            drawLine3D({x: WORLD_MIN, z: n}, {x: WORLD_MAX, z: n}, "rgba(187, 247, 208, 0.18)");
         }
 
         drawAxis();
     }
 
     function drawAxis() {
-        const zero = worldToScreen(0, 0);
-
-        ctx.strokeStyle = "#ddd";
-        ctx.lineWidth = 2;
-
-        ctx.beginPath();
-        ctx.moveTo(0, zero.y);
-        ctx.lineTo(canvas.width, zero.y);
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.moveTo(zero.x, 0);
-        ctx.lineTo(zero.x, canvas.height);
-        ctx.stroke();
+        drawLine3D({x: WORLD_MIN, z: 0}, {x: WORLD_MAX, z: 0}, "rgba(254, 240, 138, 0.45)", 2);
+        drawLine3D({x: 0, z: WORLD_MIN}, {x: 0, z: WORLD_MAX}, "rgba(147, 197, 253, 0.45)", 2);
     }
 
     function drawWorldBounds() {
-        const min = worldToScreen(-50, -50);
-        const max = worldToScreen(50, 50);
-
-        ctx.strokeStyle = "#444";
-        ctx.lineWidth = 3;
-        ctx.strokeRect(min.x, min.y, max.x - min.x, max.y - min.y);
+        drawLine3D({x: WORLD_MIN, z: WORLD_MIN}, {x: WORLD_MAX, z: WORLD_MIN}, "#f8fafc", 2);
+        drawLine3D({x: WORLD_MAX, z: WORLD_MIN}, {x: WORLD_MAX, z: WORLD_MAX}, "#f8fafc", 2);
+        drawLine3D({x: WORLD_MAX, z: WORLD_MAX}, {x: WORLD_MIN, z: WORLD_MAX}, "#f8fafc", 2);
+        drawLine3D({x: WORLD_MIN, z: WORLD_MAX}, {x: WORLD_MIN, z: WORLD_MIN}, "#f8fafc", 2);
     }
 
     function getPulseScale(isNearest) {
@@ -789,7 +803,8 @@
 
         for (const id in resources) {
             const r = resources[id];
-            const p = worldToScreen(r.x, r.z);
+            const groundY = terrainHeight(r.x, r.z);
+            const p = worldToScreen(r.x, r.z, groundY);
             const isNearest = nearest && nearest.id === r.id;
 
             if (p.x < -50 || p.x > canvas.width + 50 || p.y < -50 || p.y > canvas.height + 50) {
@@ -807,42 +822,56 @@
             const scale = getPulseScale(isNearest);
             const size = baseSize * scale;
 
-            // soft shadow
+            // Ground shadow and interact ring make the node readable in the 3D view.
             ctx.globalAlpha = 0.22;
             ctx.fillStyle = "#000";
             ctx.beginPath();
-            ctx.ellipse(p.x, p.y + size * 0.32, size * 0.32, size * 0.12, 0, 0, Math.PI * 2);
+            ctx.ellipse(p.x, p.y + 8, size * 0.45, size * 0.18, 0, 0, Math.PI * 2);
             ctx.fill();
             ctx.globalAlpha = 1;
+
+            if (isNearest) {
+                ctx.strokeStyle = "#facc15";
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.ellipse(p.x, p.y + 8, size * 0.62, size * 0.25, 0, 0, Math.PI * 2);
+                ctx.stroke();
+            }
 
             if (img && img.complete) {
                 ctx.drawImage(
                     img,
                     p.x - size / 2,
-                    p.y - size / 2,
+                    p.y - size,
                     size,
                     size
                 );
+            } else if (r.type === "tree") {
+                ctx.fillStyle = "#7c2d12";
+                ctx.fillRect(p.x - 4, p.y - size * 0.78, 8, size * 0.78);
+
+                ctx.fillStyle = isNearest ? "#facc15" : "#22c55e";
+                ctx.beginPath();
+                ctx.moveTo(p.x, p.y - size * 1.35);
+                ctx.lineTo(p.x - size * 0.55, p.y - size * 0.42);
+                ctx.lineTo(p.x + size * 0.55, p.y - size * 0.42);
+                ctx.closePath();
+                ctx.fill();
             } else {
-                ctx.fillStyle = isNearest ? "#fbc02d" : "#43a047";
-                ctx.fillRect(p.x - 7, p.y - 7, 14, 14);
-            }
+                ctx.fillStyle = isNearest ? "#fde68a" : "#94a3b8";
+                ctx.beginPath();
+                ctx.ellipse(p.x, p.y - size * 0.28, size * 0.5, size * 0.32, -0.2, 0, Math.PI * 2);
+                ctx.fill();
 
-            if (isNearest) {
-                ctx.strokeStyle = "#f57f17";
+                ctx.strokeStyle = "#475569";
                 ctx.lineWidth = 2;
-                ctx.strokeRect(
-                    p.x - size / 2 - 4,
-                    p.y - size / 2 - 4,
-                    size + 8,
-                    size + 8
-                );
+                ctx.stroke();
             }
 
-            ctx.fillStyle = "#111";
+            ctx.fillStyle = "#f8fafc";
             ctx.font = "12px Arial";
             ctx.textAlign = "center";
-            ctx.fillText(meta.label || r.type, p.x, p.y - size / 2 - 6);
+            ctx.fillText(meta.label || r.type, p.x, p.y - size - 8);
         }
 
         ctx.textAlign = "left";
@@ -885,27 +914,45 @@
 
         for (const id in players) {
             const p = players[id];
-            const screen = worldToScreen(p.x, p.z);
+            const screen = worldToScreen(p.x, p.z, getEntityY(p));
             const hp = p.hp ?? 100;
             const maxHp = p.maxHp ?? 100;
             const label = p.name || shortId(id);
+            const bodyColor = id === selfId ? "#ef4444" : "#3b82f6";
+
+            ctx.globalAlpha = 0.28;
+            ctx.fillStyle = "#000";
+            ctx.beginPath();
+            ctx.ellipse(screen.x, screen.y + 10, 14, 5, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.globalAlpha = 1;
 
             drawEquippedTool(screen, p);
 
-            ctx.fillStyle = "#111";
+            ctx.fillStyle = "#f8fafc";
             ctx.font = "bold 12px Arial";
             ctx.fillText(label, screen.x, screen.y - 28);
 
             drawHealthBar(screen, hp, maxHp);
 
-            ctx.fillStyle = id === selfId ? "#e53935" : "#1e88e5";
+            ctx.fillStyle = bodyColor;
+            ctx.fillRect(screen.x - 7, screen.y - 18, 14, 22);
+
+            ctx.fillStyle = "#fde68a";
             ctx.beginPath();
-            ctx.arc(screen.x, screen.y, 8, 0, Math.PI * 2);
+            ctx.arc(screen.x, screen.y - 24, 7, 0, Math.PI * 2);
             ctx.fill();
 
+            ctx.strokeStyle = id === selfId ? "#fecaca" : "#bfdbfe";
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(screen.x - 7, screen.y - 12);
+            ctx.lineTo(screen.x + 7, screen.y - 12);
+            ctx.stroke();
+
             ctx.font = "11px Arial";
-            ctx.fillStyle = "#333";
-            ctx.fillText("(" + p.x.toFixed(1) + ", " + p.z.toFixed(1) + ")", screen.x, screen.y + 18);
+            ctx.fillStyle = "#cbd5e1";
+            ctx.fillText("(" + p.x.toFixed(1) + ", " + getEntityY(p).toFixed(1) + ", " + p.z.toFixed(1) + ")", screen.x, screen.y + 24);
         }
 
         ctx.textAlign = "left";
@@ -915,10 +962,10 @@
         const nearest = getNearestResource();
         if (!nearest) return;
 
-        ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
+        ctx.fillStyle = "rgba(15, 23, 42, 0.88)";
         ctx.fillRect(12, 12, 230, 28);
 
-        ctx.fillStyle = "#111";
+        ctx.fillStyle = "#fef3c7";
         ctx.font = "16px Arial";
         ctx.textAlign = "left";
         ctx.fillText("Press E to gather " + nearest.type, 20, 32);
@@ -933,7 +980,7 @@
             const progress = Math.min(elapsed / ft.duration, 1);
             if (progress >= 1) continue;
 
-            const p = worldToScreen(ft.x, ft.z);
+            const p = worldToScreen(ft.x, ft.z, terrainHeight(ft.x, ft.z));
             const yOffset = progress * 36;
             const alpha = 1 - progress;
 
@@ -983,13 +1030,14 @@
         const self = getSelf();
         if (!self) return;
 
-        ctx.fillStyle = "rgba(255, 255, 255, 0.75)";
-        ctx.fillRect(canvas.width - 170, 12, 150, 28);
+        ctx.fillStyle = "rgba(15, 23, 42, 0.78)";
+        ctx.fillRect(canvas.width - 210, 12, 190, 44);
 
-        ctx.fillStyle = "#333";
+        ctx.fillStyle = "#e5e7eb";
         ctx.font = "12px Arial";
         ctx.textAlign = "left";
-        ctx.fillText("Camera follows YOU", canvas.width - 158, 31);
+        ctx.fillText("3D camera follows YOU", canvas.width - 198, 31);
+        ctx.fillText("Terrain Y: " + getEntityY(self).toFixed(2), canvas.width - 198, 47);
     }
 
 
@@ -1031,7 +1079,7 @@
         const self = getSelf();
         if (!self) return;
 
-        const screen = worldToScreen(self.x, self.z);
+        const screen = worldToScreen(self.x, self.z, getEntityY(self));
 
         const elapsed = performance.now() - gatherAction.startedAt;
         const rate = Math.max(0, Math.min(elapsed / gatherAction.durationMs, 1));

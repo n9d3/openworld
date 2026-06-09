@@ -104,8 +104,11 @@ func (w *World) RespawnDueResources(now time.Time) []ResourceNode {
 
 		cfg, ok := w.resourceConfigs[r.Type]
 		if ok {
-			r.X = randomRange(cfg.MinX, cfg.MaxX)
-			r.Z = randomRange(cfg.MinZ, cfg.MaxZ)
+			x, z, placed := w.randomResourcePosition(cfg)
+			if placed {
+				r.X = x
+				r.Z = z
+			}
 		}
 
 		r.Active = true

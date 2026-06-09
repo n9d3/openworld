@@ -62,10 +62,10 @@ func (t *TickLoop) step(dt float64) {
 			continue
 		}
 
-		newX := cur.X + cur.InputDX*t.Speed*dt
-		newZ := cur.Z + cur.InputDZ*t.Speed*dt
+		desiredX := cur.X + cur.InputDX*t.Speed*dt
+		desiredZ := cur.Z + cur.InputDZ*t.Speed*dt
 
-		newX, newZ = worlddomain.ClampPosition(newX, newZ)
+		newX, newZ := t.World.ResolveMovement(cur.X, cur.Z, desiredX, desiredZ)
 
 		newY := t.World.GetHeight(newX, newZ)
 

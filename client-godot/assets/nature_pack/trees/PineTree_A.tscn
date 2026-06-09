@@ -1,0 +1,113 @@
+[gd_scene load_steps=16 format=3 uid="uid://openworld_pine_tree_a"]
+
+[sub_resource type="StandardMaterial3D" id="mat_bark"]
+albedo_color = Color(0.34, 0.17, 0.07, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="mat_bark_dark"]
+albedo_color = Color(0.17, 0.08, 0.035, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="mat_needles_dark"]
+albedo_color = Color(0.035, 0.24, 0.09, 1)
+roughness = 0.96
+
+[sub_resource type="StandardMaterial3D" id="mat_needles"]
+albedo_color = Color(0.08, 0.42, 0.13, 1)
+roughness = 0.94
+
+[sub_resource type="CylinderMesh" id="mesh_trunk"]
+top_radius = 0.22
+bottom_radius = 0.46
+height = 4.2
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="mesh_branch"]
+top_radius = 0.055
+bottom_radius = 0.13
+height = 1.9
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="mesh_root"]
+top_radius = 0.035
+bottom_radius = 0.09
+height = 1.25
+radial_segments = 7
+
+[sub_resource type="CylinderMesh" id="mesh_foliage_low"]
+top_radius = 0.08
+bottom_radius = 1.95
+height = 1.8
+radial_segments = 14
+
+[sub_resource type="CylinderMesh" id="mesh_foliage_mid"]
+top_radius = 0.07
+bottom_radius = 1.58
+height = 1.65
+radial_segments = 14
+
+[sub_resource type="CylinderMesh" id="mesh_foliage_high"]
+top_radius = 0.05
+bottom_radius = 1.1
+height = 1.35
+radial_segments = 14
+
+[sub_resource type="BoxMesh" id="mesh_bark_strip"]
+size = Vector3(0.035, 2.8, 0.02)
+
+[node name="PineTree_A" type="Node3D"]
+
+[node name="Trunk" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
+mesh = SubResource("mesh_trunk")
+material_override = SubResource("mat_bark")
+
+[node name="BarkStripNorth" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18, 2.35, 0.2)
+mesh = SubResource("mesh_bark_strip")
+material_override = SubResource("mat_bark_dark")
+
+[node name="BarkStripEast" type="MeshInstance3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0.24, 2.05, -0.06)
+mesh = SubResource("mesh_bark_strip")
+material_override = SubResource("mat_bark_dark")
+
+[node name="RootA" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.707107, 0.707107, 0, -0.707107, 0.707107, 0, 0, 0, 1, 0.42, 0.15, 0)
+mesh = SubResource("mesh_root")
+material_override = SubResource("mat_bark_dark")
+
+[node name="RootB" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.353553, 0.707107, -0.612372, -0.707107, -0.707107, 0, -0.612372, 0.353553, 0.707107, -0.2, 0.12, -0.32)
+mesh = SubResource("mesh_root")
+material_override = SubResource("mat_bark_dark")
+
+[node name="RootC" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.353553, 0.707107, 0.612372, -0.707107, -0.707107, 0, 0.612372, -0.353553, 0.707107, -0.2, 0.12, 0.32)
+mesh = SubResource("mesh_root")
+material_override = SubResource("mat_bark_dark")
+
+[node name="BranchA" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.707107, 0.5, 0.5, -0.707107, 0.5, 0.5, 0, -0.707107, 0.707107, 0, 2.45, 0)
+mesh = SubResource("mesh_branch")
+material_override = SubResource("mat_bark")
+
+[node name="BranchB" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.5, 0.5, -0.707107, -0.5, 0.5, 0.707107, 0.707107, 0.707107, 0, 0, 2.85, 0)
+mesh = SubResource("mesh_branch")
+material_override = SubResource("mat_bark")
+
+[node name="FoliageLow" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08, 3.05, 0.05)
+mesh = SubResource("mesh_foliage_low")
+material_override = SubResource("mat_needles_dark")
+
+[node name="FoliageMid" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.965926, 0.08, 3.92, -0.04)
+mesh = SubResource("mesh_foliage_mid")
+material_override = SubResource("mat_needles")
+
+[node name="FoliageHigh" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.906308, 0, -0.422618, 0, 1, 0, 0.422618, 0, 0.906308, -0.04, 4.68, 0.02)
+mesh = SubResource("mesh_foliage_high")
+material_override = SubResource("mat_needles")

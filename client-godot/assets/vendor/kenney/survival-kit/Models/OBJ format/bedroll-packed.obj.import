@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://dj3ulbna246u5"
+path="res://.godot/imported/bedroll-packed.obj-c29a07db413d805c7cef535cc13591e4.mesh"
+
+[deps]
+
+files=["res://.godot/imported/bedroll-packed.obj-c29a07db413d805c7cef535cc13591e4.mesh"]
+
+source_file="res://assets/vendor/kenney/survival-kit/Models/OBJ format/bedroll-packed.obj"
+dest_files=["res://.godot/imported/bedroll-packed.obj-c29a07db413d805c7cef535cc13591e4.mesh", "res://.godot/imported/bedroll-packed.obj-c29a07db413d805c7cef535cc13591e4.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

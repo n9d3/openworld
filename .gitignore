@@ -1,5 +1,6 @@
 # Go build artifacts
 bin/
+server
 *.exe
 *.out
 *.test
@@ -9,6 +10,12 @@ bin/
 .idea/
 .DS_Store
 Icon?
+
+# Godot local/editor cache
+client-godot/.godot/
+client-godot/.import/
+client-godot/export.cfg
+client-godot/export_presets.cfg
 
 # Local runtime data
 saves/*.db
