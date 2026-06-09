@@ -71,7 +71,7 @@ func (l *GatherCompleteLoop) completeGather(ctx context.Context, a actiondomain.
 	dx := pos.X - resource.X
 	dz := pos.Z - resource.Z
 
-	if dx*dx+dz*dz >= 4 {
+	if dx*dx+dz*dz > 4 {
 		l.Logger.Debug().
 			Str("playerID", a.PlayerID).
 			Str("resourceID", a.ResourceID).
@@ -82,6 +82,14 @@ func (l *GatherCompleteLoop) completeGather(ctx context.Context, a actiondomain.
 	if !l.World.RemoveResource(a.ResourceID) {
 		return
 	}
+
+	l.Hub.BroadcastAll(websocket.MustMessage(websocket.Message{
+		Type: websocket.MessageTypeResourceRemoved,
+		Data: jsonutil.MustRawMessage(map[string]any{
+			"id":   resource.ID,
+			"type": resource.Type,
+		}),
+	}))
 
 	for _, drop := range resource.Drops {
 		qty := int(drop.Qty)
@@ -108,13 +116,5 @@ func (l *GatherCompleteLoop) completeGather(ctx context.Context, a actiondomain.
 	l.Hub.SendTo(a.PlayerID, websocket.MustMessage(websocket.Message{
 		Type: websocket.MessageTypeInventoryUpdated,
 		Data: jsonutil.MustRawMessage(inv),
-	}))
-
-	l.Hub.BroadcastAll(websocket.MustMessage(websocket.Message{
-		Type: websocket.MessageTypeResourceRemoved,
-		Data: jsonutil.MustRawMessage(map[string]any{
-			"id":   resource.ID,
-			"type": resource.Type,
-		}),
 	}))
 }

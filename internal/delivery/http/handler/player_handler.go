@@ -32,8 +32,7 @@ func (h *PlayerHandler) Create(c echo.Context) error {
 		return echo.NewHTTPError(http.StatusBadRequest, "invalid request")
 	}
 
-	// 先用 query 測，等 auth middleware 完成後再從 token 拿 accountID
-	accountID := c.Get("accountID").(string)
+	accountID, _ := c.Get("accountID").(string)
 	if accountID == "" {
 		return echo.NewHTTPError(http.StatusBadRequest, "missing accountId")
 	}
@@ -52,7 +51,7 @@ func (h *PlayerHandler) Create(c echo.Context) error {
 func (h *PlayerHandler) GetMe(c echo.Context) error {
 	ctx := c.Request().Context()
 
-	playerID := c.Get("playerID").(string)
+	playerID, _ := c.Get("playerID").(string)
 	if playerID == "" {
 		return echo.NewHTTPError(http.StatusBadRequest, "missing playerId")
 	}
