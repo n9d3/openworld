@@ -7,13 +7,15 @@ import (
 
 	"github.com/google/uuid"
 
+	inventorydomain "github.com/n9d3/openworld/internal/domain/inventory"
 	playerdomain "github.com/n9d3/openworld/internal/domain/player"
 	jwtinfra "github.com/n9d3/openworld/internal/infrastructure/security/jwt"
 )
 
 type CreatePlayerUsecase struct {
-	PlayerRepo playerdomain.Repository
-	JWT        *jwtinfra.Service
+	PlayerRepo    playerdomain.Repository
+	InventoryRepo inventorydomain.Repository
+	JWT           *jwtinfra.Service
 }
 
 type CreatePlayerInput struct {
@@ -34,11 +36,13 @@ type CreatePlayerOutput struct {
 
 func NewCreatePlayerUsecase(
 	playerRepo playerdomain.Repository,
+	inventoryRepo inventorydomain.Repository,
 	jwtSvc *jwtinfra.Service,
 ) *CreatePlayerUsecase {
 	return &CreatePlayerUsecase{
-		PlayerRepo: playerRepo,
-		JWT:        jwtSvc,
+		PlayerRepo:    playerRepo,
+		InventoryRepo: inventoryRepo,
+		JWT:           jwtSvc,
 	}
 }
 
@@ -78,6 +82,10 @@ func (u *CreatePlayerUsecase) Execute(ctx context.Context, in CreatePlayerInput)
 
 	if err := u.PlayerRepo.Create(ctx, p); err != nil {
 		return nil, err
+	}
+
+	for _, itemID := range []string{"axe", "pickaxe"} {
+		_ = u.InventoryRepo.AddItem(ctx, p.ID, itemID, 1)
 	}
 
 	accessToken, err := u.JWT.Generate(p.AccountID, p.ID)

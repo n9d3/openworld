@@ -51,7 +51,7 @@ func (u *Usecase) Execute(ctx context.Context, in Input) (*Output, error) {
 		dx := in.X - n.X
 		dz := in.Z - n.Z
 
-		if dx*dx+dz*dz >= 4 {
+		if dx*dx+dz*dz > 4 {
 			continue
 		}
 

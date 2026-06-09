@@ -96,7 +96,6 @@ func (h *Handler) Connect(c echo.Context) error {
 	h.Hub.Register(client)
 	SendResourceSnapshot(h.Hub, client.PlayerID, h.World.ListResources())
 	ctx := c.Request().Context()
-	h.ensureStarterTools(ctx, client.PlayerID)
 	inv, err := h.InventoryRepo.List(ctx, client.PlayerID)
 	if err == nil {
 		h.Hub.SendTo(client.PlayerID, MustMessage(Message{
@@ -151,27 +150,6 @@ func (h *Handler) Connect(c echo.Context) error {
 	go h.readPump(client)
 
 	return nil
-}
-
-func (h *Handler) ensureStarterTools(ctx context.Context, playerID string) {
-	if h.InventoryRepo == nil {
-		return
-	}
-
-	inv, err := h.InventoryRepo.List(ctx, playerID)
-	if err != nil {
-		return
-	}
-
-	for _, itemID := range []string{"axe", "pickaxe"} {
-		if inv[itemID] > 0 {
-			continue
-		}
-
-		if err := h.InventoryRepo.AddItem(ctx, playerID, itemID, 1); err != nil {
-			h.Logger.Warn().Err(err).Str("playerID", playerID).Str("itemID", itemID).Msg("add starter tool failed")
-		}
-	}
 }
 
 func (h *Handler) readPump(c *Client) {

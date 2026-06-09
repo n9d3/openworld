@@ -67,7 +67,7 @@ func main() {
 
 	// 5. Usecases
 	loginUC := authuc.NewLoginUsecase(accountRepo, playerRepo, sessionRepo, jwtSvc)
-	createPlayerUC := playeruc.NewCreatePlayerUsecase(playerRepo, jwtSvc)
+	createPlayerUC := playeruc.NewCreatePlayerUsecase(playerRepo, inventoryRepo, jwtSvc)
 	getProfileUC := playeruc.NewGetProfileUsecase(playerRepo)
 	gatherUC := gatheruc.NewGatherUsecase(inventoryRepo, world, actionStore)
 	craftUC := craft.NewCraftUsecase(inventoryRepo, recipeRepo)
