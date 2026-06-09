@@ -109,22 +109,27 @@ func (w *World) collidesWithResource(x, z, playerRadius float64) bool {
 
 func mapObjectCollisionRadius(objType MapObjectType) float64 {
 	switch objType {
+	// Kenney tree models rendered at OBJECT_BASE_SCALES ~3.0–3.4x;
+	// trunk visual radius ≈ 0.3 → give a small buffer.
 	case MapObjectTreePine, MapObjectTreeOak, MapObjectTreeFat:
-		return 0.7
+		return 0.35
+	// Large rock rendered at ~1.15x; visual radius ≈ 0.55.
 	case MapObjectRockLarge:
-		return 0.9
+		return 0.55
+	// Small rock rendered at ~0.85x; visual radius ≈ 0.3.
 	case MapObjectRockSmall:
-		return 0.45
+		return 0.25
+	// Mountains are kept large; they are intentional blockers.
 	case MapObjectMountainHigh:
 		return 2.4
 	case MapObjectTent:
-		return 1.7
+		return 1.4
 	case MapObjectCampfire:
-		return 0.75
+		return 0.45
 	case MapObjectLog:
-		return 0.75
+		return 0.4
 	case MapObjectBush:
-		return 0.5
+		return 0.3
 	default:
 		return 0
 	}
@@ -132,10 +137,14 @@ func mapObjectCollisionRadius(objType MapObjectType) float64 {
 
 func resourceCollisionRadius(resourceType ResourceType) float64 {
 	switch resourceType {
+	// Harvestable trees rendered at HARVESTABLE_TREE_SCALE 3.5x;
+	// trunk visual radius ≈ 0.35.
 	case ResourceTypeTree:
-		return 0.9
+		return 0.45
+	// Harvestable rocks rendered at HARVESTABLE_ROCK_SCALE 1.2x;
+	// visual radius ≈ 0.5.
 	case ResourceTypeRock:
-		return 0.75
+		return 0.5
 	default:
 		return 0
 	}

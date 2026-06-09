@@ -1595,7 +1595,7 @@ func _upsert_player(data) -> void:
 
 	var x := float(data.get("x", 0.0))
 	var z := float(data.get("z", 0.0))
-	var y := _visual_ground_height(x, z)
+	var y := float(data.get("y", _visual_ground_height(x, z)))
 	node.position = Vector3(x, y, z)
 
 
