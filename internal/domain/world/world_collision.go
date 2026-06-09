@@ -53,16 +53,14 @@ func (snapshot MapSnapshot) IsWalkableAt(x, z, radius float64) bool {
 }
 
 func (snapshot MapSnapshot) isWalkableGrid(gx, gz int) bool {
-	hasTile := false
-	hasRiver := false
+	tiles := snapshot.tilesAt(gx, gz)
+	if len(tiles) == 0 {
+		return false
+	}
+
 	hasWalkableSurface := false
-
-	for _, tile := range snapshot.Tiles {
-		if tile.GridX != gx || tile.GridZ != gz {
-			continue
-		}
-
-		hasTile = true
+	hasRiver := false
+	for _, tile := range tiles {
 		switch {
 		case tile.Type == MapTileGrass || isPathTile(tile.Type) || tile.Type == MapTileBridge:
 			hasWalkableSurface = true
@@ -71,9 +69,6 @@ func (snapshot MapSnapshot) isWalkableGrid(gx, gz int) bool {
 		}
 	}
 
-	if !hasTile {
-		return false
-	}
 	if hasWalkableSurface {
 		return true
 	}

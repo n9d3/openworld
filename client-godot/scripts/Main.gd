@@ -63,6 +63,7 @@ const NATURE_ASSET_PATHS := {
 	"tree_pine": "tree_pineTallA_detailed.glb",
 	"tree_fat": "tree_fat.glb",
 	"rock_large": "rock_largeA.glb",
+	"rock_small": "rock_smallH.glb",
 	"mountain_high": "cliff_large_rock.glb",
 	"rock_tall": "rock_tallJ.glb",
 	"grass": "grass.glb",
@@ -951,7 +952,6 @@ func _finalize_world_grounding() -> void:
 
 
 func _snap_visual_to_ground(root: Node3D, ground_y: float) -> void:
-	_align_visual_bottom_to_y(root, ground_y)
 	call_deferred("_align_visual_bottom_to_y", root, ground_y)
 
 

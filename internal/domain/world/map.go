@@ -64,9 +64,31 @@ type MapObject struct {
 }
 
 type MapSnapshot struct {
-	TileSize float64     `json:"tileSize"`
-	Tiles    []MapTile   `json:"tiles"`
-	Objects  []MapObject `json:"objects"`
+	TileSize  float64              `json:"tileSize"`
+	Tiles     []MapTile            `json:"tiles"`
+	Objects   []MapObject          `json:"objects"`
+	tileIndex map[[2]int][]MapTile // built once after generation, not serialised
+}
+
+func (s *MapSnapshot) buildTileIndex() {
+	s.tileIndex = make(map[[2]int][]MapTile, len(s.Tiles))
+	for _, t := range s.Tiles {
+		key := [2]int{t.GridX, t.GridZ}
+		s.tileIndex[key] = append(s.tileIndex[key], t)
+	}
+}
+
+func (s MapSnapshot) tilesAt(gx, gz int) []MapTile {
+	if s.tileIndex != nil {
+		return s.tileIndex[[2]int{gx, gz}]
+	}
+	var result []MapTile
+	for _, t := range s.Tiles {
+		if t.GridX == gx && t.GridZ == gz {
+			result = append(result, t)
+		}
+	}
+	return result
 }
 
 const (

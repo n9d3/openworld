@@ -44,7 +44,9 @@ func (rng mapRNG) jitter(tileSize float64) (float64, float64) {
 
 func GenerateMapSnapshot() MapSnapshot {
 	gen := newMapGenerator(mapSeed)
-	return gen.build()
+	s := gen.build()
+	s.buildTileIndex()
+	return s
 }
 
 type mapGenerator struct {
